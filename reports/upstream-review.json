@@ -1,14 +1,14 @@
 {
   "schema_version": 2,
-  "checked_at": "2026-12-02 00:19",
+  "checked_at": "2026-12-03 05:46",
   "status": "review_required",
   "sources": [
     {
       "id": "AWAvenue",
       "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt",
       "kind": "evidence",
-      "sha256": "9c7204be5180e33ed97d2f7b8dc9fc1b61e6aabdaafa149ed9165636294f7f7b",
-      "changed": false,
+      "sha256": "a49cc55c3f4e446b0cbb486914c231317261b93be3d8f1b38bb45d3a85f3ee5c",
+      "changed": true,
       "baseline": false
     },
     {
