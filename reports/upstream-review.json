@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "checked_at": "2026-12-06 15:53",
+  "checked_at": "2026-12-07 16:40",
   "status": "review_required",
   "sources": [
     {
@@ -15,11 +15,11 @@
       "id": "fmz200-exact-ad-domains",
       "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule",
       "kind": "module",
-      "sha256": "f2c0f73aa2c5fe2327d95baca17d5eef7ec284bb49e9d69a74dfba6e89083905",
-      "changed": false,
+      "sha256": "8cd432730eb30750a8b95f6d54b9f9eb5aec4e31022efdeda75794f039e700de",
+      "changed": true,
       "baseline": false,
       "added": 0,
-      "removed": 0
+      "removed": 1
     },
     {
       "id": "app2smile-bilibili-json",
@@ -413,15 +413,6 @@
       "source": "fmz200-exact-ad-domains",
       "category": "AND",
       "line": "AND,((IP-CIDR,220.243.141.0/32,no-resolve),(DEST-PORT,6443)),REJECT",
-      "reason": "不属于可自动导入的规则类型",
-      "first_seen": "2026-11-26 07:54",
-      "last_changed": "2026-11-26 07:54",
-      "review_status": "待审核"
-    },
-    {
-      "source": "fmz200-exact-ad-domains",
-      "category": "AND",
-      "line": "AND,((NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))),(NOT,((DOMAIN,vod-settings.volcvod.com))),(NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))),(OR,((DOMAIN-KEYWORD,volc)))),REJECT",
       "reason": "不属于可自动导入的规则类型",
       "first_seen": "2026-11-26 07:54",
       "last_changed": "2026-11-26 07:54",
@@ -39386,10 +39377,15 @@
       "source": "fmz200-exact-ad-domains",
       "baseline": false,
       "previous_sha256": "f2c0f73aa2c5fe2327d95baca17d5eef7ec284bb49e9d69a74dfba6e89083905",
-      "sha256": "f2c0f73aa2c5fe2327d95baca17d5eef7ec284bb49e9d69a74dfba6e89083905",
-      "inventory_count": 4436,
+      "sha256": "8cd432730eb30750a8b95f6d54b9f9eb5aec4e31022efdeda75794f039e700de",
+      "inventory_count": 4435,
       "added": [],
-      "removed": []
+      "removed": [
+        {
+          "category": "AND",
+          "line": "AND,((NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))),(NOT,((DOMAIN,vod-settings.volcvod.com))),(NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))),(OR,((DOMAIN-KEYWORD,volc)))),REJECT"
+        }
+      ]
     },
     {
       "source": "app2smile-bilibili-json",
