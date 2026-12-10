@@ -2,7 +2,7 @@
   "schema_version": 2,
   "sources": {
     "fmz200-exact-ad-domains": {
-      "sha256": "8cd432730eb30750a8b95f6d54b9f9eb5aec4e31022efdeda75794f039e700de",
+      "sha256": "e1bea58c7ff25f27cca86425427609dbac89dad3c4a41293d0b5df98d222e728",
       "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule",
       "kind": "module",
       "items": [
@@ -14164,10 +14164,6 @@
         },
         {
           "category": "Map Local",
-          "line": "^https?:\\/\\/wrapper\\.cyapi\\.cn\\/v1\\/activity\\? data-type=file data=\"https://raw.githubusercontent.com/Keywos/rule/main/mocks/caiyun.json\" header=\"Content-Type:application/json\""
-        },
-        {
-          "category": "Map Local",
           "line": "^https?:\\/\\/www.icourse163.org\\/.*?(Advertisement) data-type=tiny-gif"
         },
         {
@@ -14380,27 +14376,27 @@
         },
         {
           "category": "Script",
-          "line": "NetEaseCloudMusic_foll = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/user\\/follow\\/users\\/mixed\\/get, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20"
+          "line": "NetEaseCloudMusic_foll = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/user\\/follow\\/users\\/mixed\\/get, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20"
         },
         {
           "category": "Script",
-          "line": "NetEaseCloudMusic_fx = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/page\\/discovery\\/resource\\/show, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20"
+          "line": "NetEaseCloudMusic_fx = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/page\\/discovery\\/resource\\/show, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20"
         },
         {
           "category": "Script",
-          "line": "NetEaseCloudMusic_home = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/(homepage\\/block\\/page|link\\/page\\/rcmd\\/(resource\\/show|block\\/resource\\/multi\\/refresh)), script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20, argument=PRGG=\"{PRGG}\"&PRRK=\"{PRRK}\"&PRDRD=\"{PRDRD}\"&PRSCVPT=\"{PRSCVPT}\"&PRST=\"{PRST}\"&PRRR=\"{PRRR}\"&HMPR=\"{HMPR}\"&PRMST=\"{PRMST}\"&PRCN=\"{PRCN}\""
+          "line": "NetEaseCloudMusic_home = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/(homepage\\/block\\/page|link\\/page\\/rcmd\\/(resource\\/show|block\\/resource\\/multi\\/refresh)), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20, argument=PRGG=\"{PRGG}\"&PRRK=\"{PRRK}\"&PRDRD=\"{PRDRD}\"&PRSCVPT=\"{PRSCVPT}\"&PRST=\"{PRST}\"&PRRR=\"{PRRR}\"&HMPR=\"{HMPR}\"&PRMST=\"{PRMST}\"&PRCN=\"{PRCN}\""
         },
         {
           "category": "Script",
-          "line": "NetEaseCloudMusic_mian = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/(batch|v\\d\\/resource\\/comment\\/floor\\/get), script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20"
+          "line": "NetEaseCloudMusic_mian = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/(batch|v\\d\\/resource\\/comment\\/floor\\/get), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20"
         },
         {
           "category": "Script",
-          "line": "NetEaseCloudMusic_mybarad = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/position\\/show\\/resource, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20"
+          "line": "NetEaseCloudMusic_mybarad = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/position\\/show\\/resource, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20"
         },
         {
           "category": "Script",
-          "line": "NetEaseCloudMusic_tab = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/home\\/framework\\/tab, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20, argument=\"[{{{MY}}},{{{DT}}},{{{FX}}}]\""
+          "line": "NetEaseCloudMusic_tab = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/home\\/framework\\/tab, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20, argument=\"[{{{MY}}},{{{DT}}},{{{FX}}}]\""
         },
         {
           "category": "Script",
@@ -17751,10 +17747,38 @@
         {
           "category": "AND",
           "line": "AND,((NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))),(NOT,((DOMAIN,vod-settings.volcvod.com))),(NOT,((DOMAIN,volcengine-kdocs-cache.wpscdn.cn))),(OR,((DOMAIN-KEYWORD,volc)))),REJECT"
+        },
+        {
+          "category": "Script",
+          "line": "NetEaseCloudMusic_tab = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/home\\/framework\\/tab, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20, argument=\"[{{{MY}}},{{{DT}}},{{{FX}}}]\""
+        },
+        {
+          "category": "Script",
+          "line": "NetEaseCloudMusic_mian = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/(batch|v\\d\\/resource\\/comment\\/floor\\/get), script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20"
+        },
+        {
+          "category": "Script",
+          "line": "NetEaseCloudMusic_foll = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/user\\/follow\\/users\\/mixed\\/get, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20"
+        },
+        {
+          "category": "Map Local",
+          "line": "^https?:\\/\\/wrapper\\.cyapi\\.cn\\/v1\\/activity\\? data-type=file data=\"https://raw.githubusercontent.com/Keywos/rule/main/mocks/caiyun.json\" header=\"Content-Type:application/json\""
+        },
+        {
+          "category": "Script",
+          "line": "NetEaseCloudMusic_fx = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/page\\/discovery\\/resource\\/show, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20"
+        },
+        {
+          "category": "Script",
+          "line": "NetEaseCloudMusic_mybarad = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/position\\/show\\/resource, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20"
+        },
+        {
+          "category": "Script",
+          "line": "NetEaseCloudMusic_home = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/(homepage\\/block\\/page|link\\/page\\/rcmd\\/(resource\\/show|block\\/resource\\/multi\\/refresh)), script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20, argument=PRGG=\"{PRGG}\"&PRRK=\"{PRRK}\"&PRDRD=\"{PRDRD}\"&PRSCVPT=\"{PRSCVPT}\"&PRST=\"{PRST}\"&PRRR=\"{PRRR}\"&HMPR=\"{HMPR}\"&PRMST=\"{PRMST}\"&PRCN=\"{PRCN}\""
         }
       ],
       "approved_sha256": null,
-      "last_success": "2026-12-09 19:44"
+      "last_success": "2026-12-10 22:38"
     },
     "app2smile-bilibili-json": {
       "sha256": "748ad16a92532bde2c439a8b9975f465381d20e24328cf2a58ff3a2a27328d84",
@@ -17763,7 +17787,7 @@
       "items": [],
       "retired": [],
       "approved_sha256": null,
-      "last_success": "2026-12-09 19:44"
+      "last_success": "2026-12-10 22:38"
     },
     "app2smile-bilibili-proto": {
       "sha256": "70fa7cf0e3390da24db93bcfbf0c81c2af17b16f99012b483783f046f62c476e",
@@ -17772,7 +17796,7 @@
       "items": [],
       "retired": [],
       "approved_sha256": null,
-      "last_success": "2026-12-09 19:44"
+      "last_success": "2026-12-10 22:38"
     },
     "zirawell-umetrip-ads": {
       "sha256": "64db067778acd1818e8eb82ee73fe1f82ea300cf91c5479276b4d44e87a4cfa1",
@@ -17781,7 +17805,7 @@
       "items": [],
       "retired": [],
       "approved_sha256": null,
-      "last_success": "2026-12-09 19:44"
+      "last_success": "2026-12-10 22:38"
     },
     "app2smile QQ News": {
       "sha256": "dbc36baa324c803bbcfdf0a6590faf58e2d5c8d8c18d1fd460a174600751847b",
@@ -17799,7 +17823,7 @@
       ],
       "retired": [],
       "approved_sha256": null,
-      "last_success": "2026-12-09 19:44"
+      "last_success": "2026-12-10 22:38"
     },
     "app2smile Tieba": {
       "sha256": "b20d792a1f4466e97103266942176d6db4579340ba201a4fa8db91da2adfda29",
@@ -17825,7 +17849,7 @@
       ],
       "retired": [],
       "approved_sha256": null,
-      "last_success": "2026-12-09 19:44"
+      "last_success": "2026-12-10 22:38"
     },
     "ddgksf Weibo Ads": {
       "sha256": "9cc47e68231ae05324f50eea108e0f1e5175fa2cfeeb6c8bae241db1556b038a",
@@ -18019,7 +18043,7 @@
       ],
       "retired": [],
       "approved_sha256": null,
-      "last_success": "2026-12-09 19:44"
+      "last_success": "2026-12-10 22:38"
     },
     "fmz200-taobao-script": {
       "sha256": "4cf62100424886068a5470daecec319e93ccd034c647d79a9daaa72bbbc341bb",
@@ -18028,7 +18052,7 @@
       "items": [],
       "retired": [],
       "approved_sha256": null,
-      "last_success": "2026-12-09 19:44"
+      "last_success": "2026-12-10 22:38"
     }
   },
   "pending_ledger": {
@@ -44214,6 +44238,42 @@
       "first_seen": "2026-11-26 07:54",
       "last_changed": "2026-11-26 07:54",
       "signature": "4cf62100424886068a5470daecec319e93ccd034c647d79a9daaa72bbbc341bb",
+      "status": "待审核"
+    },
+    "20e1fde642aa0847bc1900c90de515613c171e161849c0f37078f238a2bca953": {
+      "first_seen": "2026-12-10 22:38",
+      "last_changed": "2026-12-10 22:38",
+      "signature": null,
+      "status": "待审核"
+    },
+    "7185abc06b21f380b7b17e7085e3248c84e5a037664570f3568cf3098f540adf": {
+      "first_seen": "2026-12-10 22:38",
+      "last_changed": "2026-12-10 22:38",
+      "signature": null,
+      "status": "待审核"
+    },
+    "cd7256e77dbdb7200dc3660838c763454b9ec8c293df31f1b94720deb5e0d480": {
+      "first_seen": "2026-12-10 22:38",
+      "last_changed": "2026-12-10 22:38",
+      "signature": null,
+      "status": "待审核"
+    },
+    "47903a59a8d15b51bb2173e440af094033188e5d8a7f5810a1ae2aea44287b99": {
+      "first_seen": "2026-12-10 22:38",
+      "last_changed": "2026-12-10 22:38",
+      "signature": null,
+      "status": "待审核"
+    },
+    "667693afa9b7ee4dc96b1cc936a468d815f308631fde0b6c40aecbc0be72f220": {
+      "first_seen": "2026-12-10 22:38",
+      "last_changed": "2026-12-10 22:38",
+      "signature": null,
+      "status": "待审核"
+    },
+    "31782485fb1bcc1b5ee880086c8ae843b884019ea9a18cd22e68a5e5aa46a165": {
+      "first_seen": "2026-12-10 22:38",
+      "last_changed": "2026-12-10 22:38",
+      "signature": null,
       "status": "待审核"
     }
   },

@@ -1,6 +1,6 @@
 # 上游变化与持续待审核清单
 
-最近检查：2026-12-09 19:44（北京时间）；结果：**有变化待审核**。
+最近检查：2026-12-10 22:38（北京时间）；结果：**有变化待审核**。
 
 首次运行建立完整基线，清单包含尚未采用的历史存量，不代表当天新增；首次纳入追踪时间不一定是上游最初发布日期。后续比较新增、删除及内容哈希。待审核项目会持续保留，不会因第二天没有新变化而消失。来源规则被删除时，不会擅自删除本地人工规则。
 
@@ -99,8 +99,14 @@
 - **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/amap-aos-info-nogw\.amap\.com\/ws\/aos\/alimama\/splash_screen_rt - reject`
 - **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/m5\.amap\.com\/ws\/valueadded\/ - reject`
 
-### 网易云｜本次新增 0 项，历史待审 20 项
+### 网易云｜本次新增 6 项，历史待审 14 项
 
+- **新发现/变化** fmz200-exact-ad-domains（首次纳入追踪 2026-12-10 22:38，最近变化 2026-12-10 22:38）：`NetEaseCloudMusic_foll = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/user\/follow\/users\/mixed\/get, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20`
+- **新发现/变化** fmz200-exact-ad-domains（首次纳入追踪 2026-12-10 22:38，最近变化 2026-12-10 22:38）：`NetEaseCloudMusic_fx = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/page\/discovery\/resource\/show, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20`
+- **新发现/变化** fmz200-exact-ad-domains（首次纳入追踪 2026-12-10 22:38，最近变化 2026-12-10 22:38）：`NetEaseCloudMusic_home = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(homepage\/block\/page|link\/page\/rcmd\/(resource\/show|block\/resource\/multi\/refresh)), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20, argument=PRGG="{PRGG}"&PRRK="{PRRK}"&PRDRD="{PRDRD}"&PRSCVPT="{PRSCVPT}"&PRST="{PRST}"&PRRR="{PRRR}"&HMPR="{HMPR}"&PRMST="{PRMST}"&PRCN="{PRCN}"`
+- **新发现/变化** fmz200-exact-ad-domains（首次纳入追踪 2026-12-10 22:38，最近变化 2026-12-10 22:38）：`NetEaseCloudMusic_mian = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(batch|v\d\/resource\/comment\/floor\/get), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20`
+- **新发现/变化** fmz200-exact-ad-domains（首次纳入追踪 2026-12-10 22:38，最近变化 2026-12-10 22:38）：`NetEaseCloudMusic_mybarad = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/position\/show\/resource, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20`
+- **新发现/变化** fmz200-exact-ad-domains（首次纳入追踪 2026-12-10 22:38，最近变化 2026-12-10 22:38）：`NetEaseCloudMusic_tab = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/home\/framework\/tab, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20, argument="[{{{MY}}},{{{DT}}},{{{FX}}}]"`
 - **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN,httpdns-sdk.n.netease.com,REJECT`
 - **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN,httpdns.music.163.com,REJECT`
 - **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN,httpdns.n.netease.com,REJECT`
@@ -113,12 +119,6 @@
 - **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,rd.da.netease.com,REJECT`
 - **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,wr.da.netease.com,REJECT`
 - **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https:\/\/god\.gameyw\.netease\.com\/v\d\/app\/static\/conf\/getByModuleNameList$ data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`NetEaseCloudMusic_foll = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/user\/follow\/users\/mixed\/get, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`NetEaseCloudMusic_fx = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/page\/discovery\/resource\/show, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`NetEaseCloudMusic_home = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(homepage\/block\/page|link\/page\/rcmd\/(resource\/show|block\/resource\/multi\/refresh)), script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20, argument=PRGG="{PRGG}"&PRRK="{PRRK}"&PRDRD="{PRDRD}"&PRSCVPT="{PRSCVPT}"&PRST="{PRST}"&PRRR="{PRRR}"&HMPR="{HMPR}"&PRMST="{PRMST}"&PRCN="{PRCN}"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`NetEaseCloudMusic_mian = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(batch|v\d\/resource\/comment\/floor\/get), script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`NetEaseCloudMusic_mybarad = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/position\/show\/resource, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`NetEaseCloudMusic_tab = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/home\/framework\/tab, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20, argument="[{{{MY}}},{{{DT}}},{{{FX}}}]"`
 - **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https:\/\/god\.gameyw\.netease\.com\/v\d\/ad - reject`
 - **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/iadmusicmat\.music.126.net\/.*?jpg$ - reject`
 
@@ -133,6 +133,8 @@
 
 ## 本次上游新增与删除
 
+- fmz200-exact-ad-domains added：6 项；完整明细见 JSON。
+- fmz200-exact-ad-domains removed：7 项；完整明细见 JSON。
 
 ## 按规则类型查看
 
@@ -774,7 +776,7 @@
 
   `hostname = api.weibo.*, *.api.weibo.*, mapi.weibo.*, *.uve.weibo.com, new.vip.weibo.cn, boot.biz.weibo.com`
 
-## Map Local（800 项待审核）
+## Map Local（799 项待审核）
 
 - **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
 
@@ -940,27 +942,27 @@
 
 - **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
 
-  `NetEaseCloudMusic_foll = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/user\/follow\/users\/mixed\/get, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20`
+  `NetEaseCloudMusic_foll = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/user\/follow\/users\/mixed\/get, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20`
 
 - **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
 
-  `NetEaseCloudMusic_fx = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/page\/discovery\/resource\/show, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20`
+  `NetEaseCloudMusic_fx = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/page\/discovery\/resource\/show, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20`
 
 - **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
 
-  `NetEaseCloudMusic_home = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(homepage\/block\/page|link\/page\/rcmd\/(resource\/show|block\/resource\/multi\/refresh)), script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20, argument=PRGG="{PRGG}"&PRRK="{PRRK}"&PRDRD="{PRDRD}"&PRSCVPT="{PRSCVPT}"&PRST="{PRST}"&PRRR="{PRRR}"&HMPR="{HMPR}"&PRMST="{PRMST}"&PRCN="{PRCN}"`
+  `NetEaseCloudMusic_home = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(homepage\/block\/page|link\/page\/rcmd\/(resource\/show|block\/resource\/multi\/refresh)), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20, argument=PRGG="{PRGG}"&PRRK="{PRRK}"&PRDRD="{PRDRD}"&PRSCVPT="{PRSCVPT}"&PRST="{PRST}"&PRRR="{PRRR}"&HMPR="{HMPR}"&PRMST="{PRMST}"&PRCN="{PRCN}"`
 
 - **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
 
-  `NetEaseCloudMusic_mian = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(batch|v\d\/resource\/comment\/floor\/get), script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20`
+  `NetEaseCloudMusic_mian = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(batch|v\d\/resource\/comment\/floor\/get), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20`
 
 - **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
 
-  `NetEaseCloudMusic_mybarad = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/position\/show\/resource, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20`
+  `NetEaseCloudMusic_mybarad = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/position\/show\/resource, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20`
 
 - **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
 
-  `NetEaseCloudMusic_tab = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/home\/framework\/tab, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20, argument="[{{{MY}}},{{{DT}}},{{{FX}}}]"`
+  `NetEaseCloudMusic_tab = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/home\/framework\/tab, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20, argument="[{{{MY}}},{{{DT}}},{{{FX}}}]"`
 
 - **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
 
