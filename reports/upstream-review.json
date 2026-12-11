@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "checked_at": "2026-12-10 22:38",
+  "checked_at": "2026-12-11 23:28",
   "status": "review_required",
   "sources": [
     {
@@ -16,10 +16,10 @@
       "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule",
       "kind": "module",
       "sha256": "e1bea58c7ff25f27cca86425427609dbac89dad3c4a41293d0b5df98d222e728",
-      "changed": true,
+      "changed": false,
       "baseline": false,
-      "added": 6,
-      "removed": 7
+      "added": 0,
+      "removed": 0
     },
     {
       "id": "app2smile-bilibili-json",
@@ -39367,65 +39367,11 @@
     {
       "source": "fmz200-exact-ad-domains",
       "baseline": false,
-      "previous_sha256": "8cd432730eb30750a8b95f6d54b9f9eb5aec4e31022efdeda75794f039e700de",
+      "previous_sha256": "e1bea58c7ff25f27cca86425427609dbac89dad3c4a41293d0b5df98d222e728",
       "sha256": "e1bea58c7ff25f27cca86425427609dbac89dad3c4a41293d0b5df98d222e728",
       "inventory_count": 4434,
-      "added": [
-        {
-          "category": "Script",
-          "line": "NetEaseCloudMusic_foll = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/user\\/follow\\/users\\/mixed\\/get, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20"
-        },
-        {
-          "category": "Script",
-          "line": "NetEaseCloudMusic_fx = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/page\\/discovery\\/resource\\/show, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20"
-        },
-        {
-          "category": "Script",
-          "line": "NetEaseCloudMusic_home = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/(homepage\\/block\\/page|link\\/page\\/rcmd\\/(resource\\/show|block\\/resource\\/multi\\/refresh)), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20, argument=PRGG=\"{PRGG}\"&PRRK=\"{PRRK}\"&PRDRD=\"{PRDRD}\"&PRSCVPT=\"{PRSCVPT}\"&PRST=\"{PRST}\"&PRRR=\"{PRRR}\"&HMPR=\"{HMPR}\"&PRMST=\"{PRMST}\"&PRCN=\"{PRCN}\""
-        },
-        {
-          "category": "Script",
-          "line": "NetEaseCloudMusic_mian = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/(batch|v\\d\\/resource\\/comment\\/floor\\/get), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20"
-        },
-        {
-          "category": "Script",
-          "line": "NetEaseCloudMusic_mybarad = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/position\\/show\\/resource, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20"
-        },
-        {
-          "category": "Script",
-          "line": "NetEaseCloudMusic_tab = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/home\\/framework\\/tab, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20, argument=\"[{{{MY}}},{{{DT}}},{{{FX}}}]\""
-        }
-      ],
-      "removed": [
-        {
-          "category": "Map Local",
-          "line": "^https?:\\/\\/wrapper\\.cyapi\\.cn\\/v1\\/activity\\? data-type=file data=\"https://raw.githubusercontent.com/Keywos/rule/main/mocks/caiyun.json\" header=\"Content-Type:application/json\""
-        },
-        {
-          "category": "Script",
-          "line": "NetEaseCloudMusic_foll = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/user\\/follow\\/users\\/mixed\\/get, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20"
-        },
-        {
-          "category": "Script",
-          "line": "NetEaseCloudMusic_fx = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/page\\/discovery\\/resource\\/show, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20"
-        },
-        {
-          "category": "Script",
-          "line": "NetEaseCloudMusic_home = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/(homepage\\/block\\/page|link\\/page\\/rcmd\\/(resource\\/show|block\\/resource\\/multi\\/refresh)), script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20, argument=PRGG=\"{PRGG}\"&PRRK=\"{PRRK}\"&PRDRD=\"{PRDRD}\"&PRSCVPT=\"{PRSCVPT}\"&PRST=\"{PRST}\"&PRRR=\"{PRRR}\"&HMPR=\"{HMPR}\"&PRMST=\"{PRMST}\"&PRCN=\"{PRCN}\""
-        },
-        {
-          "category": "Script",
-          "line": "NetEaseCloudMusic_mian = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/(batch|v\\d\\/resource\\/comment\\/floor\\/get), script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20"
-        },
-        {
-          "category": "Script",
-          "line": "NetEaseCloudMusic_mybarad = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/position\\/show\\/resource, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20"
-        },
-        {
-          "category": "Script",
-          "line": "NetEaseCloudMusic_tab = type=http-response, pattern=^https?:\\/\\/(ipv4|interface\\d?)\\.music\\.163\\.com\\/e?api\\/link\\/home\\/framework\\/tab, script-path=https://raw.githubusercontent.com/Keywos/rule/main/script/wy/js/wyres.js, requires-body=true, binary-body-mode=true, timeout=20, argument=\"[{{{MY}}},{{{DT}}},{{{FX}}}]\""
-        }
-      ]
+      "added": [],
+      "removed": []
     },
     {
       "source": "app2smile-bilibili-json",
