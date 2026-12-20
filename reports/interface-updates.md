@@ -1,6 +1,6 @@
 # 上游变化与持续待审核清单
 
-最近检查：2026-12-19 13:30（北京时间）；结果：**有变化待审核**。
+最近检查：2026-12-20 13:23（北京时间）；结果：**有变化待审核**。
 
 首次运行建立完整基线，清单包含尚未采用的历史存量，不代表当天新增；首次纳入追踪时间不一定是上游最初发布日期。后续比较新增、删除及内容哈希。待审核项目会持续保留，不会因第二天没有新变化而消失。来源规则被删除时，不会擅自删除本地人工规则。
 
@@ -133,6 +133,8 @@
 
 ## 本次上游新增与删除
 
+- fmz200-exact-ad-domains added：1 项；完整明细见 JSON。
+- fmz200-exact-ad-domains removed：1 项；完整明细见 JSON。
 
 ## 按规则类型查看
 
@@ -964,7 +966,7 @@
 
 - **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
 
-  `Protobuf = type=http-response, pattern=^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/(?:bootstrap|user-customization-service), script-path=https://raw.githubusercontent.com/001ProMax/Surge/refs/heads/main/Script/Spotify.Crack.Dev.js, requires-body=true, binary-body-mode=true, timeout=3, argument="[{{{tab}}},{{{useractivity}}}]"`
+  `Protobuf = type=http-response, pattern=^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/(?:bootstrap|user-customization-service), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/Spotify/Spotify.Crack.Dev.js, requires-body=true, binary-body-mode=true, timeout=3, argument="[{{{tab}}},{{{useractivity}}}]"`
 
 - **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
 

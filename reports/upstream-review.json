@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "checked_at": "2026-12-19 13:30",
+  "checked_at": "2026-12-20 13:23",
   "status": "review_required",
   "sources": [
     {
@@ -15,11 +15,11 @@
       "id": "fmz200-exact-ad-domains",
       "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule",
       "kind": "module",
-      "sha256": "ba37d01edea6831f54eec8d1aa14b5115a65dcaa63824262b2357adbec948d82",
-      "changed": false,
+      "sha256": "b6f9d7b16a1323a8ea42cb770d822e2fcebf9e368f63fa39a691021434e15b31",
+      "changed": true,
       "baseline": false,
-      "added": 0,
-      "removed": 0
+      "added": 1,
+      "removed": 1
     },
     {
       "id": "app2smile-bilibili-json",
@@ -31741,10 +31741,10 @@
     {
       "source": "fmz200-exact-ad-domains",
       "category": "Script",
-      "line": "Protobuf = type=http-response, pattern=^https:\\/\\/(?:\\w+-spclient|spclient\\.wg)\\.spotify\\.com(?::443)?\\/(?:bootstrap|user-customization-service), script-path=https://raw.githubusercontent.com/001ProMax/Surge/refs/heads/main/Script/Spotify.Crack.Dev.js, requires-body=true, binary-body-mode=true, timeout=3, argument=\"[{{{tab}}},{{{useractivity}}}]\"",
+      "line": "Protobuf = type=http-response, pattern=^https:\\/\\/(?:\\w+-spclient|spclient\\.wg)\\.spotify\\.com(?::443)?\\/(?:bootstrap|user-customization-service), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/Spotify/Spotify.Crack.Dev.js, requires-body=true, binary-body-mode=true, timeout=3, argument=\"[{{{tab}}},{{{useractivity}}}]\"",
       "reason": "脚本、响应处理或 HTTPS 解密范围需要审核",
-      "first_seen": "2026-11-26 07:54",
-      "last_changed": "2026-11-26 07:54",
+      "first_seen": "2026-12-20 13:23",
+      "last_changed": "2026-12-20 13:23",
       "review_status": "待审核"
     },
     {
@@ -39971,10 +39971,20 @@
       "source": "fmz200-exact-ad-domains",
       "baseline": false,
       "previous_sha256": "ba37d01edea6831f54eec8d1aa14b5115a65dcaa63824262b2357adbec948d82",
-      "sha256": "ba37d01edea6831f54eec8d1aa14b5115a65dcaa63824262b2357adbec948d82",
+      "sha256": "b6f9d7b16a1323a8ea42cb770d822e2fcebf9e368f63fa39a691021434e15b31",
       "inventory_count": 4502,
-      "added": [],
-      "removed": []
+      "added": [
+        {
+          "category": "Script",
+          "line": "Protobuf = type=http-response, pattern=^https:\\/\\/(?:\\w+-spclient|spclient\\.wg)\\.spotify\\.com(?::443)?\\/(?:bootstrap|user-customization-service), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/Spotify/Spotify.Crack.Dev.js, requires-body=true, binary-body-mode=true, timeout=3, argument=\"[{{{tab}}},{{{useractivity}}}]\""
+        }
+      ],
+      "removed": [
+        {
+          "category": "Script",
+          "line": "Protobuf = type=http-response, pattern=^https:\\/\\/(?:\\w+-spclient|spclient\\.wg)\\.spotify\\.com(?::443)?\\/(?:bootstrap|user-customization-service), script-path=https://raw.githubusercontent.com/001ProMax/Surge/refs/heads/main/Script/Spotify.Crack.Dev.js, requires-body=true, binary-body-mode=true, timeout=3, argument=\"[{{{tab}}},{{{useractivity}}}]\""
+        }
+      ]
     },
     {
       "source": "app2smile-bilibili-json",
