@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "checked_at": "2026-12-20 13:23",
+  "checked_at": "2026-12-21 13:57",
   "status": "review_required",
   "sources": [
     {
@@ -16,10 +16,10 @@
       "url": "https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule",
       "kind": "module",
       "sha256": "b6f9d7b16a1323a8ea42cb770d822e2fcebf9e368f63fa39a691021434e15b31",
-      "changed": true,
+      "changed": false,
       "baseline": false,
-      "added": 1,
-      "removed": 1
+      "added": 0,
+      "removed": 0
     },
     {
       "id": "app2smile-bilibili-json",
@@ -39970,21 +39970,11 @@
     {
       "source": "fmz200-exact-ad-domains",
       "baseline": false,
-      "previous_sha256": "ba37d01edea6831f54eec8d1aa14b5115a65dcaa63824262b2357adbec948d82",
+      "previous_sha256": "b6f9d7b16a1323a8ea42cb770d822e2fcebf9e368f63fa39a691021434e15b31",
       "sha256": "b6f9d7b16a1323a8ea42cb770d822e2fcebf9e368f63fa39a691021434e15b31",
       "inventory_count": 4502,
-      "added": [
-        {
-          "category": "Script",
-          "line": "Protobuf = type=http-response, pattern=^https:\\/\\/(?:\\w+-spclient|spclient\\.wg)\\.spotify\\.com(?::443)?\\/(?:bootstrap|user-customization-service), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/Spotify/Spotify.Crack.Dev.js, requires-body=true, binary-body-mode=true, timeout=3, argument=\"[{{{tab}}},{{{useractivity}}}]\""
-        }
-      ],
-      "removed": [
-        {
-          "category": "Script",
-          "line": "Protobuf = type=http-response, pattern=^https:\\/\\/(?:\\w+-spclient|spclient\\.wg)\\.spotify\\.com(?::443)?\\/(?:bootstrap|user-customization-service), script-path=https://raw.githubusercontent.com/001ProMax/Surge/refs/heads/main/Script/Spotify.Crack.Dev.js, requires-body=true, binary-body-mode=true, timeout=3, argument=\"[{{{tab}}},{{{useractivity}}}]\""
-        }
-      ]
+      "added": [],
+      "removed": []
     },
     {
       "source": "app2smile-bilibili-json",
