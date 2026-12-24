@@ -118,3 +118,28 @@ assert.ok(wx.includes('正文<div>嵌套内容</div>'));assert.ok(wx.includes('�
 assert.equal(applyHtml('https://mp.weixin.qq.com/s?x=1','<div data-id="js_bottom_ad_area">正文</div>'),'<div data-id="js_bottom_ad_area">正文</div>');
 assert.equal(applyHtml('https://mp.weixin.qq.com/s?x=1','<div id="js_bottom_ad_area"><div>正文'),'<div id="js_bottom_ad_area"><div>正文');
 assert.equal(applyHtml('https://example.com/s?x=1',article),article);
+
+// Splash responses must discard new envelope creatives and stale cache headers.
+let splashOutput;
+vm.runInNewContext(fs.readFileSync(bili, 'utf8'), {
+  $request: {url: 'https://app.bilibili.com/x/v2/splash/list?private=test'},
+  $response: {status: 200, headers: {'content-length': '900', 'Content-Encoding': 'gzip', ETag: 'old', 'cache-control': 'max-age=999'}, body: JSON.stringify({data: {}, creative: 'ad'})},
+  $done: value => { splashOutput = value; }
+}, {timeout: 2000});
+assert.equal(JSON.parse(splashOutput.body).creative, undefined);
+assert.equal(splashOutput.headers['Cache-Control'], 'no-store, no-cache, must-revalidate');
+assert.ok(!Object.keys(splashOutput.headers).some(key => /^(content-length|content-encoding|etag)$/i.test(key)));
+const amapScript = 'scripts/amap_splash_config.js';
+const amapX = 'https://m5-x.amap.com/ws/shield/frogserver/aocs/updatable/1?x=1';
+assert.equal(apply(amapScript, amapX, amap).data.SplashScreenControl.value, '');
+for (const url of [amapX.replace('/1?', '/10?'), amapX.replace('m5-x.amap.com', 'example.com'), amapX.replace('frogserver/aocs/updatable/1', 'navigation/route')]) {
+  assert.deepEqual(apply(amapScript, url, amap), amap);
+}
+for (const raw of ['', 'broken', 'null', '[]']) {
+  let calls = 0;
+  vm.runInNewContext(fs.readFileSync(amapScript, 'utf8'), {
+    $request: {url: amapX}, $response: {body: raw}, $done: () => {calls++;}
+  }, {timeout: 2000});
+  assert.equal(calls, 1);
+}
+console.log('Splash envelope, cache headers, and Amap alternate-host regressions passed.');

@@ -1,5 +1,5 @@
 #!name=广告屏蔽联网版
-#!desc=仓库更新时间：2026-11-26 09:50
+#!desc=仓库更新时间：2026-12-24 09:35
 
 [Rule]
 
@@ -209,6 +209,7 @@ DOMAIN,adservice.google.com,REJECT,extended-matching,pre-matching
 DOMAIN,adservice.google.com.cn,REJECT,extended-matching,pre-matching
 DOMAIN,pagead2.googlesyndication.com,REJECT,extended-matching,pre-matching
 DOMAIN,googleads.g.doubleclick.net,REJECT,extended-matching,pre-matching
+DOMAIN,cm.g.doubleclick.net,REJECT,extended-matching,pre-matching
 DOMAIN,static.doubleclick.net,REJECT,extended-matching,pre-matching
 DOMAIN,m.doubleclick.net,REJECT,extended-matching,pre-matching
 DOMAIN,s0.2mdn.net,REJECT,extended-matching,pre-matching
@@ -1064,11 +1065,11 @@ DOMAIN-SUFFIX,erebor.douban.com,REJECT,extended-matching,pre-matching
 ^https?:\/\/interface3\.music\.163\.com\/eapi\/ad\/iyunIds(?:\?.*)?$ - reject-dict
 
 # ===== 后续增强：高德地图开屏 / 推广 =====
-^https?:\/\/m\d\.amap\.com\/ws\/feature\/preheat\/bootevent(?:\?|$) - reject-dict
-^https?:\/\/m\d\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init(?:\?|$) - reject-dict
-^https?:\/\/m\d\.amap\.com\/ws\/valueadded\/alimama\/splash_screen\/?(?:\?|$) - reject-dict
+^https?:\/\/m\d+(?:-x)?\.amap\.com\/ws\/feature\/preheat\/bootevent(?:\?|$) - reject-dict
+^https?:\/\/m\d+(?:-x)?\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init(?:\?|$) - reject-dict
+^https?:\/\/m\d+(?:-x)?\.amap\.com\/ws\/valueadded\/alimama\/splash_screen\/?(?:\?|$) - reject-dict
 ^https?:\/\/oss\.amap\.com\/ws\/banner\/lists\/\? - reject-dict
-^https?:\/\/m\d\.amap\.com\/ws\/shield\/search_poi\/tips_adv\? - reject-dict
+^https?:\/\/m\d+(?:-x)?\.amap\.com\/ws\/shield\/search_poi\/tips_adv\? - reject-dict
 
 # ===== 后续增强：爱思全能版开屏 =====
 ^https?:\/\/list-app-m\.i4\.cn\/getopfstadinfo\.xhtml - reject-dict
@@ -1142,7 +1143,7 @@ wechat-article-ads =type=http-response, pattern=^https?:\/\/mp\.weixin\.qq\.com\
 json-ads-safe =type=http-response, pattern=^https?:\/\/(?:api\.douban\.com\/|api\.xiaoyuzhoufm\.com\/|home\.umetrip\.com\/gateway\/api\/umetrip\/native|app\.bilibili\.com\/x\/v2\/feed\/index(?:\?|$)), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/json_ads_safe.js?v=077b6982d3001358, requires-body=true, max-size=0
 
 # 2026-11-01 高德启动图层接口：只移除明确的开屏控制字段
-amap-splash-config =type=http-response, pattern=^https?:\/\/m\d+\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/1(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/amap_splash_config.js?v=d70c59904f87b4ad, requires-body=true, max-size=0
+amap-splash-config =type=http-response, pattern=^https?:\/\/m\d+(?:-x)?\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/1(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/amap_splash_config.js?v=99d179c151025fbb, requires-body=true, max-size=0, timeout=10
 
 # ===== 京东缓存开屏/首页悬浮广告（仅清理已知广告字段） =====
 jd-cache-splash =type=http-response, pattern=^https?:\/\/api\.m\.jd\.com\/client\.action\?(?:[^&#]*&)*functionId=(?:start|welcomeHome|personinfoBusiness|myOrderInfo)(?:&|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/jd_ads_only.js?v=e471d46487767400, requires-body=true, max-size=0
@@ -1158,7 +1159,7 @@ xianyu-scene-restore =type=http-response, pattern=^https?:\/\/(?:g-)?acs\.m\.goo
 xianyu-launch-report =type=http-response, pattern=^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.idle\.idleadv\.app\.launch\.report\/1\.0\/?(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/xianyu_splash.js?v=bf11b3fc017f3c84, requires-body=true, max-size=0
 
 # ===== B站四个开屏入口：返回空配置；版本参数用于刷新旧脚本缓存 =====
-bili-splash =type=http-response, pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/splash\/(list|show|brand\/list|event\/list2)(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/bilibili_splash_cache.js?v=f35ffc64a7031531, requires-body=true, max-size=0
+bili-splash =type=http-response, pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/splash\/(list|show|brand\/list|event\/list2)(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/bilibili_splash_cache.js?v=3b4f26aa05800175, requires-body=true, max-size=0, timeout=10
 
 # 闲鱼 HTTPDNS：移除 acs/g-acs 专属解析，防止直连 IP 绕过 MITM/响应规则
 
@@ -1174,6 +1175,4 @@ taobao-guide =type=http-response, pattern=^https?:\/\/guide-acs\.m\.taobao\.com\
 taobao-poplayer =type=http-response, pattern=^https?:\/\/poplayer\.template\.alibaba\.com\/\w+\.json, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/5d5f63fcf98bc69d5f8f1b1bae6f86a01ee4bb97/Scripts/myBlockAds.js, requires-body=true, max-size=0
 
 [MITM]
-hostname = %APPEND% -apple-pay-gateway*.apple.com,-cn-apple-pay-gateway*.apple.com,-smp-device.apple.com,-*-smp-device.apple.com,-tv.apple.com,-*.tv.apple.com,-videos.apple.com,-*.videos.apple.com,-itunes.apple.com,-*.itunes.apple.com,-tv.applemusic.com,-appletv.com,-*.appletv.com,-mzstatic.com,-*.mzstatic.com,-youtube.com,-*.youtube.com,-youtu.be,-*.youtu.be,-youtube.googleapis.com,-ytimg.com,-*.ytimg.com,-youtube-nocookie.com,-*.youtube-nocookie.com,-weixin110.qq.com,-*.weixin110.qq.com,-security.wechat.com,-*.security.wechat.com,-pan.baidu.com,-*.pan.baidu.com,-grpc.biliapi.net,-i.vip.iqiyi.com,mp.weixin.qq.com,weibointl.api.weibo.cn,api.weibo.cn,tqt.weibo.cn,webcast-open.douyin.com,api.douban.com,frodo.douban.com,img*.doubanio.com,api.xiaoyuzhoufm.com,app.bilibili.com,api.bilibili.com,discardrp.umetrip.com,startup.umetrip.com,home.umetrip.com,114.115.217.129,m.360buyimg.com,acs.m.taobao.com,guide-acs.m.taobao.com,poplayer.template.alibaba.com,acs.m.goofish.com,g-acs.m.goofish.com,m1.amap.com,m2.amap.com,m3.amap.com,m4.amap.com,m5.amap.com,m6.amap.com,m7.amap.com,m8.amap.com,m9.amap.com,oss.amap.com,list-app-m.i4.cn,d.image.i4.cn,interface*.music.163.com,ipv4.music.163.com,ipv6.music.163.com,mmgr.gtimg.com,z.onewo.com,api.5th.zone,newclient.map.baidu.com,mea.meitudata.com,thor.weidian.com,api.xiachufang.com,api.m.jd.com,m.client.10010.com,h5.m.goofish.com
-
-
+hostname = %APPEND% -apple-pay-gateway*.apple.com,-cn-apple-pay-gateway*.apple.com,-smp-device.apple.com,-*-smp-device.apple.com,-tv.apple.com,-*.tv.apple.com,-videos.apple.com,-*.videos.apple.com,-itunes.apple.com,-*.itunes.apple.com,-tv.applemusic.com,-appletv.com,-*.appletv.com,-mzstatic.com,-*.mzstatic.com,-youtube.com,-*.youtube.com,-youtu.be,-*.youtu.be,-youtube.googleapis.com,-ytimg.com,-*.ytimg.com,-youtube-nocookie.com,-*.youtube-nocookie.com,-weixin110.qq.com,-*.weixin110.qq.com,-security.wechat.com,-*.security.wechat.com,-pan.baidu.com,-*.pan.baidu.com,-grpc.biliapi.net,-i.vip.iqiyi.com,mp.weixin.qq.com,weibointl.api.weibo.cn,api.weibo.cn,tqt.weibo.cn,webcast-open.douyin.com,api.douban.com,frodo.douban.com,img*.doubanio.com,api.xiaoyuzhoufm.com,app.bilibili.com,api.bilibili.com,discardrp.umetrip.com,startup.umetrip.com,home.umetrip.com,114.115.217.129,m.360buyimg.com,acs.m.taobao.com,guide-acs.m.taobao.com,poplayer.template.alibaba.com,acs.m.goofish.com,g-acs.m.goofish.com,m1.amap.com,m2.amap.com,m3.amap.com,m4.amap.com,m5.amap.com,m5-x.amap.com,m6.amap.com,m7.amap.com,m8.amap.com,m9.amap.com,oss.amap.com,list-app-m.i4.cn,d.image.i4.cn,interface*.music.163.com,ipv4.music.163.com,ipv6.music.163.com,mmgr.gtimg.com,z.onewo.com,api.5th.zone,newclient.map.baidu.com,mea.meitudata.com,thor.weidian.com,api.xiachufang.com,api.m.jd.com,m.client.10010.com,h5.m.goofish.com

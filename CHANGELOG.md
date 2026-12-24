@@ -6,6 +6,15 @@
 
 <!-- EFFECTIVE_UPDATES_START -->
 
+## 2026-12-24 09:35（北京时间）｜高德与B站开屏修订
+
+- 高德：为日志中的 m5-x.amap.com 增加定向解密，已知开屏路径支持 m数字-x 主机；仅清理原先已审核的三个启动图层字段，日志记录主机和处理数量。
+- 高德日志中的取消发生在连接关闭后，尚不能证明代码异常；增加显式脚本超时并调整正常处理的完成回调位置，实际取消原因仍需手机复测。
+- B站：四类开屏响应清除未知顶层广告载荷，返回空广告配置；规范 JSON 响应头并禁止缓存，日志仅记录路径、状态、结构类型和字段数量。
+- 新增精确拦截 cm.g.doubleclick.net。脚本引用按内容摘要更新。
+- 离线验证无法确认手机显示效果，历史本地素材仍需 App 自带清缓存或再次联网刷新验证。m5-x 中广告路径尚待解密日志确认。
+
+
 ## 2026-11-26 09:50（北京时间）｜B站首页与公众号文章净化
 
 - B站：仅处理首页 `data.items` 中明确广告标记和横幅 `type=ad`，保留正常卡片与嵌套数据。
@@ -211,5 +220,3 @@
 [查看主要规则提交](https://github.com/miketoryan/Shadowrocket-Fusion-Personal/commit/e52f396ef7fe287160ca36069dfddd21a25fb9d3) · [B站脚本兼容修正](https://github.com/miketoryan/Shadowrocket-Fusion-Personal/commit/f53885dee87908ade456b78ca7216284600a830f)
 
 <!-- EFFECTIVE_UPDATES_END -->
-
-
