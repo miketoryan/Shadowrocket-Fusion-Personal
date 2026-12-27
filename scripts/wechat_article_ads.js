@@ -2,7 +2,7 @@
 (function () {
   try {
     const url = String(($request && $request.url) || ""), body = $response && $response.body;
-    if (!/^https?:\/\/mp\.weixin\.qq\.com\/s(?:\?|$)/.test(url) || typeof body !== "string") return $done({});
+    if (!/^https?:\/\/mp\.weixin\.qq\.com\/s(?:\/[A-Za-z0-9_-]+\/?)?(?:\?|$)/.test(url) || typeof body !== "string") return $done({});
     const tokens = /<!--[\s\S]*?-->|<(script|style|textarea)\b(?:[^>"']|"[^"]*"|'[^']*')*>[\s\S]*?<\/\1\s*>|<\/?div\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi;
     const attrs = /\s+([^\s=/>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+)))?/g;
     let match, start = -1, depth = 0, end = -1;

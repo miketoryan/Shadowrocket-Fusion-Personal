@@ -4,7 +4,7 @@
   let result = {};
   try {
     const url = String(($request && $request.url) || "");
-    if (!/^https?:\/\/m\d+(?:-x)?\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/1(?:\?|$)/.test(url)) {
+    if (!/^https?:\/\/m\d+(?:-x)?\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/1\/?(?:\?|$)/.test(url)) {
       return $done({});
     }
     const raw = $response && $response.body;
@@ -27,7 +27,7 @@
       obj.data[key] = { status: 1, version: "", value: "" };
       changed++;
     }
-    console.log("amap_splash_config v20261224 host=" + url.split("/")[2] + " splash_fields_cleared=" + changed);
+    console.log("amap_splash_config v20261227 host=" + url.split("/")[2] + " splash_fields_cleared=" + changed);
     result = changed ? { body: JSON.stringify(obj) } : {};
   } catch (_) {
     console.log("amap_splash_config parse_error");
