@@ -11,6 +11,7 @@ import sys
 import urllib.parse
 import urllib.request
 from collections import Counter
+from functools import lru_cache
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -129,7 +130,8 @@ def evidence_domains(text, minimum, maximum):
             if host: domains.add(host)
     if not minimum <= len(domains) <= maximum:
         raise ValueError(f"交叉来源域名数量异常: {len(domains)}")
-    return domains
+    exceptions = set(re.findall(r"(?m)^@@\|\|([\w.-]+)\^", text.lower()))
+    return {host for host in domains if not evidence_for(host, exceptions)}
 
 
 def evidence_for(host, domains):
@@ -138,22 +140,75 @@ def evidence_for(host, domains):
     return any(".".join(labels[i:]) in domains for i in range(len(labels) - 1))
 
 
+@lru_cache(maxsize=3)
+def rule_index(module):
+    # Index each local version once, never evaluate regexes supplied by a feed.
+    exact, suffix, by_section = set(), set(), {}
+    for section, lines in sections(module).items():
+        by_section[section] = {canonical(line) for line in lines}
+        if section == "Rule":
+            for line in lines:
+                match = SIMPLE.fullmatch(line)
+                if match:
+                    (exact if match[1].upper() == "DOMAIN" else suffix).add(match[2].lower())
+    return exact, suffix, by_section
+
+
 def covered(item, module):
+    exact, suffix, by_section = rule_index(module)
     match = SIMPLE.fullmatch(item["line"])
     if not match:
-        return any(canonical(item["line"]) == canonical(line)
-                   for line in sections(module).get(item["category"], []))
+        return canonical(item["line"]) in by_section.get(item["category"], ())
     kind, host = match[1].upper(), match[2].lower()
-    for rule in sections(module).get("Rule", []):
-        other = SIMPLE.fullmatch(rule)
-        if not other:
-            continue
-        other_kind, domain = other[1].upper(), other[2].lower()
-        if other_kind == "DOMAIN-SUFFIX" and (host == domain or host.endswith("." + domain)):
-            return True
-        if kind == other_kind == "DOMAIN" and host == domain:
-            return True
-    return False
+    return (kind == "DOMAIN" and host in exact) or evidence_for(host, suffix)
+
+
+def blocked_endpoint_host(item, module):
+    # A literal, anchored host followed by a slash cannot serve an HTTP body
+    # when [Rule] already rejects that host. Do not infer regex equivalence.
+    if item["category"] not in {"Map Local", "URL Rewrite"}:
+        return None
+    line = item["line"].split(" ", 1)[0]
+    for scheme in (r"^https?:\/\/", r"^https:\/\/", r"^http:\/\/"):
+        if line.startswith(scheme):
+            raw, slash, _ = line[len(scheme):].partition(r"\/")
+            host = normalize_host(raw.replace(r"\.", "."))
+            if slash and host and raw == host.replace(".", r"\.") and covered(
+                    {"line": "DOMAIN," + host + ",REJECT"}, module):
+                return host
+    return None
+
+
+def sensitive_host(host):
+    return any(re.search(r"bank|pay|wallet|login|auth|security|^sso$|^api\d*$", part)
+               for part in host.split("."))
+
+
+def narrowed_host(item, primary, extra):
+    # A suffix is never automatically enabled here, only its literal apex.
+    match = SIMPLE.fullmatch(item["line"])
+    if not match or item["category"] != "DOMAIN-SUFFIX" or match[1] != "DOMAIN-SUFFIX" or match[3]:
+        return None
+    host = normalize_host(match[2])
+    if not host or host != match[2] or host not in primary or host not in extra:
+        return None
+    labels = host.split(".")
+    if len(labels) < 3 or labels[0] not in {"ad", "ads", "adx", "adse", "adserver", "adcdn", "adlaunch", "adtrack", "adx-open-service"}:
+        return None
+    if not safe_ad_domain(host) or sensitive_host(host):
+        return None
+    return host
+
+
+def supplemental_domains(entry, fetch):
+    parsed = urllib.parse.urlsplit(entry["url"])
+    if parsed.scheme != "https" or parsed.netloc != "raw.githubusercontent.com":
+        raise ValueError("Invalid supplemental list URL")
+    raw = fetch(entry["url"])
+    if len(raw.encode()) > int(entry["max_bytes"]):
+        raise ValueError("Supplemental list too large")
+    domains = evidence_domains(raw, entry["min_domains"], entry["max_domains"])
+    return domains, sha(raw)
 
 
 def eligible(item, source, policy):
@@ -164,7 +219,7 @@ def eligible(item, source, policy):
         flags = {s.strip() for s in (match[3] or "").split(",") if s.strip()}
         if not host or not flags <= FLAGS:
             return None, "域名或规则参数需要审核"
-        if kind == "DOMAIN" and (safe_ad_domain(host) or host in policy.get("exact_allowlist", [])):
+        if kind == "DOMAIN" and ((safe_ad_domain(host) and not sensitive_host(host)) or host in policy.get("exact_allowlist", [])):
             return f"DOMAIN,{host},REJECT,extended-matching,pre-matching", None
         if kind == "DOMAIN-SUFFIX" and host in policy.get("suffix_allowlist", []):
             return f"DOMAIN-SUFFIX,{host},REJECT,extended-matching,pre-matching", None
@@ -266,6 +321,12 @@ def write_reports(root, report, state):
     for source in report["sources"]:
         outcome = "失败" if source.get("error") else "首次建立基线" if source.get("baseline") else "检测到变化" if source.get("changed") else "无变化"
         summary += f"| [{source['id']}]({source['url']}) | {outcome} | +{source.get('added', 0)} / −{source.get('removed', 0)} | {BT}{source.get('sha256', '')[:12]}{BT} |\n"
+    for source in report["sources"]:
+        if source.get("warning"):
+            summary += "\n- " + source["warning"] + "\n"
+    exact_only = sum(bool(i.get("exact_only")) for i in report["pending"])
+    summary += (f"\n已由域名拦截覆盖的接口共 {len(report.get('covered_endpoints', []))} 项，另列在 JSON 的 covered_endpoints。"
+                f"待审后缀中有 {exact_only} 项已拦截主机本身，扩大到子域仍需审核。\n")
     if report["errors"]:
         summary += "\n## 失败原因\n\n" + "\n".join("- " + e for e in report["errors"]) + "\n"
     (reports / "status.md").write_text(summary, "utf-8")
@@ -279,14 +340,17 @@ def write_reports(root, report, state):
         "下方每类最多预览 30 项，JSON 不截断。\n\n"
     )
     groups = {"豆瓣": r"douban|frodo|erebor", "B站": r"bilibili|biliapi|bilivideo|hdslb", "京东": r"jd\.com|360buy|jdcloud", "闲鱼": r"goofish|idlecommerce|idlehome", "高德": r"amap|gaode", "网易云": r"music\.163|music\.126|netease", "中国联通": r"10010"}
-    added = {(c["source"], key(item)) for c in report.get("changes", []) if not c.get("baseline") for item in c.get("added", [])}
+    groups.update({"住这儿": r"onewo\.com|5th\.zone|4009515151\.com", "当当": r"dangdang|ddimg",
+                   "航旅纵横": r"umetrip", "小宇宙": r"xiaoyuzhou", "微信": r"weixin|wechat", "百度网盘": r"pan\.baidu|baidupcs"})
     detail += "## 常用 App 优先查看\n\n按域名和接口关键词推测归属；共享域名及上游整行主机列表可能误归类，须人工核对。\n\n"
     for name, pattern in groups.items():
-        items = sorted([x for x in report["pending"] if len(x["line"]) < 1000 and re.search(pattern, x["line"], re.I)], key=lambda x: (x.get("last_changed", ""), x.get("first_seen", "")), reverse=True)
+        items = sorted([x for x in report["pending"] if len(x["line"]) < 1000 and re.search(pattern, x["line"].replace("\\", ""), re.I)], key=lambda x: (x.get("last_changed", ""), x.get("first_seen", "")), reverse=True)
         fresh = sorted([x for x in items if x.get("first_seen") == report["checked_at"] or x.get("last_changed") == report["checked_at"]], key=lambda x: x.get("first_seen", ""), reverse=True)
         detail += f"### {name}｜本次新增 {len(fresh)} 项，历史待审 {len(items)-len(fresh)} 项\n\n"
         for item in (fresh + [x for x in items if x not in fresh])[:20]:
             tag = "新发现/变化" if item in fresh else "持续待审"
+            if item.get("exact_only"):
+                tag += "（主机已拦，仅审核子域范围）"
             detail += f"- **{tag}** {item['source']}（首次纳入追踪 {item.get('first_seen', '未知')}，最近变化 {item.get('last_changed', '未知')}）：{BT}{item['line'].replace(BT, chr(39))}{BT}\n"
         detail += "\n"
     detail += "## 本次上游新增与删除\n\n"
@@ -340,6 +404,22 @@ def run(root, config, fetch=fetch_text, check=validate_candidate, stamp=None):
         except Exception as error:
             report["errors"].append(f"交叉来源 {cross.get('id')}：{type(error).__name__}: {error}")
             report["sources"].append({"id":cross.get("id"), "url":cross.get("url"), "kind":"evidence", "error":str(error)})
+
+    extra = policy.get("supplemental_reference")
+    extra_domains = set()
+    extra_hash = state.get("supplemental_sha256")
+    report["covered_endpoints"] = []
+    if extra:
+        status = {"id": extra["id"], "url": extra["url"], "kind": "supplemental"}
+        try:
+            extra_domains, digest = supplemental_domains(extra, fetch)
+            status.update(changed=digest != extra_hash, baseline=not extra_hash, sha256=digest)
+            extra_hash = digest
+        except Exception as error:
+            # Do not make existing two-source updates depend on an optional list.
+            status["error"] = str(error)
+            status["warning"] = "补充来源不可用，暂停后缀提取，保留原有同步策略"
+        report["sources"].append(status)
 
     def pending(source, item, reason, **extra):
         identity = (source, key(item), reason)
@@ -404,13 +484,22 @@ def run(root, config, fetch=fetch_text, check=validate_candidate, stamp=None):
             for item in current_items:
                 if covered(item, old_module):
                     continue
+                blocked = blocked_endpoint_host(item, old_module)
+                if blocked:
+                    report["covered_endpoints"].append({"source": sid, **item, "blocked_host": blocked})
+                    continue
                 if not source["auto"]:
                     pending(sid, item, "参考上游变化；不自动导入脚本或解密配置")
                     continue
                 publish, reason = eligible(item, source, policy)
+                narrow = None
                 if not publish:
+                    # The broader suffix remains reviewable even if its exact host is blocked.
                     pending(sid, item, reason)
-                    continue
+                    narrow = narrowed_host(item, evidence, extra_domains)
+                    if not narrow:
+                        continue
+                    publish = f"DOMAIN,{narrow},REJECT,extended-matching,pre-matching"
                 domain_match = SIMPLE.fullmatch(item["line"])
                 if cross and domain_match and domain_match[1].upper() == "DOMAIN" and domain_match[2].lower() not in policy.get("exact_allowlist", []):
                     if not evidence_for(domain_match[2].lower(), evidence):
@@ -420,19 +509,26 @@ def run(root, config, fetch=fetch_text, check=validate_candidate, stamp=None):
                 if covered(target, old_module) or publish in attempted:
                     continue
                 attempted.add(publish)
+                if narrow:
+                    candidates.append({"source": sid, **item, "category": "DOMAIN", "published": publish,
+                                       "evidence": [sid, cross["id"], extra["id"]]})
+                    continue
                 candidates.append({"source": sid, **item, "published": publish,
                                    "evidence": [sid] + ([cross["id"]] if cross and domain_match and domain_match[1].upper() == "DOMAIN" and evidence_for(domain_match[2].lower(), evidence) else [])})
             for item in retired.values():
-                if covered(item, old_module):
+                former = SIMPLE.fullmatch(item["line"])
+                if covered(item, old_module) or (former and former[1] == "DOMAIN-SUFFIX" and former[2] in rule_index(old_module)[0]):
                     pending(sid, item, "上游已删除；本地仍在使用，需确认后再移除")
         except Exception as error:
             item_status["error"] = f"{type(error).__name__}: {error}"
             report["errors"].append(sid + ": " + item_status["error"])
             previous_report = read_json(root / "reports/upstream-review.json", {})
+            report["covered_endpoints"].extend(
+                x for x in previous_report.get("covered_endpoints", []) if x["source"] == sid)
             for item in previous_report.get("pending", []):
                 if item["source"] == sid:
                     pending(sid, {"category": item["category"], "line": item["line"]}, item["reason"],
-                            **{k: v for k, v in item.items() if k not in {"source", "category", "line", "reason", "first_seen", "last_changed", "review_status"}})
+                            **{k: v for k, v in item.items() if k not in {"source", "category", "line", "reason", "first_seen", "last_changed", "review_status", "exact_only"}})
         report["sources"].append(item_status)
 
     chosen = candidates
@@ -456,6 +552,11 @@ def run(root, config, fetch=fetch_text, check=validate_candidate, stamp=None):
     except Exception as error:
         report["errors"].append("Publication blocked: " + str(error))
         report["deferred"] = chosen + report["deferred"]
+    active = (root / "Module.sgmodule").read_text("utf-8")
+    for candidate in report["pending"]:
+        match = SIMPLE.fullmatch(candidate["line"])
+        if match and match[1] == "DOMAIN-SUFFIX" and match[2] in rule_index(active)[0]:
+            candidate["exact_only"] = True
     if report["errors"]:
         report["status"] = "sync_failed"
     elif report["applied"]:
@@ -465,7 +566,7 @@ def run(root, config, fetch=fetch_text, check=validate_candidate, stamp=None):
     elif any(s.get("changed") for s in report["sources"]):
         report["status"] = "observed_no_publish"
     write_reports(root, report, {"schema_version": 2, "sources": next_sources, "pending_ledger": ledger,
-                                 "evidence_sha256": sha(blob) if cross and evidence else state.get("evidence_sha256")})
+                                 "supplemental_sha256": extra_hash, "evidence_sha256": sha(blob) if cross and evidence else state.get("evidence_sha256")})
     return report
 
 

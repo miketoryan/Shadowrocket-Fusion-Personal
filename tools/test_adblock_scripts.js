@@ -143,3 +143,30 @@ for (const raw of ['', 'broken', 'null', '[]']) {
   assert.equal(calls, 1);
 }
 console.log('Splash envelope, cache headers, and Amap alternate-host regressions passed.');
+
+// Verify real dispatch paths as well as individual transformations.
+for (const suffix of ['/A1b-C_d', '/A1b-C_d?scene=1', '/A1b-C_d/']) {
+  assert.equal(applyHtml('https://mp.weixin.qq.com/s'+suffix,article),wx);
+}
+for (const suffix of ['afety','/a/b','/a.html','/']) {
+  assert.equal(applyHtml('https://mp.weixin.qq.com/s'+suffix,article),article);
+}
+for (const api of [xy.api,'mtop.taobao.idlecommerce.splash.async.ads']) {
+  for (const v of ['1.0','2.0']) {
+    const url = 'https://g-acs.m.goofish.com/gw/'+api+'/'+v+'/?t=1';
+    const sample = {...xy,api,v};
+    const clean = apply('scripts/xianyu_splash.js',url,sample);
+    assert.deepEqual(clean.data,{adMap:{},cacheAd:[],normal:{id:4}});
+    for (const other of [{...sample, v:'3.0'}, {...sample,api:'other'}, {...sample,ret:['FAIL']},
+      {...sample,data:{unrecognized:1}}]) {
+      assert.deepEqual(apply('scripts/xianyu_splash.js',url,other),other);
+    }
+  }
+}
+const travel={data:{flight:'test',ticket:{id:1},ads:[1]}};
+assert.deepEqual(apply(safe,'https://home.umetrip.com/gateway/api/umetrip/native',travel),
+  {data:{flight:'test',ticket:{id:1},ads:[]}});
+assert.equal(apply(amapScript,amapX.replace('/1?', '/1/?'),amap).data.SplashScreenControl.value,'');
+assert.deepEqual(apply(bili,'https://app.bilibili.com/x/v2/splash/event/list2/?x=1',origBili).data.list,[]);
+assert.deepEqual(apply('scripts/zhuzher_ads_empty.js','https://api.5th.zone/ads/v3/type/8/items/',{}).result.data,[]);
+console.log('WeChat, Goofish versions, travel, splash and ordinary data checks passed.');

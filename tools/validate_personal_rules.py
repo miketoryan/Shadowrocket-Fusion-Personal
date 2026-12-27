@@ -58,6 +58,99 @@ def matches(rule, host):
     return False
 
 
+# URL fixtures connect rule matching, HTTPS inspection and script dispatch.
+# Empty expected handler means a normal request must not be intercepted.
+ROUTES = {
+    "home.umetrip.com/gateway/api/umetrip/native?x=1": "json-ads-safe",
+    "startup.umetrip.com/gateway/api/umetrip/native": "reject",
+    "discardrp.umetrip.com/gateway/api/umetrip/native": "reject",
+    "mp.weixin.qq.com/s/ABC-12_z?x=1": "wechat-article-ads",
+    "mp.weixin.qq.com/s?__biz=1": "wechat-article-ads",
+    "mp.weixin.qq.com/safety": "",
+    "pan.baidu.com/rest/2.0/pcs/file": "",
+    "api.5th.zone/ads/v3/type/8/items/": "zhuzher_ads_empty",
+    "api.5th.zone/orders": "",
+    "z.onewo.com/passer/api/ads/v1/8/list": "reject-200",
+    "api.douban.com/v2/app_ads?x=1": "reject-dict",
+    "frodo.douban.com/api/v2/app_ads/splash": "reject-dict",
+    "img3.doubanio.com/view/photo/cover.jpg": "",
+    "api.xiaoyuzhoufm.com/v1/flash-mob/list": "reject-dict",
+    "m.client.10010.com/mobileService/customer/getclientconfig.htm": "",
+    "m.client.10010.com/mobileService/activity/accountListData": "",
+    "api.m.jd.com/client.action?client=apple&functionId=start": "jd-cache-splash",
+    "api.m.jd.com/client.action?functionId=login": "",
+    "api.m.jd.com/client.action?functionId=pay": "",
+    "m.360buyimg.com/n1/product.jpg": "",
+    "acs.m.goofish.com/gw/mtop.taobao.idle.item.buy/1.0/": "",
+    "app.bilibili.com/x/v2/feed/index?x=1": "json-ads-safe",
+    "app.bilibili.com/x/v2/splash/listen": "",
+    "interface3.music.163.com/eapi/ad/loading/current": "reject-dict",
+    "interface3.music.163.com/eapi/song/detail": "",
+}
+for endpoint in ("list", "show", "brand/list", "event/list2"):
+    ROUTES[f"app.bilibili.com/x/v2/splash/{endpoint}/?x=1"] = "bili-splash"
+for host in ("m5", "m5-x"):
+    ROUTES[f"{host}.amap.com/ws/shield/frogserver/aocs/updatable/1"] = "amap-splash-config"
+    ROUTES[f"{host}.amap.com/ws/shield/dsp/app/startup/init?x=1"] = "reject-dict"
+    ROUTES[f"{host}.amap.com/ws/navigation/route"] = ""
+for host in ("acs", "g-acs"):
+    for path in ("splash.ads", "splash.async.ads"):
+        for version in ("1.0", "2.0"):
+            ROUTES[f"{host}.m.goofish.com/gw/mtop.taobao.idlecommerce.{path}/{version}/"] = "xianyu-splash"
+
+
+def check_routes(m):
+    errors = []
+    names = [line.split("=", 1)[1].replace("%APPEND%", "").strip()
+             for line in m.get("MITM", []) if line.startswith("hostname") and "=" in line]
+    if len(names) != 1:
+        return ["module: expected one hostname declaration"]
+    hosts = [x.strip() for x in names[0].split(",")]
+    def decrypt(host):
+        return any(fnmatch.fnmatchcase(host, h) for h in hosts if not h.startswith("-")) and not any(
+            fnmatch.fnmatchcase(host, h[1:]) for h in hosts if h.startswith("-"))
+    rules = [r for r in m.get("Rule", []) if r.startswith("DOMAIN")]
+    suffixes = {r.split(",")[1] for r in rules if r.startswith("DOMAIN-SUFFIX,") and ",REJECT," in r}
+    for rule in rules:
+        if rule.startswith("DOMAIN,") and any(matches("DOMAIN-SUFFIX," + d, rule.split(",")[1]) for d in suffixes):
+            errors.append("Exact host overlaps rejected suffix: " + rule)
+    for host in ("pan.baidu.com", "weixin110.qq.com", "security.wechat.com", "youtube.com"):
+        if "-" + host not in hosts:
+            errors.append("Missing protected HTTPS exclusion: " + host)
+    patterns = []
+    for section in ("URL Rewrite", "Script", "Body Rewrite", "Map Local"):
+        lines = m.get(section, [])
+        if len(lines) != len(set(lines)):
+            errors.append("Duplicate line in " + section)
+        for line in lines:
+            if section == "Script":
+                match = re.search(r"pattern=(.+?),\s*script-path=", line)
+                if not match:
+                    errors.append("Unrecognized script pattern: " + line)
+                    continue
+                expr, action = match[1], line.split("=", 1)[0].strip()
+            else:
+                expr, action = line.split()[0], line.split()[-1]
+            try:
+                patterns.append((re.compile(expr), action))
+            except re.error as e:
+                errors.append(f"Invalid {section} pattern: {e}")
+            normalized = expr.replace(r"\/", "/").replace(r"\.", ".")
+            literal = re.match(r"^\^https\??://([a-zA-Z0-9.-]+)/", normalized)
+            if literal and not decrypt(literal[1]):
+                errors.append("Missing HTTPS coverage: " + literal[1])
+    for path, expected in ROUTES.items():
+        host = path.split("/")[0]
+        actions = [action for regex, action in patterns if regex.search("https://" + path)]
+        if actions != ([expected] if expected else []):
+            errors.append(f"{path}: expected {expected or 'pass'}, found {actions}")
+        if expected and not decrypt(host):
+            errors.append(f"{host}: HTTPS not covered")
+        if any(matches(rule, host) and rule.split(",")[2].startswith("REJECT") for rule in rules):
+            errors.append(f"{host}: service host rejected")
+    return errors
+
+
 def validate(profile, module):
     errors = []
     def require(ok, message):
@@ -104,6 +197,7 @@ def validate(profile, module):
         for host in ('i0.hdslb.com', 'i1.hdslb.com'):
             require(not re.search(rule.split()[0], f'https://{host}/bfs/archive/ordinary-cover.jpg'),
                     'Map Local: general Bilibili cover path intercepted')
+    errors.extend(check_routes(m))
     return errors
 
 
