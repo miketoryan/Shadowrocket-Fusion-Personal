@@ -170,3 +170,12 @@ assert.equal(apply(amapScript,amapX.replace('/1?', '/1/?'),amap).data.SplashScre
 assert.deepEqual(apply(bili,'https://app.bilibili.com/x/v2/splash/event/list2/?x=1',origBili).data.list,[]);
 assert.deepEqual(apply('scripts/zhuzher_ads_empty.js','https://api.5th.zone/ads/v3/type/8/items/',{}).result.data,[]);
 console.log('WeChat, Goofish versions, travel, splash and ordinary data checks passed.');
+
+const storyUrl = 'https://app.bilibili.com/x/v2/feed/index/story?build=1';
+const ordinary = {card_goto:'vertical_av',ad_info:{},image_infos:[1],course_info:{id:3},
+  story_cart_icon:{icon:'cart'},game_info:{name:'game'},free_flow_toast:'test'};
+const story = {code:0,data:{cursor:7,items:[ordinary,{card_goto:'vertical_ad_av'},
+  {card_goto:'vertical_ad_live'}, {card_goto:'vertical_ad_picture'},null]}};
+assert.deepEqual(apply(safe,storyUrl,story), {code:0,data:{cursor:7,items:[ordinary,null]}});
+assert.deepEqual(apply(safe,storyUrl,{...story,code:-1}),{...story,code:-1});
+assert.deepEqual(apply(safe,storyUrl.replace('story?', 'story/detail?'),story),story);
