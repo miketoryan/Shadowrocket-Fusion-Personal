@@ -1,11 +1,11 @@
 # 广告规则自动同步状态
 
-- **最近检查：** 2026-12-27 14:07（北京时间）
+- **最近检查：** 2026-12-27 22:49（北京时间）
 - **检查结果：** 有变化待审核
-- **规则有效更新时间：** 2026-12-24 09:35
-- **上游文件：** 9 个；发生变化 1 个
+- **规则有效更新时间：** 2026-12-27 22:44
+- **上游文件：** 10 个；发生变化 2 个
 - **本次发布：** 0 条；因异常或校验失败暂缓 0 条
-- **持续待审核：** 4429 项；失败 0 项
+- **持续待审核：** 4403 项；失败 0 项
 
 每天北京时间 08:30 计划检查，GitHub 调度可能延迟。只有正式模块内容变化才刷新模块有效更新时间；单纯检查或待审核不会刷新。
 
@@ -15,8 +15,9 @@
 
 | 上游 | 结果 | 规则变动 | 内容 SHA-256 |
 |---|---|---|---|
-| [AWAvenue](https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt) | 检测到变化 | +0 / −0 | `71d54c48fa24` |
-| [fmz200-exact-ad-domains](https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule) | 无变化 | +0 / −0 | `b6f9d7b16a13` |
+| [AWAvenue](https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt) | 无变化 | +0 / −0 | `71d54c48fa24` |
+| [217heidai-DNS-Lite](https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockdnslite.txt) | 首次建立基线 | +0 / −0 | `f7f3c0ab6fe4` |
+| [fmz200-exact-ad-domains](https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule) | 检测到变化 | +1 / −1 | `e26b5767922c` |
 | [app2smile-bilibili-json](https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-json.js) | 无变化 | +0 / −0 | `748ad16a9253` |
 | [app2smile-bilibili-proto](https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-proto.js) | 无变化 | +0 / −0 | `70fa7cf0e339` |
 | [zirawell-umetrip-ads](https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/umetrip.js) | 无变化 | +0 / −0 | `64db067778ac` |
@@ -24,3 +25,5 @@
 | [app2smile Tieba](https://raw.githubusercontent.com/app2smile/rules/master/module/tieba.sgmodule) | 无变化 | +0 / −0 | `b20d792a1f44` |
 | [ddgksf Weibo Ads](https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeiboAds.conf) | 无变化 | +0 / −0 | `9cc47e68231a` |
 | [fmz200-taobao-script](https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/myBlockAds.js) | 无变化 | +0 / −0 | `4cf621004248` |
+
+已由域名拦截覆盖的接口共 26 项，另列在 JSON 的 covered_endpoints。待审后缀中有 58 项已拦截主机本身，扩大到子域仍需审核。
