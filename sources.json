@@ -142,6 +142,7 @@
       "min_domains": 2000,
       "max_domains": 18000,
       "max_bytes": 800000
-    }
+    },
+    "content_review": true
   }
 }

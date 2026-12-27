@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import review_queue as queue
 import hashlib
 import json
 import os
@@ -299,8 +300,6 @@ def write_json(path, value):
 def write_reports(root, report, state):
     reports = root / "reports"
     reports.mkdir(parents=True, exist_ok=True)
-    write_json(reports / "upstream-state.json", state)
-    write_json(reports / "upstream-review.json", report)
     label = STATUS_LABELS[report["status"]]
     module = (root / "Module.sgmodule").read_text("utf-8")
     stamp = re.search(r"(?m)^#!desc=仓库更新时间：(.*)$", module)
@@ -324,52 +323,22 @@ def write_reports(root, report, state):
     for source in report["sources"]:
         if source.get("warning"):
             summary += "\n- " + source["warning"] + "\n"
-    exact_only = sum(bool(i.get("exact_only")) for i in report["pending"])
-    summary += (f"\n已由域名拦截覆盖的接口共 {len(report.get('covered_endpoints', []))} 项，另列在 JSON 的 covered_endpoints。"
-                f"待审后缀中有 {exact_only} 项已拦截主机本身，扩大到子域仍需审核。\n")
+    exact_only = sum(bool(i.get("exact_only")) for i in queue.history_items(report))
+    if "review_archive" in report:
+        highlights, detail = queue.render(report)
+        summary += "\n## 分类与变化\n\n" + highlights
+        summary += f"\n{exact_only} 条后缀仅拦截了主机本身，未自动批准其子域。\n"
+    else:
+        summary += f"\n已由域名拦截覆盖的接口共 {len(report.get('covered_endpoints', []))} 项。\n"
     if report["errors"]:
         summary += "\n## 失败原因\n\n" + "\n".join("- " + e for e in report["errors"]) + "\n"
+    write_json(reports / "upstream-state.json", state)
+    write_json(reports / "upstream-review.json", report)
     (reports / "status.md").write_text(summary, "utf-8")
-    detail = (
-        "# 上游变化与持续待审核清单\n\n"
-        f"最近检查：{report['checked_at']}（北京时间）；结果：**{label}**。\n\n"
-        "首次运行建立完整基线，清单包含尚未采用的历史存量，不代表当天新增；首次纳入追踪时间不一定是上游最初发布日期。后续比较新增、删除及内容哈希。"
-        "待审核项目会持续保留，不会因第二天没有新变化而消失。"
-        "来源规则被删除时，不会擅自删除本地人工规则。\n\n"
-        "完整条目、来源、原因、增删和脚本哈希均见 [upstream-review.json](upstream-review.json)。"
-        "下方每类最多预览 30 项，JSON 不截断。\n\n"
-    )
-    groups = {"豆瓣": r"douban|frodo|erebor", "B站": r"bilibili|biliapi|bilivideo|hdslb", "京东": r"jd\.com|360buy|jdcloud", "闲鱼": r"goofish|idlecommerce|idlehome", "高德": r"amap|gaode", "网易云": r"music\.163|music\.126|netease", "中国联通": r"10010"}
-    groups.update({"住这儿": r"onewo\.com|5th\.zone|4009515151\.com", "当当": r"dangdang|ddimg",
-                   "航旅纵横": r"umetrip", "小宇宙": r"xiaoyuzhou", "微信": r"weixin|wechat", "百度网盘": r"pan\.baidu|baidupcs"})
-    detail += "## 常用 App 优先查看\n\n按域名和接口关键词推测归属；共享域名及上游整行主机列表可能误归类，须人工核对。\n\n"
-    for name, pattern in groups.items():
-        items = sorted([x for x in report["pending"] if len(x["line"]) < 1000 and re.search(pattern, x["line"].replace("\\", ""), re.I)], key=lambda x: (x.get("last_changed", ""), x.get("first_seen", "")), reverse=True)
-        fresh = sorted([x for x in items if x.get("first_seen") == report["checked_at"] or x.get("last_changed") == report["checked_at"]], key=lambda x: x.get("first_seen", ""), reverse=True)
-        detail += f"### {name}｜本次新增 {len(fresh)} 项，历史待审 {len(items)-len(fresh)} 项\n\n"
-        for item in (fresh + [x for x in items if x not in fresh])[:20]:
-            tag = "新发现/变化" if item in fresh else "持续待审"
-            if item.get("exact_only"):
-                tag += "（主机已拦，仅审核子域范围）"
-            detail += f"- **{tag}** {item['source']}（首次纳入追踪 {item.get('first_seen', '未知')}，最近变化 {item.get('last_changed', '未知')}）：{BT}{item['line'].replace(BT, chr(39))}{BT}\n"
-        detail += "\n"
-    detail += "## 本次上游新增与删除\n\n"
-    for change in report.get("changes", []):
-        if change.get("baseline"): continue
-        for action in ("added", "removed"):
-            items = change.get(action, [])
-            if not items: continue
-            detail += f"- {change['source']} {action}：{len(items)} 项；完整明细见 JSON。\n"
-    detail += "\n## 按规则类型查看\n\n"
-    for category, count in sorted(counts.items()):
-        detail += f"## {category}（{count} 项待审核）\n\n"
-        for item in [x for x in report["pending"] if x["category"] == category][:30]:
-            line = item["line"].replace(BT, "'")
-            detail += f"- **{item['source']}** — {item['reason']}\n\n  {BT}{line}{BT}\n\n"
-    if not report["pending"]:
-        detail += "无待审核项目。\n"
-    if report["deferred"]:
-        detail += f"\n因异常批量变化或发布校验失败暂缓：{len(report['deferred'])} 条；原因见状态报告。正常更新不按数量分批。\n"
+    if "review_archive" not in report:
+        detail = "# 上游待审清单\n\n详见 [完整检查明细](upstream-review.json)。\n"
+        for category, count in sorted(counts.items()):
+            detail += f"\n- {category}（{count} 项待审核）"
     (reports / "interface-updates.md").write_text(detail, "utf-8")
     action_summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if action_summary:
@@ -387,6 +356,10 @@ def run(root, config, fetch=fetch_text, check=validate_candidate, stamp=None):
     old_module = (root / "Module.sgmodule").read_text("utf-8")
     policy = config.get("sync_policy", {})
     candidates, attempted, pending_keys = [], set(), set()
+    previous_report = read_json(root / "reports/upstream-review.json", {})
+    prior_by_line = {(i["source"], key(i)): i for i in queue.history_items(previous_report)}
+    use_queue = policy.get("content_review", False)
+    decisions = queue.read_policy(root, use_queue)
     ledger = state.get("pending_ledger", {})
     old_ledger = dict(ledger)
     cross = policy.get("cross_reference")
@@ -427,6 +400,8 @@ def run(root, config, fetch=fetch_text, check=validate_candidate, stamp=None):
             pending_keys.add(identity)
             ledger_key = sha(source + "\n" + key(item) + "\n" + reason)
             before = old_ledger.get(ledger_key, {})
+            if not before and use_queue:
+                before = prior_by_line.get((source, key(item)), {})
             seen = before.get("first_seen", stamp)
             changed = before.get("last_changed", stamp)
             signature = extra.get("sha256")
@@ -482,6 +457,11 @@ def run(root, config, fetch=fetch_text, check=validate_candidate, stamp=None):
                             "上游脚本内容尚未审核；不自动替换本地脚本",
                             sha256=fingerprint, previous_sha256=prior.get("sha256"))
             for item in current_items:
+                # Decisions cannot insert any code. A changed requirement reopens review.
+                token = queue.identity(dict(item, source=sid))
+                if token in decisions and decisions[token]["decision"] != "watch":
+                    pending(sid, item, "按本地审核记录处理")
+                    continue
                 if covered(item, old_module):
                     continue
                 blocked = blocked_endpoint_host(item, old_module)
@@ -522,13 +502,12 @@ def run(root, config, fetch=fetch_text, check=validate_candidate, stamp=None):
         except Exception as error:
             item_status["error"] = f"{type(error).__name__}: {error}"
             report["errors"].append(sid + ": " + item_status["error"])
-            previous_report = read_json(root / "reports/upstream-review.json", {})
             report["covered_endpoints"].extend(
                 x for x in previous_report.get("covered_endpoints", []) if x["source"] == sid)
-            for item in previous_report.get("pending", []):
+            for item in queue.history_items(previous_report):
                 if item["source"] == sid:
                     pending(sid, {"category": item["category"], "line": item["line"]}, item["reason"],
-                            **{k: v for k, v in item.items() if k not in {"source", "category", "line", "reason", "first_seen", "last_changed", "review_status", "exact_only"}})
+                            **{k: item[k] for k in ("sha256", "previous_sha256", "evidence_source") if k in item})
         report["sources"].append(item_status)
 
     chosen = candidates
@@ -557,11 +536,16 @@ def run(root, config, fetch=fetch_text, check=validate_candidate, stamp=None):
         match = SIMPLE.fullmatch(candidate["line"])
         if match and match[1] == "DOMAIN-SUFFIX" and match[2] in rule_index(active)[0]:
             candidate["exact_only"] = True
+    if use_queue:
+        queue.classify(report, previous_report, decisions, active)
+        for item in queue.history_items(report):
+            ledger_key = sha(item["source"] + "\n" + key(item) + "\n" + item["reason"])
+            ledger[ledger_key]["status"] = item["review_status"]
     if report["errors"]:
         report["status"] = "sync_failed"
     elif report["applied"]:
         report["status"] = "auto_updated"
-    elif report["pending"] or report["deferred"]:
+    elif report["deferred"] or (report["pending"] and (not use_queue or report["new_review_ids"])):
         report["status"] = "review_required"
     elif any(s.get("changed") for s in report["sources"]):
         report["status"] = "observed_no_publish"

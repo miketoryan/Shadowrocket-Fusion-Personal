@@ -1,0 +1,562 @@
+[
+  {
+    "decision": "adopted",
+    "note": "酷狗广告素材，仅精确主机",
+    "ids": [
+      "f809562f3aa8db4fc00a80686fd7d3a339157a0872e7ffabd02da5b0ec845e8a"
+    ],
+    "requires": [
+      "7a7d750cb519fcf42bd12a06ea2ae93001f3bb89bb8cff4f21ad8040c6b42c6a"
+    ]
+  },
+  {
+    "decision": "adopted",
+    "note": "OPPO 广告文件，仅精确主机",
+    "ids": [
+      "e96b766d7e81bc6fb802a6cff6a1dee69c858832edea082e30ebd034cd4eb269"
+    ],
+    "requires": [
+      "d229bc0f188f9a2ca6928cc65bde4d320f26a1465e983ce54753f9196f245fa9"
+    ]
+  },
+  {
+    "decision": "adopted",
+    "note": "酷我移动广告，仅精确主机",
+    "ids": [
+      "c6b4fc2bf02bee6e0db1a111e2daea98e3da08be3f54f9a9c145cceb743c7da6"
+    ],
+    "requires": [
+      "405902190aa9af9055af843b643f9918a273d6bf23dcbd2699c0ff7cd6265d7f"
+    ]
+  },
+  {
+    "decision": "adapted",
+    "note": "酷狗开屏素材，仅拦主机，不按关键词拦截",
+    "ids": [
+      "729a0a3011df0306781f05a874716d6aedf51de2117c9bc26137ab06352e1d21"
+    ],
+    "requires": [
+      "edff6cd1769ae1d9c51c63e196b48f2b9222be173b83839515cc0610dece97c5"
+    ]
+  },
+  {
+    "decision": "adapted",
+    "note": "腾讯视频开屏素材，仅拦主机，不扩展子域",
+    "ids": [
+      "146adb1bc3c2b56355075b40c61414bb85d592795d8cddeb82c4d4c6fca8f7f7"
+    ],
+    "requires": [
+      "929deaebefd4ce632aa9a25ec44b3fa8ba0700db61cad07f1adca1d76c131401"
+    ]
+  },
+  {
+    "decision": "adapted",
+    "note": "一淘查询只匹配明确的 tao_splash 参数值",
+    "ids": [
+      "2e871e9e9b376cd93a7a4ba85f7736962d89c1e37d8596482338a32af9e6ed9d",
+      "907e5b66ac590854e6df3fe8f35771967e42e96fb5aba4eb803f93937e18e0ae",
+      "b43eae669f22fe53cf1b7eb86cbeb176966f976658713d15645adaa8d2ea5e51"
+    ],
+    "requires": [
+      "858ab276ae72fa0d0690e5c7e93e3a90de97d210e6d1edc9a4adac871dfec9d9"
+    ]
+  },
+  {
+    "decision": "adapted",
+    "note": "电影广告仅处理广告查询和加载横幅",
+    "ids": [
+      "7391d2658454c5a3deaec54bb54655e570839a4bf9273356804d767e514f9bd8",
+      "617559b825f667980a5e622e8892486d0201c5cf9f30fe4786d9f0174077eb57",
+      "45279460fef944a3510d4ffca846b2d920849e266ebc4d58285636564c22355e"
+    ],
+    "requires": [
+      "9cadd66ab38cb78a0237ad47fb4bc499469c9d4f6ecfe4b1d15286c4729ade11"
+    ]
+  },
+  {
+    "decision": "adapted",
+    "note": "菜鸟限定三个广告方法，保留包裹和订单查询",
+    "ids": [
+      "736a2ebc37077bbe89c51dd9e8abefe89f18d285ef072c05a9fe6b098d2c3bfb",
+      "2ea5e4f7211e6c611721eaf2f0548455f55021e72e401c12e78dc114063484c4",
+      "b7cd1c574b84c6de986f151ebc2a2b63acc6eb1df67655938b76c942ed80a9b1"
+    ],
+    "requires": [
+      "b3c022d609f502ad65180bf36eaf1ba4f87c7eb10deeb23862df888a69d0f538"
+    ]
+  },
+  {
+    "decision": "adapted",
+    "note": "B站竖屏仅清理三种明确广告卡，不删除课程、图片和商品字段",
+    "ids": [
+      "82bfb1df3500526fe09477f2c403fd7a288342f214c4dd3c94ac619dd20fbb7d"
+    ],
+    "requires": [
+      "416ab2b8a81fc913750ac09ecdb518a1b0d8d643d101d9a2169421ddcbffa784"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "现有广告接口规则直接返回空对象",
+    "ids": [
+      "1d3516f4e85fa16a510f43795c349ef3d104b506ecc9f2659dc3a1cfb12cb2bb",
+      "13fd154002398c959bb82c0ba3a860c5d08b09604d32660be1a1ea39753b648a"
+    ],
+    "requires": [
+      "113377393d3e3105b1be55d4c460fa18ceadbf3d9323ee48c432931bc70bb1cb"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "豆瓣 common_ads 已单独处理",
+    "ids": [
+      "7869c3c26d012038f61e51095dc1bebb8faccd5a96f43ad882ecf9a9bd8025b2"
+    ],
+    "requires": [
+      "e85afa7de07266df43ce8bad41e0101b0060750b8bebfc5cfbf2d98234d6f0b5"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "豆瓣 app_ads 已单独处理",
+    "ids": [
+      "74701097a633cf8b95de83b1eb4b077e951ff4e1847892f0e1ca223796edec86"
+    ],
+    "requires": [
+      "62a10f7fabe2f36ef7b3b337f41df7c3443c68ff0ccb1daf757ef272d1aa5906"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "高德 m5 启动广告已处理",
+    "ids": [
+      "7873d0fd89fd883c0e7afd6e8b95d28227ed13ecf3dd3c2baf75d36717232e38"
+    ],
+    "requires": [
+      "aa835b2144ff0ec6f1dfa9238d4383fae36b8cf46f28a4bdb5ce6d58a35d609c"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "联通两个开屏入口已处理，保留账户信息",
+    "ids": [
+      "9b596fdc74f6d844530d043ee90daad6bcad32e58048fed9208e3dfaa388970d"
+    ],
+    "requires": [
+      "5ac74a3ec79b5787441cfe8bb9429d0f68dd0c82104525da6b69ed8db81b376e"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "住这儿广告列表已处理",
+    "ids": [
+      "6181bd92e064171b732921dc64405a6d611529bbf335ae7962ca214c8b0c3ad4"
+    ],
+    "requires": [
+      "5e95261fe01ba2ba17072d20ca641c1f664a45bc409ac46d5100f6f0693a20d2"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "B站开屏已有四个独立路径的空响应脚本",
+    "ids": [
+      "b16cec82415b7e04f82e274afcc76a49911d18c6402052247015dd226286bfe0"
+    ],
+    "requires": [
+      "d7683bc5076d9b6472ec96a9b0694b70c3d8e90cc44254178f0e686f2043e3a2"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "淘宝启动接口已使用固定提交的脚本",
+    "ids": [
+      "78ad9171cb04227af284a07647f908109d9b4be87a7d70133af94ed1b8ec3e7f",
+      "76b741f7dbd5b3912d3999cc7119602cc5d2895978b014014c62de964ca7ab80"
+    ],
+    "requires": [
+      "af465c1080a8c05d8f4704826a03d4516889f4f626913b8ce6cdf3dbb61f92f4"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "淘宝活动弹层已使用固定提交的脚本",
+    "ids": [
+      "d5189a9f1225305b2e25b42723807750d075a9ae89205facc45952525efc4347",
+      "77b94bf63ada33449a896895f5c2fbe32362ffdf37b54c67bd7045c596cfcc18"
+    ],
+    "requires": [
+      "b172d705eb294b3b52567be23d74068d042a74df3cf39393e19ed89cfff355aa"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "美图开屏已有指定路径拦截",
+    "ids": [
+      "946d9d7e8e05df55d35ab1f7ced9efaf8d019c85f210af586cc9564e13e5741c"
+    ],
+    "requires": [
+      "92e90ffba04d65bdc462587f82ec8546aa7655d90de624b5d5203e594401fd4a"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "微店开屏已有指定路径拦截",
+    "ids": [
+      "91d842207f63ca6f06b1278e4ea1a85098fd61e88e219d657edfae85554b0a39"
+    ],
+    "requires": [
+      "f0bd3c0ee26f52e846998ee3b09c2e02674fc1b03172b3253c3751068870335b"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "京东两个广告域名均已拦截",
+    "ids": [
+      "04069ff31294134314fe34ce342f2269645052493c3ebfa048db756e31ffb555"
+    ],
+    "requires": [
+      "b1fcf80f7e5e2dec61a08caa343b20ddb4e0f1183f204f4c9b3b59f396e271f7",
+      "4bb3862de9de9351259adb19bb70940a8027572a8f41f029aeaa49489fe29c0f"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "公众号文章广告请求已单独拦截",
+    "ids": [
+      "e1631859fdb56d8ac59e1b72e7ed61022e4d572b89224b0c70a6a2bd6c8e93dc"
+    ],
+    "requires": [
+      "d75ff9afe21db0c1feffb2eef556d36b3968b071d231e7d1b0ddf09e9023cdc1"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "闲鱼已处理已知 1.0 和 2.0 开屏响应，未知版本不强制替换",
+    "ids": [
+      "622b91b84df7868eb77c5689f91e07346642a95b3c71195f05fef729d437aa01"
+    ],
+    "requires": [
+      "e20298f4c02f66619788e35f529b484973d817463851883ac001c89195cae0ec"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "京东启动响应已由本地脚本筛选广告，保留正常字段",
+    "ids": [
+      "029c9e3601a3e14890d1f44379a362c0bf262ea64c162f29fb3ead06fafe7729"
+    ],
+    "requires": [
+      "93120fb662d885aba529081847fcf5c0cd0a2cd73b3bc2ce3e77d531d2fc1686"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "闲鱼首页及同城按广告标记处理",
+    "ids": [
+      "4062068c7a3b3138a4afbea09e9ac12f046bbad27c2a7d1a046d105f8af8cea0",
+      "662646577f672f16a4fa3e9cd2792d4b31e42577a98f035c719777cbecbaa2dd"
+    ],
+    "requires": [
+      "568cc56c77ac0659bcf1e30948fe2573f98e0af2b8b628c6c3871793763eda8c"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "闲鱼搜索已有明确广告卡片过滤",
+    "ids": [
+      "da973f4a3489530ea9169a91eeb018b986c22328890629d01671011ccd8a0f04"
+    ],
+    "requires": [
+      "077d47d1e9be851e7c7329855a526e1a5b760675210cea444dc23c07c2aa6dd4"
+    ]
+  },
+  {
+    "decision": "covered",
+    "note": "百度地图已有指定广告请求拦截",
+    "ids": [
+      "c8a762feb918b188cb2c077f22eca398ee5c680e6e17a12bc9949d9a6bd887bf"
+    ],
+    "requires": [
+      "573d401d8a519e82c85c243724c8b5d2556cb64c8723350bedbf7f89101b0475"
+    ]
+  },
+  {
+    "decision": "skip",
+    "note": "不干预浏览器安全、青少年设置与会员界面",
+    "ids": [
+      "c737949923316f2981137fbf2dcd6e8e27a24be058c454997d0d100b9615b9ab",
+      "b45227f7784176e2bd5634aa8c2f5f9bc080ee95404430a8a73a014146034433",
+      "86888eca3206d41278b005aeb2a64c3b4a1df4ed8c12b70871eb80631500dc50",
+      "37db705be7004e639b6379032eba9f0b9adf4bd07e1285fa6c10962af6351396",
+      "fdf433e5db5325113209260d2c37106e6784bdc0c36bc3564ebda2cb9ec456d3",
+      "a6b7587a675abf87587e4dc6a223556cf2f9fe502f096acac9adb0b51766caf2"
+    ]
+  },
+  {
+    "decision": "skip",
+    "note": "保留安全浏览与微信安全提示",
+    "ids": [
+      "6c56b053922c629c32c69a21569c53fdfafb2a49761c75a5394dc8b97979e682",
+      "964cd2fcf4ee769f945095e3ba17af9057cf58d579a190414fceeb12a6df6960",
+      "10e5c4023f515b0b62cb3fd4fe5dee280368b9e2a544399a22adb923a053b629",
+      "b51e0700e9a50aba36854dffbbbc2d56e8c0c69e04834e037065cc358cc14d9e",
+      "b2ef2d6f6ded8f695b854d989f06cf94f1080847f0fb531106975def595788ea",
+      "65850dc247c9852288abafd6948ef517c9d0850a9c0fba99472fe5ee815f5e80",
+      "6bef5669f4d710cc70d0b9100777ae6b97512d2372f180e73ab04f0b6138fc2c"
+    ]
+  },
+  {
+    "decision": "skip",
+    "note": "整段拦截可能影响正常 API 或初始化",
+    "ids": [
+      "a53b1e71e3d932a983b97d03a850e15a2a5b799eed9daed04493c8a6b833b894",
+      "ca7fd4935744ac638b34d9120a1e48666a5f859eeeceecabe67da23a76312be9",
+      "b9021f08e2cdd871ba9a38e7731c879bea7441e7d655508ea00adc39f05da024",
+      "6680af9c7c260485fa1877123f10e8317cee26534dc8824e3e9aac1e80251b56",
+      "f6f1fa9685962898fb62d0b989d9ebe29d91f1b5efc5b3b9fc4ebe9bdc357ef5",
+      "e230c646f9cc67c3ea47cef7a0f347a22daf26e3e9eeaba9d34dca0fa58e35ee",
+      "5fb23d7ef8614e38de02ee7d667d8bab9389262cffb241400bb4c574182ab132",
+      "3988cf3bea0def2014dbadb3cbf27750d8dabfffc7e0e5ae3dd48fc61aeeba1c"
+    ]
+  },
+  {
+    "decision": "skip",
+    "note": "不整域拦截正常解析服务",
+    "ids": [
+      "fa092fb31d4840d221255d6c22a936395fb5db6cdfd979ace1dab5151f0bc946",
+      "12fd3054cd77d12eca1e30541342bb82e8d1643ca0074ba17113d4f9eef610d9",
+      "d3dda6ea6998fbf06b55d4cc5e286c33942967d937867ed3cf5bdda5b1b91b0b",
+      "4ebc056b7740cc42a255192b3d9fdac03077c8ff704129b70a0a9a93291f8293",
+      "c276937a317a657234acce4eb96dcd8723f9c39b55a69c858d1c99f1d18d7438",
+      "37706f8577febcc7ba65593f476019754915849cfbea884cf43bc90ef6ae3d17",
+      "e02af4b9564ea5a472737cbbe1780c4ccc2013b302a1a2bb1b15db922f18c64b",
+      "13b20cc447ff8eee9e1f2781d4eed32e20df6b45943af93827b2afd68f15edf0"
+    ]
+  },
+  {
+    "decision": "skip",
+    "note": "保留 YouTube Premium 原有行为",
+    "ids": [
+      "265c1ea3481607ef9432d82b843061f30ff5f7901ac5b6e5d827d398b01d472c",
+      "748d8b055a8d933e9d0597d0e51efae4837c93215be9286ce67df65d7d9003c7",
+      "6a2711d0bcda52d9e046d9fe58db3d3544e2427ab4e5e81e9fe545dd09f99c91",
+      "e75ffb2de0beaed53f9d01fb1bae20673e76cceda042452e9048c2fceff7a839"
+    ]
+  },
+  {
+    "decision": "skip",
+    "note": "不干预登录、银行及支付链路",
+    "ids": [
+      "02679c3177f4aae6c0fe4c9335349e6e42f3639e10b1e5309efe437b9e03dcec",
+      "b1c0e50e072e7a80b57af2a43fa7c0be6acffc9b0d5424e81fac32907f30c1c8",
+      "56d2bbcd1b626ac4ad4881fc73d5fd5b3636ec44e5b1a2d34f8216cf142a4c16",
+      "16e9ffa621ebdc3e1fc5a316a6345babdb5be74aa9a64be5b769bccadf3ca2d8",
+      "5a7a3ec34bc059aecb31d4c45646a766e2282a6faa52aa788e538f5067fdda72",
+      "78a413b26cd45b5034f5090339064ac8b16adb6c0a2c005ee2d90723dad10f69",
+      "92207232b1a84541c33ecb0624e8250f4a4c04d6f0ab106bae9bf526454c22df",
+      "7fc4f58c5340ac20e959acb40c8be5905d0057028fbed1b70d4290d3cc62a34a"
+    ]
+  },
+  {
+    "decision": "skip",
+    "note": "保留青少年模式、认证、支付与会员权益",
+    "ids": [
+      "1f90826cddbcce1aa811cb4622b301fa8654e5711087cefdb364e707d55a6373",
+      "d2b6412b7a9140894c1941d14af45843c9a3642158e38b99ff3b53621a5e24a9",
+      "a6675a309f7ac711f943af5ad2764a8d44ece9e694c98c5fc4f141b72e5af70d",
+      "3173e6b6d6d14b0ca6477d75798a181c4e51829a49d0da58d105a83b091a2b48",
+      "fd1802885c164493b57c15076691662512f194a79d0f633c7da04143b54516c2",
+      "3a31c7f1f92374e9dd778f1d5a7fa696c6f77673cb81a78104287ca39064827f",
+      "587f00375a8ff1ce61f9ca9f43fb73041e67cee7d79edb90f92f155abb5e338b"
+    ]
+  },
+  {
+    "decision": "skip",
+    "note": "不能用广告空响应替代账户、初始化、搜索或分类数据",
+    "ids": [
+      "1112dab8a746fa7c048e4d19c79c307e4a40a87f37aad1c3da27496e7130faa8",
+      "81aa17f58e061cd6fede6911c9b13b2e959c64675b1a676edb29b21397ec4944",
+      "04fefe7dda623469b3f65ac93b6ff23d87e88abb29330ccdd2f05d522d7f87b8",
+      "bd5ad903e748b550c752729e4c90e94ca8225192aa3c50c5e1b9866c922156e3",
+      "431948ac3db6ebd52e7886dd7013bbfb96ae6634cc16df77d6b54e4e0788ee14",
+      "89adfc274d67fb0896f36d963880487ea36c56c4abafd39f1f1dec8e6cc4a833",
+      "2a4b257b0d717d894532f26b2ceb7b19ed5c7fa23e0795e31853ebeeb41a84e5"
+    ]
+  },
+  {
+    "decision": "skip",
+    "note": "保留普通推荐、访问记录、订单、结算与搜索功能",
+    "ids": [
+      "ce2cc29debe0a94c352c474159ac589d55e35273d1b1bf685a7ba2684597210e",
+      "c404838026a0bd5836b06b4743e6d9482d27c11910497ddcf2d8f6d83962b9b1",
+      "1d2ac86a8387123b3e34893d2e5d49c64de5a63b163f04d921700c717aff08fa",
+      "b99c15bd8959ba37d62273bbad88f314dfb0c49b89ad8f984a135962cb8cee70",
+      "82e8bf8bd1252f90761d15b9597f89c761a2a4795d2e0233caa029c7f609b8c1",
+      "57a32f8a961f70432915fee4afa1bf0a5ab1b3f828ed366e5543ca2e39214244",
+      "c7a959b723a44ca22c43a938a79a0466cd72004120ab53bcff94735790109ca5",
+      "6a2b8413bc85cbbc80990686d363c665b89464952ecba7530fe52a075ec612d3",
+      "9d7d645704a3509b448183cf5a15237106cc3c7df834e42437693066a5c0f0d4",
+      "b29c98d9b2b955f2a664768dc9b28ae6d25dd9a4b40c27b1759f65ebac22f602"
+    ]
+  },
+  {
+    "decision": "skip",
+    "note": "不接受跨主机通配或混合正常配置的整组拒绝",
+    "ids": [
+      "fec81733830b0ba6a8129d74274e75ff33b280d5d4c7f1d8128ea72c69733ad2",
+      "e5a411d97e7ab86cdff42c6f4b7b5040ffb162c76b59354dfc3de7f56708a1bb",
+      "eb632cdc857f5f5b31478ca7c475e558e362a728089d9752e32cc69385fe8517",
+      "7d721c41217f4f08d214ce9f8dacbb19c2e7345dbe2c66998a3e16912bd1a937",
+      "0f76ac9a6bbf1406b5da433fae72c5ff0745c32c74a3232361607c1477995c3c"
+    ]
+  },
+  {
+    "decision": "skip",
+    "note": "缺少专用广告主机证据，不按固定 IP 或网段封锁",
+    "ids": [
+      "db6c9b0a49bc92d1346a596cf6552fb118df044af269349bc54f75915632b75b",
+      "13573d3d47dc5d11458e4a71a296dfe0c7c21ac3e9c88bded8e56b2e5e4edf34",
+      "46f3cfe39e3878d1d9792c6cf2f8e55a1078458319e55e749c235fbf8fd89196",
+      "589937e27d7b0839635b3bdc91b9d43548ea2f2f531226ed7deed04223ef4875",
+      "728af79d11948a35fbd94412b61bb2fbc2e9cae3fdb978dafbe48505c76a1385",
+      "fe044df7ae07e1b60690f890b65bfc1ddbebd70dd36aee84eaa6ef62f70c5d96",
+      "6c8bd53f2b57f2cc6abad6512dbcfff59c8353497f7ab99a2a7e3cd11b4c12ac",
+      "39aaaf7ee568bddb1b2fd0a75c981beb47b48b4b62a98687afa9813331886334",
+      "a5bece6cc59a50af692ecd3ec7f9e03a6162b17500ff7f221912f730a606f068",
+      "c78b26bbdeb56bfafe3d2803c04db2c41cde48e0a07ccaf8dadf619b5f32a849",
+      "85ac0b2a1d8e0229d708de9562e5dde342e530a51782572698821a66557cecfb",
+      "7e40209a8b57ac88a036d7aef648e3dcdfd3a907aaa60917f576c405c1b38df6",
+      "b44add81d2ca759458126c922e188da1f74cd4b8e325218c556867fe0ee70c1d",
+      "5df01e050b6140c7581350ad9e6fadbb245c860e6abc7f9a65f0c4f2f2d7080f",
+      "bc4b3c6b6857e2ce1c5a3356d4e73eac3d81f423d2b8c6419903bda7e059f5d1",
+      "0080f3d9556ac75c5b927cc2d024d34bf2fa77220b5096687950cbdaabd3b2fa",
+      "3dc281c711e7e1fb13f1ffa65eae5a841a81329e653becc05789289dd51f7c18",
+      "31e55bede535ab5b1986aac5f824856d748275f456f1db7668b41435b3039199",
+      "1df7a7e4822f0cb7c243f20449fc13e63ae1dc49b33448e0e76a8ef5d25ee97a",
+      "e1e5b0100ff36a87f830d1ff7df6ab5cf1261c46028f2c0bdc996d8196d8695c",
+      "f54dc04bfacdff09aec3b9b311c8d7af4382a324bffa98ddefeada5bfc78ec89",
+      "8953e4992d5984eb491cebb0b663e85544422c4326b7ba93218d1dfa3e9643c2",
+      "46144fce18b22fe9da64717ae696864ea161f6a52954cbe20c2fd6a2f52795e0",
+      "f8918c2fa5ca70ee2f844e05fd1dc35dab33ff92614723f49976061eef02c2f9",
+      "4c55f428387672280892f431f6bff5e1b06289b248e30e6e69f1562129740cc1",
+      "78165dfa330f2f530fd9abcddffae20f81d30a12f6bd571d5ecdf12c39b99c7b",
+      "8d8e977251a5023882dccbe28362c1be35c2654260b1f35633ec6bda6f45fc67",
+      "2cd620dfc25c935c56aba5edf4018ca4c4e45dd969b5fe1d60f1106007c312fb",
+      "baaf7bb4c9bf925d6fac9bf19cf63f035de7973efc7b83472658890d7b844357",
+      "7e861065b2841a5543703b4391422a018d8b6ce71eebb7bdcc8261fdbf6e9e10",
+      "18045217f55979189cc2328815b57fdd92ff3210e75bed6a8e3a51775e014662",
+      "e0cc44aff5f712ac874cdba931e7316ef4810ca9d7aa8661e9a968bc490881a5",
+      "9b5c565bee2ea154a517bd4312e63d1f7cfdac7c8a49ee86806ea4c9a6c3b167",
+      "5cb0e737f692a94d2060f5363459da2656a9f63fc67e2f1f74b247c7dbea8846",
+      "887efab12e77097eb5429a5816d2eaeeff887e909b0726a874c25ee276eac5a6"
+    ]
+  },
+  {
+    "decision": "skip",
+    "note": "保留 Apple 服务原有网络策略，不扩大 Apple 域名拦截",
+    "ids": [
+      "963920309ea748321cf1dc39205b26d99c7ce6636d5b0d89d63e6b2d5ab7d01e",
+      "e0fce0bd9f20131fd64ff2b0ac4372065da8cba79626c9e2416598f02b877b66",
+      "ec6f7e092252f91404e518e953c4ba8250a51106c3a194bf19936fbb50624acc",
+      "885b71e3ba5aa1d1c2e472df7e1f5dc59bec9a99af814e1bcf5cc539299a64e6",
+      "510a1ace7aceec63a726b33efbdc898f3171bc9a6da62ae4f9e82896f615bfed",
+      "b42e27e1a0aab42f60162ec217ed0111a2167b87efc3dde99acafff9295496c2",
+      "27d684f79600f5e22acd17a35165ff695c41b67a4b7d5060c39e0cc8adacb7f8",
+      "e132963c89ca6d73bf2949de849f60c480082455100336a16698aef02cd4ccc4",
+      "617f95a3cdaa1096dae25f77ada7ee48fdbcff32a7b45846bbaa896b160e224f",
+      "ce469826ead1501ba6377a9ddbb99afa4dbe6759f853b0074601eae55d31db0b",
+      "4d8a952ad20aec361ed14457cbc8e860ea1784e936819e05449dc79c57f6e975",
+      "f9871e2e248f47c569493e0f4a0efeb23b9ff66df977370f0d1d1be0dad3da2d",
+      "d30a76436655f2445ca38341811d6f3fd4331abbb1513a2c2ea68d6e39a4b7be"
+    ]
+  },
+  {
+    "decision": "watch",
+    "note": "当当阅读启动页候选，缺少广告专用响应证据，不新增解密",
+    "ids": [
+      "7377c7e46cc965e87805f40fb0dad99dc9a0bf8b24f2769727c66b8c6d3c5fae",
+      "77b9dc30f0e561d9910943e292d4630d4b4ff0cb6fc6ded68ec564088db83ef5"
+    ]
+  },
+  {
+    "decision": "watch",
+    "note": "闲鱼混合页面需明确广告字段后才能过滤",
+    "ids": [
+      "d6ef8758a8a3fd1e1d35ab38f9100a970bbf4585a07640f80bec696bc549c5a2",
+      "0b746320b1583a957e254b02c9ac43ff89df2a7677c713648ca00f2adc775faa",
+      "f07119969ea0313ccdf1054961fea34c90a247b3cb1af31f002ff3fc14aa1e95"
+    ]
+  },
+  {
+    "decision": "watch",
+    "note": "启动资源并不必然是广告，暂不阻断",
+    "ids": [
+      "941cd4fb77ed61c72a50637f87978a75abbae29edf07e52536d1ead67452bf31",
+      "88bd833c5d33df2fc8daf3db55911b330f57792cb2fb17f13cd3cbf8d040bfb3",
+      "d87428d717850a73da857126aaf3858ce6fcce0bd28c402b95765a122db92558",
+      "edeb5b2fde4380088224068a692819846e2b6cdd99163e74915770cdf2eb101c"
+    ]
+  },
+  {
+    "decision": "watch",
+    "note": "需审查实际响应和脚本范围，不直接替换配置或播放数据",
+    "ids": [
+      "3948f6b26e9014535f82a2a8fa37c9717356a0ede2e84496cd7e888c7e93755c",
+      "6ef07101fc84fba2fbedd58d7ee7c3996d60ff690b44c7e4543f8d2733e62ae9",
+      "d12e7e65ab3ea331c1d840d0c585d875714a079a99cb47225f43dc2fa9778070",
+      "b687de61462a3be286a25dbe0559fc84a81420de6b166288826f25d0d59c03b2",
+      "4edacb6525ccb5f9f17a3cdeedc7c19fe643c3b554ac0fc90b1ba646e827ce52",
+      "9b0c3e4b01b74ef8753effbf1d3daf134ccbb92ef444455587eb4118cc10841a",
+      "dd13f1044ae606d76f986b3b437f431b8fb5e5c6185c6880001d256d5387dc56",
+      "46141a9a7a8220339d2d0183c6938fd8f1e98d7b8d387e99577773ede49f75d6",
+      "6e3061129e58980aaa993db64bef1be11f90960c8756afcbc4350e80d1bcd39b",
+      "f384aad81343939b42afab9a5dc82dbf2b54c965b61b9cf065d68b4d14b5add2",
+      "ea0bb0924bfbee39ad1633f5591e623fb20e39fc7657c0e921e0b654a504aa98"
+    ]
+  },
+  {
+    "decision": "watch",
+    "note": "返利图片路径多条重叠，暂不扩大素材域名解密",
+    "ids": [
+      "010737982af66b443f8e6a33155e1e4864d1752f3d2b77117b058479907ab77b",
+      "f1731a72e9075688ae966e476a8b2e5a4a4894189471fec9d909979f2969c533",
+      "6e17b3633613be38956595932cff600268feeb8536b17c584dc572b8903eff79"
+    ]
+  },
+  {
+    "decision": "watch",
+    "note": "有金融或登录业务风险，保持观察",
+    "ids": [
+      "65a870e1d1a619e26a4c4c9a031d9abac2c13a6ad1d7b87dc5d189186bf32f77",
+      "842dc654c9d5b61136aee0d01a23fb624a9db35d5a6dddeee864d035f80c459b",
+      "4a0b7147aa79d545cb48af16eb9793b55d268ca26df1533c181bc56e162dd695"
+    ]
+  },
+  {
+    "decision": "watch",
+    "note": "当前未解密该接口主机，缺少实机证据，保留观察",
+    "ids": [
+      "68a36292bd82cc4cffa63f240fb7311dc79463cfee1b60759538bb85d5fceed9",
+      "d27425a8ffdb15908d344189d73c21746fba27ad12ff6dfac77a490ef6174b64",
+      "beef0398a47f661a921c592fa7f0a546819485767065e7aeb829fb4618442464",
+      "ecaa401558fc6c6e56639cc84dda2ed72c25ff74c9c298c0051fb62e5e4b8641",
+      "9848a2292a3f19c19232de68b707a491525cbc68efd03253e8a8bc25230c8b26",
+      "c0ee357f6097435040ef29900e066cb4041d4a3d8ad9a22afc48f248731f06d7",
+      "a9fd2c8149928b28ab4f768ee9b4f285bac3dd260d8a40ff70ee340d4ab9cd55",
+      "cad4e8a9684552f84804f4b695d4dda596b14cf6620dbf4aecb53453a0dfa83e",
+      "acaa9c399cf399d4ae72775463121b30d11acf5f2439855f6208dbfc21896610",
+      "ed6a1fdaf8e75b9c3230cb59b05f0276f91ce7f99647a911524ce2610353d7be",
+      "b07eb9b0b62de0fcd84291331a10a31cf1951d9b53b5b04c18a7c2c4f34f4682",
+      "cf953812696c0dd67d57b8ddf3a635317999a1024bdcd451482cad236ecd91cf",
+      "549220b0cd75a344058a17f930256603fb9db5b3e8cb56609f33dacf8d85b083",
+      "1fac17e173ae4d762a87cbdf56da83a2a2a719227dad248bdc4c29eb0f5544b2",
+      "071f5fb7955d702b9ccf9311577c6cf956ebe4e0d549d5cd778d6d63f0518f59",
+      "63064e2abe457b14759768d5ea2a52f7eeffa73a18538c4ff2d852e5b39c15e2",
+      "a08e7cb7f47c7f21b3d708948e689e00bba6d6d85dece67b12011b4fa5c494ba",
+      "f30ecea004d89be9940d6b220a41eb55434fcd54895a04f42864f99134adf0c2",
+      "e1dd42b2d3ab4b5e4be40adcf97c7f19f4ba3fe610b109ea29245fe69a6dc997",
+      "ed793e04e99c75b805bb03e58027b0d9e4ea203d133aa524e338f36ac5d56fde",
+      "2ba4f9f4c4a588784f87645743e457db0f0c36ffde2d8376f2ee4c1b65336ebc"
+    ]
+  }
+]
