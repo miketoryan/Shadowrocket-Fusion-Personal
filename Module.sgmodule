@@ -1,12 +1,15 @@
 #!name=广告屏蔽联网版
-#!desc=仓库更新时间：2026-12-24 09:35
+#!desc=仓库更新时间：2026-12-27 22:44
 
 [Rule]
 
+# 2026-12-27 高德、京东、当当，仅精确广告主机
+DOMAIN,optimus-ads-ykx.amap.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads-union.jd.com,REJECT,extended-matching,pre-matching
+DOMAIN,a.dangdang.com,REJECT,extended-matching,pre-matching
+
 # ===== 2026-11-25 日志补漏：豆瓣广告服务器 / 微博实时开屏 / 网易广告素材 =====
-# erebor/ad.doubanio 与 iadmatapk 同时收录于 fmz200；仅精确广告主机。
-DOMAIN,erebor.douban.com,REJECT,extended-matching,pre-matching
-DOMAIN,ad.doubanio.com,REJECT,extended-matching,pre-matching
+# 豆瓣两条主机已由下方托管后缀覆盖。
 DOMAIN,bootrealtime.uve.weibo.com,REJECT,extended-matching,pre-matching
 DOMAIN,iadmatapk.nosdn.127.net,REJECT,extended-matching,pre-matching
 
@@ -26,7 +29,6 @@ DOMAIN,second-floor-pro.pf.jd.com,REJECT,extended-matching,pre-matching
 
 # ===== 中国联通开屏广告：2026-10-09 日志定点补丁 =====
 DOMAIN,smartad.10010.com,REJECT,extended-matching,pre-matching
-DOMAIN,m1.ad.10010.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ad.10010.com,REJECT,extended-matching,pre-matching
 
 # ===== 住这儿：正常业务直连（稳定性保护） =====
@@ -65,9 +67,6 @@ DOMAIN,ztoken.uyunad.com,REJECT,extended-matching,pre-matching
 DOMAIN,rpt.gdt.qq.com,REJECT,extended-matching,pre-matching
 
 # ===== 闲鱼补充 =====
-DOMAIN,df.tanx.com,REJECT,extended-matching,pre-matching
-DOMAIN,rdstat.tanx.com,REJECT,extended-matching,pre-matching
-DOMAIN,bdlog.tanx.com,REJECT,extended-matching,pre-matching
 DOMAIN,ipm.atm.youku.com,REJECT,extended-matching,pre-matching
 AND,((DOMAIN,acs.m.goofish.com),(PROTOCOL,UDP)),REJECT
 AND,((DOMAIN,g-acs.m.goofish.com),(PROTOCOL,UDP)),REJECT
@@ -1025,6 +1024,15 @@ DOMAIN,t-ads.xiaohongshu.com,REJECT,extended-matching,pre-matching
 DOMAIN,yk-ssp.ad.youku.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,ad.doubanio.com,REJECT,extended-matching,pre-matching
 DOMAIN-SUFFIX,erebor.douban.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.51wnl.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.bwton.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.cctv.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.duoduo.link,REJECT,extended-matching,pre-matching
+DOMAIN,ad.gameley.com,REJECT,extended-matching,pre-matching
+DOMAIN,ad.richmob.cn,REJECT,extended-matching,pre-matching
+DOMAIN,ad.ximalaya.com,REJECT,extended-matching,pre-matching
+DOMAIN,adse.ximalaya.com,REJECT,extended-matching,pre-matching
+DOMAIN,adx-open-service.youku.com,REJECT,extended-matching,pre-matching
 # END DAILY SAFE AD DOMAINS
 
 [URL Rewrite]
@@ -1054,19 +1062,16 @@ DOMAIN-SUFFIX,erebor.douban.com,REJECT,extended-matching,pre-matching
 # ===== 住这儿：广告接口 =====
 
 ^https?:\/\/mmgr\.gtimg\.com\/gjsmall\/qqpim\/public\/ios\/splash\/.+?\/\d{4}_\d{4} - reject-200
-^https?:\/\/z\.onewo\.com\/passer\/api\/ads\/v1\/8\/list - reject-200
+^https?:\/\/z\.onewo\.com\/passer\/api\/ads\/v1\/8\/list\/?(?:\?|$) - reject-200
 # 住这儿当前版本：日志实证广告列表接口
 
 # ===== 后续增强：网易云音乐广告下发 =====
 # 日志中 /xeapi/ad/loading/get、bidget、get、materialconfig 均漏拦；同时兼容 eapi。
 ^https?:\/\/(?:interface\d*|ipv[46])\.music\.163\.com\/(?:eapi|xeapi)\/ad\/ - reject-dict
-^https?:\/\/interface3\.music\.163\.com\/eapi\/ad\/prefetch\/select(?:\?.*)?$ - reject-dict
-^https?:\/\/interface3\.music\.163\.com\/eapi\/ad\/loading\/current(?:\?.*)?$ - reject-dict
-^https?:\/\/interface3\.music\.163\.com\/eapi\/ad\/iyunIds(?:\?.*)?$ - reject-dict
 
 # ===== 后续增强：高德地图开屏 / 推广 =====
-^https?:\/\/m\d+(?:-x)?\.amap\.com\/ws\/feature\/preheat\/bootevent(?:\?|$) - reject-dict
-^https?:\/\/m\d+(?:-x)?\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init(?:\?|$) - reject-dict
+^https?:\/\/m\d+(?:-x)?\.amap\.com\/ws\/feature\/preheat\/bootevent\/?(?:\?|$) - reject-dict
+^https?:\/\/m\d+(?:-x)?\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init\/?(?:\?|$) - reject-dict
 ^https?:\/\/m\d+(?:-x)?\.amap\.com\/ws\/valueadded\/alimama\/splash_screen\/?(?:\?|$) - reject-dict
 ^https?:\/\/oss\.amap\.com\/ws\/banner\/lists\/\? - reject-dict
 ^https?:\/\/m\d+(?:-x)?\.amap\.com\/ws\/shield\/search_poi\/tips_adv\? - reject-dict
@@ -1087,8 +1092,8 @@ DOMAIN-SUFFIX,erebor.douban.com,REJECT,extended-matching,pre-matching
 ^https?:\/\/webcast-open\.douyin\.com\/webcast\/openapi\/pangle\/setting\/.*package_name=com\.douban\.frodo.* - reject
 ^https?:\/\/api\.douban\.com\/b.*\/common_ads\?.* - reject-dict
 # 返回空 JSON，避免仅断连接；frodo 分支只覆盖明确广告路径。
-^https?:\/\/api\.douban\.com\/v\d+\/app_ads\/.* - reject-dict
-^https?:\/\/frodo\.douban\.com\/api\/v\d+\/(?:app_ads\/|erebor\/feed_ad(?:\/|\?|$)|movie\/(?:ad|banner)(?:\/|\?|$)) - reject-dict
+^https?:\/\/api\.douban\.com\/v\d+\/app_ads(?:\/|\?|$) - reject-dict
+^https?:\/\/frodo\.douban\.com\/api\/v\d+\/(?:app_ads(?:\/|\?|$)|erebor\/feed_ad(?:\/|\?|$)|movie\/(?:ad|banner)(?:\/|\?|$)) - reject-dict
 # fmz200 的豆瓣广告素材专用路径；不拦普通封面、海报、头像。
 ^https?:\/\/img\d+\.doubanio\.com\/view\/dale-online\/dale_ad\/ - reject
 
@@ -1096,15 +1101,13 @@ DOMAIN-SUFFIX,erebor.douban.com,REJECT,extended-matching,pre-matching
 ^https?:\/\/api\.xiaoyuzhoufm\.com\/v1\/flash-screen\/list(?:\?.*)?$ - reject-dict
 ^https?:\/\/api\.xiaoyuzhoufm\.com\/v1\/flash-mob\/list(?:\?.*)?$ - reject-dict
 
-# ===== B站：只保留开屏 =====
-
 # ===== 微信公众号 =====
 ^https?:\/\/mp\.weixin\.qq\.com\/mp\/(ad_|advertisement|getappmsgad) - reject-dict
 ^https?:\/\/mp\.weixin\.qq\.com\/wapad\/getaddata\?action=getad - reject-200
 ^https?:\/\/mp\.weixin\.qq\.com\/wapad\/reportaddata\?action=exposure_report - reject-200
 
 # ===== 航旅纵横 =====
-^https?:\/\/(discardrp|startup|home)\.umetrip\.com\/gateway\/api\/umetrip\/native - reject
+^https?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native\/?(?:\?|$) - reject
 # ===== 京东：保留明确广告/启动素材接口 =====
 ^https?:\/\/api\.m\.jd\.com\/client\.action\?(?:[^&#]*&)*functionId=queryMaterialAdverts(?:&|$) - reject-200
 ^https?:\/\/m\.360buyimg\.com\/mobilecms\/s1125x2436_jfs\/ - reject-200
@@ -1119,31 +1122,14 @@ DOMAIN-SUFFIX,erebor.douban.com,REJECT,extended-matching,pre-matching
 
 ^https?:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade\/ - reject-dict
 
-[Body Rewrite]
-
-# ===== 豆瓣 =====
-# feed 中常见广告数组
-
-# ===== 小宇宙 =====
-
-# ===== 微信公众号 =====
-
-# ===== B站 =====
-
-# ===== 百度网盘 =====
-^https?:\/\/pan\.baidu\.com\/.* response-body-replace-regex "\"advertise\":\{.*?\}," ""
-^https?:\/\/pan\.baidu\.com\/.* response-body-replace-regex "\"ads\":\[.*?\]" "\"ads\":[]"
-
-# ===== 航旅纵横 =====
-
 [Script]
 
-wechat-article-ads =type=http-response, pattern=^https?:\/\/mp\.weixin\.qq\.com\/s(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/wechat_article_ads.js?v=f66cfde4259b7970, requires-body=true, max-size=0
+wechat-article-ads =type=http-response, pattern=^https?:\/\/mp\.weixin\.qq\.com\/s(?:\/[A-Za-z0-9_-]+\/?)?(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/wechat_article_ads.js?v=4bb5383af410cd02, requires-body=true, max-size=0
 
-json-ads-safe =type=http-response, pattern=^https?:\/\/(?:api\.douban\.com\/|api\.xiaoyuzhoufm\.com\/|home\.umetrip\.com\/gateway\/api\/umetrip\/native|app\.bilibili\.com\/x\/v2\/feed\/index(?:\?|$)), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/json_ads_safe.js?v=077b6982d3001358, requires-body=true, max-size=0
+json-ads-safe =type=http-response, pattern=^https?:\/\/(?:api\.douban\.com\/(?!b.*\/common_ads\?|v\d+\/app_ads(?:\/|\?|$))|api\.xiaoyuzhoufm\.com\/(?!v1\/flash-(?:screen|mob)\/list(?:\?|$))|home\.umetrip\.com\/gateway\/api\/umetrip\/native\/?(?:\?|$)|app\.bilibili\.com\/x\/v2\/feed\/index(?:\?|$)), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/json_ads_safe.js?v=077b6982d3001358, requires-body=true, max-size=0
 
 # 2026-11-01 高德启动图层接口：只移除明确的开屏控制字段
-amap-splash-config =type=http-response, pattern=^https?:\/\/m\d+(?:-x)?\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/1(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/amap_splash_config.js?v=95b02652d00a7389, requires-body=true, max-size=0, timeout=10
+amap-splash-config =type=http-response, pattern=^https?:\/\/m\d+(?:-x)?\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/1\/?(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/amap_splash_config.js?v=79da8de8bda66f23, requires-body=true, max-size=0, timeout=10
 
 # ===== 京东缓存开屏/首页悬浮广告（仅清理已知广告字段） =====
 jd-cache-splash =type=http-response, pattern=^https?:\/\/api\.m\.jd\.com\/client\.action\?(?:[^&#]*&)*functionId=(?:start|welcomeHome|personinfoBusiness|myOrderInfo)(?:&|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/jd_ads_only.js?v=e471d46487767400, requires-body=true, max-size=0
@@ -1154,21 +1140,16 @@ xianyu-feed-ads =type=http-response, pattern=^https?:\/\/(?:g-)?acs\.m\.goofish\
 xianyu-search-ads =type=http-response, pattern=^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\/, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/xianyu_feed_ads.js?v=7f4bd0698864ec64, requires-body=true, max-size=0
 
 # ===== 闲鱼：开屏 / 广告场景恢复（2026-09-27 日志实证） =====
-xianyu-splash =type=http-response, pattern=^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.(?:async\.)?ads\/(?:1\.0|2\.0)\/?(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/xianyu_splash.js?v=bf11b3fc017f3c84, requires-body=true, max-size=0
-xianyu-scene-restore =type=http-response, pattern=^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.idle\.idleadv\.scene\.restore\/1\.0\/?(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/xianyu_splash.js?v=bf11b3fc017f3c84, requires-body=true, max-size=0
-xianyu-launch-report =type=http-response, pattern=^https?:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.idle\.idleadv\.app\.launch\.report\/1\.0\/?(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/xianyu_splash.js?v=bf11b3fc017f3c84, requires-body=true, max-size=0
+xianyu-splash =type=http-response, pattern=^https:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.(?:async\.)?ads\/(?:1\.0|2\.0)\/?(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/xianyu_splash.js?v=2c007479ac989a01, requires-body=true, max-size=0
+xianyu-scene-restore =type=http-response, pattern=^https:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.idle\.idleadv\.scene\.restore\/1\.0\/?(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/xianyu_splash.js?v=2c007479ac989a01, requires-body=true, max-size=0
+xianyu-launch-report =type=http-response, pattern=^https:\/\/(?:g-)?acs\.m\.goofish\.com\/gw\/mtop\.idle\.idleadv\.app\.launch\.report\/1\.0\/?(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/xianyu_splash.js?v=2c007479ac989a01, requires-body=true, max-size=0
 
 # ===== B站四个开屏入口：返回空配置；版本参数用于刷新旧脚本缓存 =====
-bili-splash =type=http-response, pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/splash\/(list|show|brand\/list|event\/list2)(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/bilibili_splash_cache.js?v=e9e628c623ea194d, requires-body=true, max-size=0, timeout=10
+bili-splash =type=http-response, pattern=^https?:\/\/app\.bilibili\.com\/x\/v2\/splash\/(list|show|brand\/list|event\/list2)\/?(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/bilibili_splash_cache.js?v=12f050510bec15c6, requires-body=true, max-size=0, timeout=10
 
-# 闲鱼 HTTPDNS：移除 acs/g-acs 专属解析，防止直连 IP 绕过 MITM/响应规则
 
 # ===== 住这儿：广告 API 返回空列表 =====
-zhuzher_ads_empty =type=http-response, pattern=^https?:\/\/api\.5th\.zone\/ads\/v3\/type\/\d+\/items(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/zhuzher_ads_empty.js?v=1ffd09662a2881f4, requires-body=true, max-size=0
-
-# ===== 豆瓣 =====
-
-# ===== B站 =====
+zhuzher_ads_empty =type=http-response, pattern=^https?:\/\/api\.5th\.zone\/ads\/v3\/type\/\d+\/items\/?(?:\?.*)?$, script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/zhuzher_ads_empty.js?v=1ffd09662a2881f4, requires-body=true, max-size=0
 
 # ===== 淘宝：固定 fmz200 已审核版本，修复原远程脚本 404 =====
 taobao-guide =type=http-response, pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.query|wireless\.home\.splash\.awesome\.get), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/5d5f63fcf98bc69d5f8f1b1bae6f86a01ee4bb97/Scripts/myBlockAds.js, requires-body=true, max-size=0

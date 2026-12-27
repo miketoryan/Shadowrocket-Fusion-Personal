@@ -117,7 +117,7 @@
       {
         "source": "fmz200-exact-ad-domains",
         "upstream": "^https?:\\/\\/frodo\\.douban\\.com\\/api\\/v2\\/movie\\/banner - reject",
-        "publish": "^https?:\\/\\/frodo\\.douban\\.com\\/api\\/v\\d+\\/(?:app_ads\\/|erebor\\/feed_ad(?:\\/|\\?|$)|movie\\/(?:ad|banner)(?:\\/|\\?|$)) - reject-dict"
+        "publish": "^https?:\\/\\/frodo\\.douban\\.com\\/api\\/v\\d+\\/(?:app_ads(?:\\/|\\?|$)|erebor\\/feed_ad(?:\\/|\\?|$)|movie\\/(?:ad|banner)(?:\\/|\\?|$)) - reject-dict"
       },
       {
         "source": "fmz200-exact-ad-domains",
@@ -125,7 +125,7 @@
         "publish": "^https?:\\/\\/img\\d+\\.doubanio\\.com\\/view\\/dale-online\\/dale_ad\\/ - reject"
       }
     ],
-    "note": "Publish all eligible reviewed changes together, without per-run or lifetime quantity quotas. Pause the whole batch only if additions exceed both 50 rules and 25% of existing active domain/interface rules. Unreviewed scripts, MITM and changed interfaces remain pending.",
+    "note": "Exact matches from the controlled list require primary evidence or explicit approval. Unapproved suffixes can supply only a narrow exact host with strict ad labels and both extra lists. Never expand suffixes or MITM automatically.",
     "unusual_additions_floor": 50,
     "unusual_growth_ratio": 0.25,
     "cross_reference": {
@@ -135,6 +135,13 @@
       "max_domains": 10000,
       "max_bytes": 500000,
       "require_for_name_based_domains": true
+    },
+    "supplemental_reference": {
+      "id": "217heidai-DNS-Lite",
+      "url": "https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockdnslite.txt",
+      "min_domains": 2000,
+      "max_domains": 18000,
+      "max_bytes": 800000
     }
   }
 }

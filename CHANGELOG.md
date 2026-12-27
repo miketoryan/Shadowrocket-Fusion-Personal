@@ -6,6 +6,14 @@
 
 <!-- EFFECTIVE_UPDATES_START -->
 
+## 2026-12-27 22:44（北京时间）｜开屏、公众号、航旅冲突修正和自动审核
+
+- 公众号支持带文章 ID 的短链接。航旅纵横 home 接口保留正常响应，只清理已识别的广告字段。移除百度网盘两条无效正文规则，保留不解密排除。
+- 闲鱼普通及异步开屏兼容 1.0 和 2.0，核对接口、状态与版本，未知数据原样返回。B站、高德、住这儿支持已知路径的尾斜杠变体。豆瓣兼容不带尾斜杠的 app_ads，避免与普通 JSON 脚本冲突。
+- 补充精确主机 optimus-ads-ykx.amap.com、ads-union.jd.com、a.dangdang.com。参考 217heidai DNS Lite、[高德规则](https://github.com/tiancheng91/collection/issues/75)、[京东广告列表](https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geosite/jd%40ads.list)、[当当规则](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/BanProgramAD.list)。
+- fmz200 后缀与 AWAvenue、217heidai DNS Lite 交叉筛选后只添加以下主机本身。ad.51wnl.com、ad.bwton.com、ad.cctv.com、ad.duoduo.link、ad.gameley.com、ad.richmob.cn、ad.ximalaya.com、adse.ximalaya.com、adx-open-service.youku.com。
+- 清理 6 条已由后缀覆盖的精确规则和 3 条重复的网易云接口。不扩大解密范围。新增冲突检测与自动归档。验证范围为仓库数据和离线样本，未进行设备实测。
+
 ## 2026-12-24 09:35（北京时间）｜高德与B站开屏修订
 
 - 高德：为日志中的 m5-x.amap.com 增加定向解密，已知开屏路径支持 m数字-x 主机；仅清理原先已审核的三个启动图层字段，日志记录主机和处理数量。

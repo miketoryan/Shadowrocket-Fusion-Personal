@@ -3,7 +3,7 @@
 (function () {
   try {
     const url = String(($request && $request.url) || "");
-    if (!/^https?:\/\/app\.bilibili\.com\/x\/v2\/splash\/(?:list|show|brand\/list|event\/list2)(?:\?|$)/.test(url)) return $done({});
+    if (!/^https?:\/\/app\.bilibili\.com\/x\/v2\/splash\/(?:list|show|brand\/list|event\/list2)\/?(?:\?|$)/.test(url)) return $done({});
     let obj;
     try {
       obj = JSON.parse(($response && $response.body) || "{}");
@@ -24,7 +24,7 @@
     headers["Content-Type"] = "application/json; charset=utf-8";
     headers["Cache-Control"] = "no-store, no-cache, must-revalidate";
     headers["Expires"] = "0";
-    console.log("bili_splash_empty v20261224 path=" + url.split("?")[0] +
+    console.log("bili_splash_empty v20261227 path=" + url.split("?")[0] +
       " status=" + String($response.status || $response.statusCode || "unknown") +
       " data_type=" + originalType + " envelope_keys=" + originalKeys);
     return $done({body: JSON.stringify(obj), headers});
