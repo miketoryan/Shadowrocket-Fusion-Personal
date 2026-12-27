@@ -1,1313 +1,802 @@
-# 上游变化与持续待审核清单
-
-最近检查：2026-12-27 22:49（北京时间）；结果：**有变化待审核**。
-
-首次运行建立完整基线，清单包含尚未采用的历史存量，不代表当天新增；首次纳入追踪时间不一定是上游最初发布日期。后续比较新增、删除及内容哈希。待审核项目会持续保留，不会因第二天没有新变化而消失。来源规则被删除时，不会擅自删除本地人工规则。
-
-完整条目、来源、原因、增删和脚本哈希均见 [upstream-review.json](upstream-review.json)。下方每类最多预览 30 项，JSON 不截断。
-
-## 常用 App 优先查看
-
-按域名和接口关键词推测归属；共享域名及上游整行主机列表可能误归类，须人工核对。
-
-### 豆瓣｜本次新增 0 项，历史待审 2 项
-
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/api\.douban\.com\/b.*\/common_ads\?.* data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/api\.douban\.com\/v\d\/app_ads\/ data-type=text data="{}" header="Content-Type:application/json"`
-
-### B站｜本次新增 0 项，历史待审 38 项
-
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`AND,((DOMAIN-SUFFIX,chat.bilibili.com),(OR,((DOMAIN-KEYWORD,stun),(DOMAIN-KEYWORD,tracker)))),REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN,api.biliapi.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN,api.biliapi.net,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN,app.biliapi.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN,app.biliapi.net,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https:\/\/ap[ip]\.bilibili\.com\/x\/(resource\/(top\/activity|patch\/tab(\/v2)?)|v2\/search\/square|vip\/ads\/materials)\? data-type=text data="{"code":-404,"message":"-404","ttl":1,"data":null}" header="Content-Type:text/plain"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https:\/\/api\.bilibili\.com\/pgc\/activity\/deliver\/material\/receive\? data-type=text data="{"code":0,"data":{"closeType":"close_win","container":[],"showTime":""},"message":"success"}" header="Content-Type:text/plain"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https:\/\/api\.live\.bilibili\.com\/xlive\/e-commerce-interface\/v1\/ecommerce-user\/get_shopping_info\? data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(view\.v1\.View\/TFInfo|viewunite\.v1\.View\/ViewEndPage)$ data-type=base64 data="AAAAAAA=" header="Content-Type:text/plain"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.interface\.v1\.Search\/DefaultWords$ data-type=base64 data="AAAAACEaHeaQnOe0ouinhumikeOAgeeVquWJp+aIlnVw5Li7KAE=" header="Content-Type:text/plain"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.interface\.v1\.Teenagers\/ModeStatus$ data-type=base64 data="AAAAABMKEQgCEgl0ZWVuYWdlcnMgAioA" header="Content-Type:text/plain"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/i\d\.hdslb\.com\/bfs\/fawkes data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/i\d\.hdslb\.com\/bfs\/manga-static\/\w+\.(?>jpg|png)$ data-type=text data=" "`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/i\d\.hdslb\.com\/bfs\/manga-static\/\w+\.(?>jpg|png)@1200w_1500h_1e_1c data-type=text data=" "`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Comic\/(?>Recommend|MoreRecommend|Flash|ListFlash|GetBubbles|GetActivityTab|GetCommonBanner|GetComicConfigPicList|SearchBanner|AppInit) data-type=text data=" "`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/manga\.bilibili\.com\/twirp\/comic\.v\d\.Shop\/GetShopItems data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/manga\.bilibili\.com\/twirp\/novel\.v\d\.Novel\/MoreRecommend data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.Read\/ActInfo data-type=text data=" "`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/manga\.bilibili\.com\/twirp\/user\.v\d\.SeasonV\d\/GetSeasonInfo data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`bilibili.airborne = type=http-request, pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.community\.service\.dm\.v1\.DM\/DmSegMobile$, script-path=https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.protobuf.request.js, requires-body=true, binary-body-mode=true, timeout=10, argument=[{{{logLevel}}}]`
-
-### 京东｜本次新增 0 项，历史待审 28 项
-
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN,dgstatic.jd.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN,dns.jd.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,bdsp.x.jd.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,c-nfa.jd.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,cm.jd.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,cps.360buy.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,du.jd.com,REJECT`
-- **持续待审（主机已拦，仅审核子域范围）** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,img-x.jd.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,jdqd.jd.com,REJECT`
-- **持续待审（主机已拦，仅审核子域范围）** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,jzt.jd.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,kepler.jd.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,keplerapi.jd.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,mapi.m.jd.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,policy.jd.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/(bdsp-x|dsp-x)\.jd\.com\/adx\/ data-type=text data=" "`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=start data-type=tiny-gif`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/jdread-api\.jd\.com\/jdread\/api\/channel\/module\/opens data-type=text data=" "`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/jdread-api\.jd\.com\/jdread\/api\/popup data-type=text data=" "`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/m.360buyimg\.com\/mobilecms\/s1125x2436_jfs\/ data-type=text data=" "`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/m\.360buyimg\.com\/babel\/jfs\/t1\/[0-9]{6}\/[0-9]{2}\/[0-9]{5}\/[0-9]{6}\/.*.jpg data-type=text data=" "`
-
-### 闲鱼｜本次新增 0 项，历史待审 22 项
-
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.buy\.feeds data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.resell\.recommendorhotcate\/1\.0 data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.idle\.coin\.nextfresh\/1\.0 data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.item\.search\.activate\/2\.0 data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.discover\/1\.0 data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.myself\.banner\/1\.0 '.data.bannerList = []'`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.visited\/1\.0 '.data.visitedCircleList = []'`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.fun\.follow\.often\.visit '.data.sections = []'`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.group\.myself\.banner\/ '.data.bannerList = []'`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.recommend\.list\/ '.data.cardList = []'`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/2\.0 '.data.recommends = [] | .data.items = [] | .data.next = false'`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.user\.strategy\.list\/ 'del(.data)'`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade\/ 'del(.data)'`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`个人主页 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.idle\.user\.page\.my\.adapter\/, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`同城页横幅广告 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.flow\.plat\.section, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`商品信息流广告 = type=http-response, pattern=^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.nextfresh\/, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`商品详情页周边推荐 = type=http-response, pattern=^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.nearby\.itemdetail\.enter\/1\.0, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`定位地区页面的信息流广告 = type=http-response, pattern=^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.home\/, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`搜索结果信息流广告 = type=http-response, pattern=^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\/, script-path=https://raw.githubusercontent.com/ishowshu/qx/refs/heads/main/script/goofish.js, requires-body=true`
-
-### 高德｜本次新增 0 项，历史待审 12 项
-
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN,aboard.apilocate.amap.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN,apiinit.amap.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN,icloud-amap.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN,logs.amap.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-KEYWORD,apiinit.amap.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,adiu.amap.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,dualstack-logs.amap.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,logs.amap.com,REJECT`
-- **持续待审（主机已拦，仅审核子域范围）** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,optimus-ads.amap.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,page.amap.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init\? data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/m5\.amap\.com\/ws\/valueadded\/ - reject`
-
-### 网易云｜本次新增 0 项，历史待审 29 项
-
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-12-10 22:38，最近变化 2026-12-10 22:38）：`NetEaseCloudMusic_foll = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/user\/follow\/users\/mixed\/get, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-12-10 22:38，最近变化 2026-12-10 22:38）：`NetEaseCloudMusic_fx = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/page\/discovery\/resource\/show, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-12-10 22:38，最近变化 2026-12-10 22:38）：`NetEaseCloudMusic_home = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(homepage\/block\/page|link\/page\/rcmd\/(resource\/show|block\/resource\/multi\/refresh)), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20, argument=PRGG="{PRGG}"&PRRK="{PRRK}"&PRDRD="{PRDRD}"&PRSCVPT="{PRSCVPT}"&PRST="{PRST}"&PRRR="{PRRR}"&HMPR="{HMPR}"&PRMST="{PRMST}"&PRCN="{PRCN}"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-12-10 22:38，最近变化 2026-12-10 22:38）：`NetEaseCloudMusic_mian = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(batch|v\d\/resource\/comment\/floor\/get), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-12-10 22:38，最近变化 2026-12-10 22:38）：`NetEaseCloudMusic_mybarad = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/position\/show\/resource, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-12-10 22:38，最近变化 2026-12-10 22:38）：`NetEaseCloudMusic_tab = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/home\/framework\/tab, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20, argument="[{{{MY}}},{{{DT}}},{{{FX}}}]"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN,httpdns-sdk.n.netease.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN,httpdns.music.163.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN,httpdns.n.netease.com,REJECT`
-- **持续待审（主机已拦，仅审核子域范围）** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,ad.bn.netease.com,REJECT`
-- **持续待审（主机已拦，仅审核子域范围）** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,admusicpic.music.126.net,REJECT`
-- **持续待审（主机已拦，仅审核子域范围）** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,iadmusicmat.music.126.net,REJECT`
-- **持续待审（主机已拦，仅审核子域范围）** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,iadmusicmatvideo.music.126.net,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,mr.da.netease.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,pr.da.netease.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,rd.da.netease.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,wr.da.netease.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https:\/\/god\.gameyw\.netease\.com\/v\d\/app\/static\/conf\/getByModuleNameList$ data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/interface3?\.music\.163\.com/eapi/(ad|abtest|sp|hot|store|mlog|search/(specialkeyword|defaultkeyword|hot)) data-type=tiny-gif`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/interface\d?\.music\.163.com\/eapi\/(mlivestream\/entrance\/playpage|link\/(position\/show\/strategy|scene\/show)|ios\/version|v\d\/content\/exposure\/comment\/banner) data-type=text data="{}" header="Content-Type:application/json"`
+# 广告规则审核
 
-### 中国联通｜本次新增 0 项，历史待审 5 项
+北京时间 2026-12-27 23:12
 
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/[^(apple|10010)]+\.(com|cn)\/(a|A)d(s|v)?(\/|\.js) data-type=tiny-gif`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/m\.client\.10010\.com\/mobileService\/(activity|customer)\/(accountListData|get_client_adv|get_startadv) data-type=tiny-gif`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/m\.client\.10010\.com\/mobileService\/customer\/getclientconfig\.htm data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/(getHomePageAd|getWelcomeAd) data-type=tiny-gif`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/res\.mall\.10010\.cn\/mall\/common\/js\/fa\.js?referer= data-type=tiny-gif`
+本次新增或变化待审 **0** 项，未处理 **0** 项。另有 26 条接口已由域名拦截，单独归档。
 
-### 住这儿｜本次新增 0 项，历史待审 1 项
+分类共 4403 条上游记录。直接采用 3，缩小范围后采用 12，已有对应处理 22，不采用 118，保留观察 4248。多条候选可能对应同一条本地规则。保留观察包含尚待判断的变化。
 
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/z\.onewo\.com\/passer\/api\/ads\/v1\/8\/list data-type=text data=" "`
+## 新增或变化
 
-### 当当｜本次新增 0 项，历史待审 8 项
+本次没有新增待审项。
 
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN,ddfs-public.ddimg.mobi,REJECT`
-- **持续待审（主机已拦，仅审核子域范围）** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,a.dangdang.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,schprompt.dangdang.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`DOMAIN-SUFFIX,t.dangdang.com,REJECT`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/api\.dangdang\.com\/mapi\d\/mobile\/init - reject`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/e\.dangdang\.com\/.+?getDeviceStartPage - reject`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/e\.dangdang\.com\/media\/api.+\?action=getDeviceStartPage - reject`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/mapi\.dangdang\.com\/index\.php\?action=init - reject`
+## 上游差异
 
-### 航旅纵横｜本次新增 0 项，历史待审 4 项
+未检测到上游规则变化。
 
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`航旅纵横 = type=http-response, pattern=^http?:\/\/(114\.115\.217\.129)|(home\.umetrip\.com)\/gateway\/api\/umetrip\/native$, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/umetrip/umetrip_ads.js, requires-body=true, timeout=60`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^http?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native - reject`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https:\/\/oss\.umetrip\.com\/fs\/advert\/polite - reject`
-- **持续待审** zirawell-umetrip-ads（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/umetrip.js`
+## 开屏关键词命中 68 项
 
-### 小宇宙｜本次新增 0 项，历史待审 6 项
+脚本名称也可能命中关键词，包括正常业务。归类按实际用途复核，不能按命中数推算广告数。
 
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/ai data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/category data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/flash data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/search\/get data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`http-response-jq ^https?:\/\/api\.xiaoyuzhoufm\.com\/v1\/(related-episode|operation-resource)\/list '.data = []'`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`http-response-jq ^https?:\/\/api\.xiaoyuzhoufm\.com\/v1\/discovery-feed\/list '.data |= map(select(.type != "DISCOVERY_HEADER" and .type != "DISCOVERY_BANNER"))'`
+<details>
+<summary>缩小范围后采用（5 项）</summary>
 
-### 微信｜本次新增 0 项，历史待审 9 项
+- **酷狗 · DOMAIN-KEYWORD**　酷狗开屏素材，仅拦主机，不按关键词拦截
 
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https:\/\/gw3\.ykccn\.com\/api\/omp\/mt\/enterpriseWeChatConfig\/app\/queryCityConfig data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/e\.weather\.com\.cn\/weChat\/typhoonNull\.json data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/mp\.weixin\.qq\.com\/mp\/cps_product_info\?action data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/rms\.meituan\.com\/api\/v\d\/rmsmina\/c\/queryWechatAdvertisement data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/wechat\.tf\.cn\/mini-financial\/model\/queryPopup data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/wxs-weixin\.sd\.zhumanggroup\.com\/api\/v2\/ad data-type=text data="{}" header="Content-Type:application/json"`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`UnblockURLinWeChat-解除微信链接限制 = type=http-response, pattern=^https\:\/\/(weixin110\.qq|security.wechat)\.com\/cgi-bin\/mmspamsupport-bin\/newredirectconfirmcgi\?, script-path=https://raw.githubusercontent.com/zZPiglet/Task/master/asset/UnblockURLinWeChat.js, requires-body=true, timeout=60`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`http-response ^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad advertisement fmz200`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/api-marketing\.zhinengxiyifang\.cn\/api\/v2\/cloudcode\/wechat\/bid - reject`
+  `DOMAIN-KEYWORD,splashimgbssdl.yun.kugou.com,REJECT`　编号 729a0a3011df
+- **腾讯视频 · DOMAIN-SUFFIX**　腾讯视频开屏素材，仅拦主机，不扩展子域
 
-### 百度网盘｜本次新增 0 项，历史待审 14 项
+  `DOMAIN-SUFFIX,splashqqlive.gtimg.com,REJECT`　编号 146adb1bc3c2
+- **淘宝系 · Map Local**　一淘查询只匹配明确的 tao_splash 参数值
 
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/guanggao\/ data-type=text data=" "`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/ts_ad\/ data-type=text data=" "`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/issuecdn\.baidupcs\.com\/issue\/netdisk\/guanggao - reject`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/pan\.baidu\.com\/act\/.+\/bchannel\/list - reject`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/pan\.baidu\.com\/act\/api\/activityentry - reject`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/pan\.baidu\.com\/act\/v\d\/(bchannel|welfare)\/list - reject`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/pan\.baidu\.com\/api\/certuser\/get - reject`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/pan\.baidu\.com\/api\/useractivity\/activity - reject`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/pan\.baidu\.com\/component\/view\/(1510|1130)\?vip - reject`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/pan\.baidu\.com\/pmall\/order\/privilege\/info - reject`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/pan\.baidu\.com\/rest\/.+\/pcs\/adx - reject`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/pan\.baidu\.com\/rest\/2\.0\/pcs\/ad - reject`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/pan\.baidu\.com\/rest\/\d\.\d\/pcs\/adx - reject`
-- **持续待审** fmz200-exact-ad-domains（首次纳入追踪 2026-11-26 07:54，最近变化 2026-11-26 07:54）：`^https?:\/\/update\.pan\.baidu\.com\/statistics - reject`
+  `^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash data-type=text data="{}" header="Content…`　编号 2e871e9e9b37
+- **淘宝系 · Map Local**　一淘查询只匹配明确的 tao_splash 参数值
 
-## 本次上游新增与删除
+  `^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash data-type=text data="{}" header="Conten…`　编号 907e5b66ac59
+- **淘宝系 · URL Rewrite**　一淘查询只匹配明确的 tao_splash 参数值
 
-- fmz200-exact-ad-domains added：1 项；完整明细见 JSON。
-- fmz200-exact-ad-domains removed：1 项；完整明细见 JSON。
+  `^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash - reject`　编号 b43eae669f22
 
-## 按规则类型查看
+</details>
 
-## AND（38 项待审核）
+<details>
+<summary>已有对应处理（8 项）</summary>
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+- **闲鱼 · Map Local**　闲鱼已处理已知 1.0 和 2.0 开屏响应，未知版本不强制替换
 
-  `AND,((DOMAIN-KEYWORD,-ad-),(DOMAIN-SUFFIX,byteimg.com)),REJECT`
+  `^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads data-type=text data="{}" header="Cont…`　编号 622b91b84df7
+- **高德 · Map Local**　高德 m5 启动广告已处理
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init\? data-type=text data="{}" header="Content-Type:app…`　编号 7873d0fd89fd
+- **联通 · Map Local**　联通两个开屏入口已处理，保留账户信息
 
-  `AND,((DOMAIN-KEYWORD,-ttam-),(DOMAIN-SUFFIX,ibyteimg.com)),REJECT`
+  `^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/(getHomePageAd|getWelcomeAd) data-type=tiny-gif`　编号 9b596fdc74f6
+- **微店 · Map Local**　微店开屏已有指定路径拦截
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `^https?:\/\/thor\.weidian\.com\/ares\/home\.splash data-type=text data=" "`　编号 91d842207f63
+- **B站 · Script**　B站开屏已有四个独立路径的空响应脚本
 
-  `AND,((DOMAIN-KEYWORD,ads),(DOMAIN-KEYWORD,-normal-lq),(DOMAIN-SUFFIX,zijieapi.com)),REJECT`
+  `http-response-jq ^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/(list|show|event\/list2)\? '.data |= with_entries(i…`　编号 b16cec82415b
+- **淘宝系 · Script**　淘宝启动接口已使用固定提交的脚本
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `淘宝 = type=http-response, pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.quer…`　编号 78ad9171cb04
+- **淘宝系 · Script**　淘宝启动接口已使用固定提交的脚本
 
-  `AND,((DOMAIN-KEYWORD,ads),(DOMAIN-KEYWORD,normal),(DOMAIN-SUFFIX,zijieapi.com)),REJECT`
+  `阿里巴巴广告 = type=http-response, pattern=^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.q…`　编号 76b741f7dbd5
+- **美图 · URL Rewrite**　美图开屏已有指定路径拦截
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `^https?:\/\/mea\.meitudata\.com\/kaiping - reject`　编号 946d9d7e8e05
 
-  `AND,((DOMAIN-KEYWORD,api),(DOMAIN-KEYWORD,-access-),(DOMAIN-SUFFIX,pangle.io)),REJECT`
+</details>
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+<details>
+<summary>不采用（11 项）</summary>
 
-  `AND,((DOMAIN-KEYWORD,api),(DOMAIN-KEYWORD,-dual-event-),(DOMAIN-SUFFIX,pangle.io)),REJECT`
+- **其他 · Map Local**　不干预登录、银行及支付链路
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `^https?:\/\/creditcardapp\.bankcomm\.(com|cn)\/mappweb_interface\/common\/(qryPopAds|qryLaunchAds)\.do data-type=t…`　编号 78a413b26cd4
+- **联通 · Map Local**　不能用广告空响应替代账户、初始化、搜索或分类数据
 
-  `AND,((DOMAIN-KEYWORD,api),(DOMAIN-KEYWORD,-log-),(DOMAIN-SUFFIX,pangle.io)),REJECT`
+  `^https?:\/\/m\.client\.10010\.com\/mobileService\/(activity|customer)\/(accountListData|get_client_adv|get_startad…`　编号 1112dab8a746
+- **其他 · Script**　保留普通推荐、访问记录、订单、结算与搜索功能
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `朴朴超市 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/order\/orders\/list\/v4, script-path=https…`　编号 c7a959b723a4
+- **其他 · Script**　保留普通推荐、访问记录、订单、结算与搜索功能
 
-  `AND,((DOMAIN-KEYWORD,api),(DOMAIN-KEYWORD,pangolin),(DOMAIN-SUFFIX,sgsnssdk.com)),REJECT`
+  `朴朴超市 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/order_settlement\/detail, script-path=http…`　编号 6a2b8413bc85
+- **其他 · Script**　保留普通推荐、访问记录、订单、结算与搜索功能
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `朴朴超市 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/search\/hot_keywords\/v3, script-path=http…`　编号 9d7d645704a3
+- **其他 · Script**　保留普通推荐、访问记录、订单、结算与搜索功能
 
-  `AND,((DOMAIN-KEYWORD,api100-core-quic-),(DOMAIN-SUFFIX,amemv.com)),REJECT`
+  `朴朴超市 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/search\/hub\/search_box\/products\/v6, scr…`　编号 b29c98d9b2b9
+- **其他 · URL Rewrite**　不接受跨主机通配或混合正常配置的整组拒绝
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `^https?:\/\/((25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\/music\/common\/upload\/t_…`　编号 fec81733830b
+- **其他 · URL Rewrite**　不接受跨主机通配或混合正常配置的整组拒绝
 
-  `AND,((DOMAIN-KEYWORD,api100-normal-quic-),(DOMAIN-SUFFIX,amemv.com)),REJECT`
+  `^https?:\/\/.+?\/music\/common\/upload\/t_splash_info\/ - reject`　编号 e5a411d97e7a
+- **其他 · URL Rewrite**　不接受跨主机通配或混合正常配置的整组拒绝
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/(?>indexopsmodules|loadsplashconfig) - reject`　编号 0f76ac9a6bbf
+- **其他 · URL Rewrite**　不接受跨主机通配或混合正常配置的整组拒绝
 
-  `AND,((DOMAIN-KEYWORD,api100-normal-quic-aweme-),(DOMAIN-SUFFIX,amemv.com)),REJECT`
+  `^https?:\/\/r\.inews\.qq\.com\/(getBannerAds|getNewsRemoteConfig|getSplash|searchHotCatList|upLoadLoc) - reject`　编号 7d721c41217f
+- **其他 · URL Rewrite**　不接受跨主机通配或混合正常配置的整组拒绝
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `https?:\/\/helper\.2bulu\.com\/(greenPea\/queryTasks|proSpecial\/allData|saveSplashFrequencyStatistics|getPopInfo|…`　编号 eb632cdc857f
 
-  `AND,((DOMAIN-KEYWORD,api100-quic-core-),(DOMAIN-SUFFIX,amemv.com)),REJECT`
+</details>
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+<details>
+<summary>保留观察（44 项）</summary>
 
-  `AND,((DOMAIN-KEYWORD,api100-quic-normal-),(DOMAIN-SUFFIX,amemv.com)),REJECT`
+- **其他 · DOMAIN-SUFFIX**　启动资源并不必然是广告，暂不阻断
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN-SUFFIX,startup.oupeng.com,REJECT`　编号 941cd4fb77ed
+- **其他 · Map Local**　启动资源并不必然是广告，暂不阻断
 
-  `AND,((DOMAIN-KEYWORD,frontier-aweme-),(AND,((OR,((DOMAIN-KEYWORD,-ipa.),(DOMAIN-KEYWORD,-ipainner.),(DOMAIN-KEYWORD,-origin.),(DOMAIN-KEYWORD,-ipainner-))),(OR,((DOMAIN-SUFFIX,snssdk.com),(DOMAIN-SUFFIX,amemv.com)))))),REJECT`
+  `^https:\/\/gateway\.benewtech\.cn\/resources-app\/app\/startup\/prepage data-type=text data="{}" header="Content-T…`　编号 88bd833c5d33
+- **其他 · Map Local**　当前未解密该接口主机，缺少实机证据，保留观察
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `^https:\/\/qiye\.gaoding\.com\/api\/v3\/oc\/v2\/delivery-pits\/ios-splash\/ data-type=text data="{}" header="Conte…`　编号 68a36292bd82
+- **其他 · Map Local**　当前未解密该接口主机，缺少实机证据，保留观察
 
-  `AND,((DOMAIN-KEYWORD,frontier100-aweme),(DOMAIN-SUFFIX,amemv.com)),REJECT`
+  `^https?:\/\/4gimg\.map\.qq\.com\/mwaSplash\/ data-type=text data=" "`　编号 d27425a8ffdb
+- **其他 · Map Local**　当前未解密该接口主机，缺少实机证据，保留观察
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `^https?:\/\/api\.fengshows\.com\/api\/launchAD data-type=tiny-gif`　编号 beef0398a47f
+- **其他 · Map Local**　当前未解密该接口主机，缺少实机证据，保留观察
 
-  `AND,((DOMAIN-KEYWORD,if),(DOMAIN-KEYWORD,-analytics.bytescm.com)),REJECT`
+  `^https?:\/\/api\.mcd\.cn\/bff\/portal\/home\/splash data-type=text data=" "`　编号 ecaa401558fc
+- **其他 · Map Local**　有金融或登录业务风险，保持观察
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `^https?:\/\/api\.touker\.com\/v2\/IAdvertisementAPI\.queryStartAdvertisement data-type=text data=" "`　编号 65a870e1d1a6
+- **其他 · Map Local**　当前未解密该接口主机，缺少实机证据，保留观察
 
-  `AND,((DOMAIN-KEYWORD,if),(DOMAIN-KEYWORD,-cdn-tos.bytescm.com)),REJECT`
+  `^https?:\/\/homefront\.qunar\.com\/front\/splash\/ad data-type=text data="{}" header="Content-Type:application/jso…`　编号 9848a2292a3f
+- **其他 · Map Local**　返利图片路径多条重叠，暂不扩大素材域名解密
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `^https?:\/\/l[0-9]{1}\.51fanli\.net\/app\/images\/splash\/2022\/0[4-9]{1}\/.*.jpg data-type=text data=" "`　编号 010737982af6
+- **其他 · Map Local**　返利图片路径多条重叠，暂不扩大素材域名解密
 
-  `AND,((DOMAIN-KEYWORD,lf),(DOMAIN-KEYWORD,-analytics.bytescm.com)),REJECT`
+  `^https?:\/\/l[0-9]{1}\.51fanli\.net\/app\/images\/splash\/2022\/1[0-2]{1}\/.*.jpg data-type=text data=" "`　编号 f1731a72e907
+- **其他 · Map Local**　返利图片路径多条重叠，暂不扩大素材域名解密
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `^https?:\/\/l[0-9]{1}\.51fanli\.net\/app\/images\/splash\/202\d{1}\/\d{2}\/.*.jpg data-type=text data=" "`　编号 6e17b3633613
+- **其他 · Map Local**　当前未解密该接口主机，缺少实机证据，保留观察
 
-  `AND,((DOMAIN-KEYWORD,lf),(DOMAIN-KEYWORD,-short.bytetos.com)),REJECT`
+  `^https?:\/\/m\.tuniu\.com\/api\/operation\/splash\/ data-type=text data=" "`　编号 c0ee357f6097
+- **其他 · Map Local**　当前未解密该接口主机，缺少实机证据，保留观察
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `^https?:\/\/mall\.meituan\.com\/api\/c\/homepage\/splash data-type=text data="{}" header="Content-Type:application…`　编号 a9fd2c814992
+- **其他 · Map Local**　当前未解密该接口主机，缺少实机证据，保留观察
 
-  `AND,((DOMAIN-KEYWORD,ma5-normal-),(DOMAIN-SUFFIX,zijieapi.com)),REJECT`
+  `^https?:\/\/pic\.edaijia\.cn\/adsplash\/ data-type=text data=" "`　编号 cad4e8a96845
+- **其他 · Map Local**　当前未解密该接口主机，缺少实机证据，保留观察
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `^https?:\/\/portal-xunyou\.qingcdn\.com\/api\/v\d\/ios\/configs\/(?>splash_ad|ad_urls) data-type=text data=" "`　编号 acaa9c399cf3
+- **京东相关 · Map Local**　当前未解密该接口主机，缺少实机证据，保留观察
 
-  `AND,((DOMAIN-KEYWORD,pangolin),(DOMAIN-SUFFIX,sgsnssdk.com)),REJECT`
+  `^https?:\/\/router-app-api\.jdcloud\.com\/v\d\/board\/routerAppSplash data-type=text data=" "`　编号 ed6a1fdaf8e7
+- **其他 · Map Local**　有金融或登录业务风险，保持观察
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `^https?:\/\/static.xyzq.cn\/image\/splash\/opera3.*.jpg data-type=text data=" "`　编号 842dc654c9d5
+- **其他 · Map Local**　当前未解密该接口主机，缺少实机证据，保留观察
 
-  `AND,((DOMAIN-KEYWORD,polaris5-normal-),(DOMAIN-SUFFIX,zijieapi.com)),REJECT`
+  `^https?:\/\/wcprd\.hilton\.com\.cn\/app-middleware\/graphql\?type=splashAd data-type=text data=" "`　编号 b07eb9b0b62d
+- **其他 · Map Local**　启动资源并不必然是广告，暂不阻断
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `^https?:\/\/www\.ahzs10000\.com\/palmhall\/client\/base\/newVerson_getStartUp\.action data-type=text data=" "`　编号 d87428d71785
+- **其他 · Map Local**　当前未解密该接口主机，缺少实机证据，保留观察
 
-  `AND,((DOMAIN-KEYWORD,s),(DOMAIN-KEYWORD,-fe-scm.pglstatp-toutiao.com)),REJECT`
+  `^https?:\/\/xyst\.yuanfudao\.com\/iphone\/splashesV\d data-type=text data=" "`　编号 cf953812696c
+- **其他 · Script**　需审查实际响应和脚本范围，不直接替换配置或播放数据
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `http-response ^https?:\/\/lcen\.xiaote\.net\/api\/graphql screenSplashAd fmz200`　编号 f384aad81343
+- **其他 · Script**　需审查实际响应和脚本范围，不直接替换配置或播放数据
 
-  `AND,((DOMAIN-KEYWORD,sf),(DOMAIN-KEYWORD,-be-pack.pglstatp-toutiao.com)),REJECT`
+  `http-response-jq ^https?:\/\/p\.kuaidi100\.com\/mobile\/mobileapi\.do$ 'delpaths([["adsplash"]])'`　编号 ea0bb0924bfb
+- **其他 · Script**　需审查实际响应和脚本范围，不直接替换配置或播放数据
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `优酷开屏广告 = type=http-response, pattern=^https?:\/\/un-acs\.youku\.com\/gw\/mtop\.youku\.play\.ups\.appinfo\.get, scr…`　编号 4edacb6525cc
+- **其他 · Script**　需审查实际响应和脚本范围，不直接替换配置或播放数据
 
-  `AND,((DOMAIN-KEYWORD,sf),(DOMAIN-KEYWORD,-fe-tos.pglstatp-toutiao.com)),REJECT`
+  `小红书开屏广告 = type=http-response, pattern=^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\…`　编号 d12e7e65ab3e
+- **其他 · Script**　需审查实际响应和脚本范围，不直接替换配置或播放数据
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `小红书开屏广告 = type=http-response, pattern=^https?:\/\/edith\.(xiaohongshu|rnote)\.com\/api\/sns\/v\d+\/system_service\…`　编号 b687de61462a
+- **其他 · Script**　需审查实际响应和脚本范围，不直接替换配置或播放数据
 
-  `AND,((DOMAIN-KEYWORD,sf),(DOMAIN-KEYWORD,-static.i18n-pglstatp.com)),REJECT`
+  `朴朴超市 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/app_resource\/resource_preload\/list_h5_re…`　编号 3948f6b26e90
+- **其他 · Script**　需审查实际响应和脚本范围，不直接替换配置或播放数据
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `朴朴超市 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/marketing\/advertisement\/v1, script-path=…`　编号 6ef07101fc84
+- **其他 · Script**　需审查实际响应和脚本范围，不直接替换配置或播放数据
 
-  `AND,((DOMAIN-KEYWORD,sf),(DOMAIN-KEYWORD,-ttcdn-tos.pstatp.com)),REJECT`
+  `爱奇艺开屏广告,播放广告 = type=http-response, pattern=^https?:\/\/(kjp|t7z)\.cupid\.iqiyi\.com\/mixer\?, script-path=https://…`　编号 9b0c3e4b01b7
+- **其他 · Script**　需审查实际响应和脚本范围，不直接替换配置或播放数据
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `粉笔开屏广告 = type=http-response, pattern=^https?:\/\/tiku\.fenbi\.com\/activity\/app\/launcher\?, script-path=https://…`　编号 dd13f1044ae6
+- **其他 · Script**　需审查实际响应和脚本范围，不直接替换配置或播放数据
 
-  `AND,((DOMAIN-KEYWORD,ssdk-),(DOMAIN-SUFFIX,pangle.io)),REJECT`
+  `贴吧json = type=http-response, pattern=^http(s:\/\/tiebac|:\/\/c\.tieba)\.baidu\.com\/(c\/(s\/sync|f\/(ad\/getSplash…`　编号 46141a9a7a82
+- **其他 · URL Rewrite**　当前未解密该接口主机，缺少实机证据，保留观察
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `^https?://magev6.if.qidian.com/argus/api/v4/client/getsplashscreen? - reject`　编号 549220b0cd75
+- **其他 · URL Rewrite**　当前未解密该接口主机，缺少实机证据，保留观察
 
-  `AND,((DOMAIN-KEYWORD,tnc),(AND,((OR,((DOMAIN-KEYWORD,-bjlgy),(DOMAIN-KEYWORD,-alisc),(DOMAIN-KEYWORD,-aliec),(DOMAIN-KEYWORD,-alisg))),(OR,((DOMAIN-SUFFIX,snssdk.com),(DOMAIN-SUFFIX,isnssdk.com),(DOMAIN-SUFFIX,toutiaoapi.com),(DOMAIN-SUFFIX,bytedance.com),(DOMAIN-SUFFIX,zijieapi.com)))))),REJECT`
+  `^https?:\/\/api\.(pinduoduo|yangkeduo)\.com\/api\/cappuccino\/splash - reject`　编号 1fac17e173ae
+- **其他 · URL Rewrite**　当前未解密该接口主机，缺少实机证据，保留观察
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `^https?:\/\/api\.internetofcity\.cn\/api\/resource\/anon\/popups\/(getSplashList|getList) - reject`　编号 071f5fb7955d
+- **其他 · URL Rewrite**　当前未解密该接口主机，缺少实机证据，保留观察
 
-  `AND,((DOMAIN-KEYWORD,v),(DOMAIN-KEYWORD,-be-pack.pglstatp-toutiao.com)),REJECT`
+  `^https?:\/\/client\.qunar\.com\/pitcher-proxy\?qrt=p_splashAd - reject`　编号 63064e2abe45
+- **其他 · URL Rewrite**　当前未解密该接口主机，缺少实机证据，保留观察
 
-## DOMAIN（325 项待审核）
+  `^https?:\/\/cloud\.189\.cn\/include\/splash\/ - reject`　编号 a08e7cb7f47c
+- **当当 · URL Rewrite**　当当阅读启动页候选，缺少广告专用响应证据，不新增解密
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/e\.dangdang\.com\/.+?getDeviceStartPage - reject`　编号 7377c7e46cc9
+- **当当 · URL Rewrite**　当当阅读启动页候选，缺少广告专用响应证据，不新增解密
 
-  `DOMAIN,39d83s.com,REJECT`
+  `^https?:\/\/e\.dangdang\.com\/media\/api.+\?action=getDeviceStartPage - reject`　编号 77b9dc30f0e5
+- **其他 · URL Rewrite**　当前未解密该接口主机，缺少实机证据，保留观察
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/mage\.if\.qidian\.com\/argus\/api\/v\d\/client\/getsplashscreen - reject`　编号 f30ecea004d8
+- **其他 · URL Rewrite**　当前未解密该接口主机，缺少实机证据，保留观察
 
-  `DOMAIN,a-remad.qm989.com,REJECT`
+  `^https?:\/\/qt\.qq\.com\/lua\/mengyou\/get_splash_screen_info - reject`　编号 e1dd42b2d3ab
+- **其他 · URL Rewrite**　有金融或登录业务风险，保持观察
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/sso\.ifanr\.com\/jiong\/IOS\/appso\/splash\/ - reject`　编号 4a0b7147aa79
+- **其他 · URL Rewrite**　启动资源并不必然是广告，暂不阻断
 
-  `DOMAIN,a.wkanx.com,REJECT`
+  `^https?:\/\/wanciwangdata\.oss-cn-beijing\.aliyuncs\.com\/startup\/resource\/content.+ - reject`　编号 edeb5b2fde43
+- **其他 · URL Rewrite**　当前未解密该接口主机，缺少实机证据，保留观察
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/y\.gtimg\.cn\/music\/common\/upload\/t_splash_info\/ - reject`　编号 ed793e04e99c
+- **其他 · URL Rewrite**　当前未解密该接口主机，缺少实机证据，保留观察
 
-  `DOMAIN,aaid.umeng.com,REJECT`
+  `^https?:\/\/zone\.guiderank-app\.com\/guiderank-web\/app\/ad\/listLaunchADByCity\.do - reject`　编号 2ba4f9f4c4a5
+- **其他 · Script**　需审查实际响应和脚本范围，不直接替换配置或播放数据
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `贴吧json = type=http-response,pattern=^https?:\/\/(tiebac|c\.tieba)\.baidu\.com\/(c\/(s\/sync|f\/(ad\/getSplashAd|fr…`　编号 6e3061129e58
 
-  `DOMAIN,aaid.uyunad.com,REJECT`
+</details>
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+## 观察项按类型统计
 
-  `DOMAIN,aboard.apilocate.amap.com,REJECT`
+- DOMAIN-SUFFIX　2181 项
+- Map Local　773 项
+- URL Rewrite　505 项
+- Script　329 项
+- DOMAIN　292 项
+- DOMAIN-KEYWORD　101 项
+- AND　38 项
+- URL-REGEX　16 项
+- MITM　4 项
+- Script body　4 项
+- Other　3 项
+- USER-AGENT　1 项
+- RULE-SET　1 项
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+<details>
+<summary>直接采用（3 条上游记录）</summary>
 
-  `DOMAIN,access.open.uc.cn,REJECT`
+- **酷狗 · DOMAIN**　酷狗广告素材，仅精确主机
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `DOMAIN,adsfile.bssdlbig.kugou.com,REJECT`　编号 f809562f3aa8
+- **其他 · DOMAIN**　OPPO 广告文件，仅精确主机
 
-  `DOMAIN,acs4baichuan.m.taobao.com,REJECT`
+  `DOMAIN,adsfs.oppomobile.com,REJECT`　编号 e96b766d7e81
+- **酷我 · DOMAIN**　酷我移动广告，仅精确主机
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `DOMAIN,mobilead.kuwo.cn,REJECT`　编号 c6b4fc2bf02b
 
-  `DOMAIN,activity-ag.awemeughun.com,REJECT`
+</details>
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+<details>
+<summary>缩小范围后采用（12 条上游记录）</summary>
 
-  `DOMAIN,ad.api.moji.com,REJECT`
+- **酷狗 · DOMAIN-KEYWORD**　酷狗开屏素材，仅拦主机，不按关键词拦截
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `DOMAIN-KEYWORD,splashimgbssdl.yun.kugou.com,REJECT`　编号 729a0a3011df
+- **腾讯视频 · DOMAIN-SUFFIX**　腾讯视频开屏素材，仅拦主机，不扩展子域
 
-  `DOMAIN,adashxgc.ut.taobao.com,REJECT`
+  `DOMAIN-SUFFIX,splashqqlive.gtimg.com,REJECT`　编号 146adb1bc3c2
+- **淘宝系 · Map Local**　一淘查询只匹配明确的 tao_splash 参数值
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash data-type=text data="{}" header="Content…`　编号 2e871e9e9b37
+- **淘宝系 · Map Local**　电影广告仅处理广告查询和加载横幅
 
-  `DOMAIN,adbehavior.wsa.ximalaya.com,REJECT`
+  `^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.queryadvertise data-type=text data="{}" header="…`　编号 7391d2658454
+- **淘宝系 · Map Local**　菜鸟限定三个广告方法，保留包裹和订单查询
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.adx\.flyad\.getad data-type=text data="{}" header="Conten…`　编号 736a2ebc3707
+- **淘宝系 · Map Local**　一淘查询只匹配明确的 tao_splash 参数值
 
-  `DOMAIN,adbehavior.ximalaya.com,REJECT`
+  `^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash data-type=text data="{}" header="Conten…`　编号 907e5b66ac59
+- **淘宝系 · Map Local**　电影广告仅处理广告查询和加载横幅
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.queryadvertise data-type=text data="{}" header=…`　编号 617559b825f6
+- **B站 · Script**　B站竖屏仅清理三种明确广告卡，不删除课程、图片和商品字段
 
-  `DOMAIN,adc.hpplay.cn,REJECT`
+  `http-response-jq ^https:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\/story\? 'if .data.items then .data.items |= ma…`　编号 82bfb1df3500
+- **淘宝系 · Script**　菜鸟限定三个广告方法，保留包裹和订单查询
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `阿里巴巴广告 = type=http-response, pattern=^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.a…`　编号 2ea5e4f7211e
+- **淘宝系 · URL Rewrite**　一淘查询只匹配明确的 tao_splash 参数值
 
-  `DOMAIN,adeng.hpplay.cn,REJECT`
+  `^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash - reject`　编号 b43eae669f22
+- **淘宝系 · URL Rewrite**　电影广告仅处理广告查询和加载横幅
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.(queryadvertise|queryloadingbanner)\/ - reject`　编号 45279460fef9
+- **淘宝系 · URL Rewrite**　菜鸟限定三个广告方法，保留包裹和订单查询
 
-  `DOMAIN,adm.10jqka.com.cn,REJECT`
+  `^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.ads - reject`　编号 b7cd1c574b84
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+</details>
 
-  `DOMAIN,adm0.autoimg.cn,REJECT`
+<details>
+<summary>已有对应处理（22 条上游记录）</summary>
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+- **闲鱼 · Map Local**　闲鱼已处理已知 1.0 和 2.0 开屏响应，未知版本不强制替换
 
-  `DOMAIN,adm1.autoimg.cn,REJECT`
+  `^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlecommerce\.splash\.ads data-type=text data="{}" header="Cont…`　编号 622b91b84df7
+- **淘宝系 · Map Local**　现有广告接口规则直接返回空对象
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv data-type=text data="{}" header="C…`　编号 1d3516f4e85f
+- **京东相关 · Map Local**　京东两个广告域名均已拦截
 
-  `DOMAIN,adm2.autoimg.cn,REJECT`
+  `^https?:\/\/(bdsp-x|dsp-x)\.jd\.com\/adx\/ data-type=text data=" "`　编号 04069ff31294
+- **淘宝系 · Map Local**　现有广告接口规则直接返回空对象
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv data-type=text data="{}" header="…`　编号 13fd15400239
+- **豆瓣 · Map Local**　豆瓣 common_ads 已单独处理
 
-  `DOMAIN,adm3.autoimg.cn,REJECT`
+  `^https?:\/\/api\.douban\.com\/b.*\/common_ads\?.* data-type=text data="{}" header="Content-Type:application/json"`　编号 7869c3c26d01
+- **豆瓣 · Map Local**　豆瓣 app_ads 已单独处理
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/api\.douban\.com\/v\d\/app_ads\/ data-type=text data="{}" header="Content-Type:application/json"`　编号 74701097a633
+- **京东相关 · Map Local**　京东启动响应已由本地脚本筛选广告，保留正常字段
 
-  `DOMAIN,adpinpai.video.weibocdn.com,REJECT`
+  `^https?:\/\/api\.m\.jd\.com\/client\.action\?functionId=start data-type=tiny-gif`　编号 029c9e3601a3
+- **高德 · Map Local**　高德 m5 启动广告已处理
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/m5\.amap\.com\/ws\/shield\/dsp\/app\/startup\/init\? data-type=text data="{}" header="Content-Type:app…`　编号 7873d0fd89fd
+- **联通 · Map Local**　联通两个开屏入口已处理，保留账户信息
 
-  `DOMAIN,ads.youtube.com,REJECT`
+  `^https?:\/\/m\.client\.10010\.com\/uniAdmsInterface\/(getHomePageAd|getWelcomeAd) data-type=tiny-gif`　编号 9b596fdc74f6
+- **微店 · Map Local**　微店开屏已有指定路径拦截
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/thor\.weidian\.com\/ares\/home\.splash data-type=text data=" "`　编号 91d842207f63
+- **住这儿 · Map Local**　住这儿广告列表已处理
 
-  `DOMAIN,adsfile.bssdlbig.kugou.com,REJECT`
+  `^https?:\/\/z\.onewo\.com\/passer\/api\/ads\/v1\/8\/list data-type=text data=" "`　编号 6181bd92e064
+- **微信 · Script**　公众号文章广告请求已单独拦截
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `http-response ^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad advertisement fmz200`　编号 e1631859fdb5
+- **B站 · Script**　B站开屏已有四个独立路径的空响应脚本
 
-  `DOMAIN,adsfs.oppomobile.com,REJECT`
+  `http-response-jq ^https:\/\/app\.bilibili\.com\/x\/v2\/splash\/(list|show|event\/list2)\? '.data |= with_entries(i…`　编号 b16cec82415b
+- **其他 · Script**　淘宝活动弹层已使用固定提交的脚本
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `myBlockAds = type=http-response, pattern=^https:\/\/poplayer\.template\.alibaba\.com\/\w+\.json, script-path=https…`　编号 d5189a9f1225
+- **闲鱼 · Script**　闲鱼首页及同城按广告标记处理
 
-  `DOMAIN,adshows.21cn.com,REJECT`
+  `商品信息流广告 = type=http-response, pattern=^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlehome\.home\.next…`　编号 4062068c7a3b
+- **闲鱼 · Script**　闲鱼首页及同城按广告标记处理
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `定位地区页面的信息流广告 = type=http-response, pattern=^https:\/\/(g-)?acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.local\.ho…`　编号 662646577f67
+- **闲鱼 · Script**　闲鱼搜索已有明确广告卡片过滤
 
-  `DOMAIN,adv-adlog.variflight.com,REJECT`
+  `搜索结果信息流广告 = type=http-response, pattern=^https:\/\/g-acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.searc…`　编号 da973f4a3489
+- **淘宝系 · Script**　淘宝启动接口已使用固定提交的脚本
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `淘宝 = type=http-response, pattern=^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.quer…`　编号 78ad9171cb04
+- **其他 · Script**　淘宝活动弹层已使用固定提交的脚本
 
-  `DOMAIN,advertising.apple.com,REJECT`
+  `淘宝 = type=http-response, pattern=^https?:\/\/poplayer\.template\.alibaba\.com\/\w+\.json, script-path=https://raw.…`　编号 77b94bf63ada
+- **其他 · Script**　百度地图已有指定广告请求拦截
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `百度地图广告 = type=http-response, pattern=^https?:\/\/newclient\.map\.baidu\.com\/client\/phpui2\/\?qt=ads, script-path…`　编号 c8a762feb918
+- **淘宝系 · Script**　淘宝启动接口已使用固定提交的脚本
 
-  `DOMAIN,aid.m.taobao.com,REJECT`
+  `阿里巴巴广告 = type=http-response, pattern=^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.taobao\.(cloudvideo\.video\.q…`　编号 76b741f7dbd5
+- **美图 · URL Rewrite**　美图开屏已有指定路径拦截
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/mea\.meitudata\.com\/kaiping - reject`　编号 946d9d7e8e05
 
-  `DOMAIN,al.autohome.com.cn,REJECT`
+</details>
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+<details>
+<summary>不采用（118 条上游记录）</summary>
 
-  `DOMAIN,ali-stats.jpush.cn,REJECT`
+- **其他 · DOMAIN**　保留 YouTube Premium 原有行为
 
-## DOMAIN-KEYWORD（104 项待审核）
+  `DOMAIN,ads.youtube.com,REJECT`　编号 265c1ea34816
+- **其他 · DOMAIN**　保留 Apple 服务原有网络策略，不扩大 Apple 域名拦截
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN,advertising.apple.com,REJECT`　编号 963920309ea7
+- **其他 · DOMAIN**　保留 Apple 服务原有网络策略，不扩大 Apple 域名拦截
 
-  `DOMAIN-KEYWORD,-ad-sign.byteimg.com,REJECT`
+  `DOMAIN,api-adservices.apple.com,REJECT`　编号 e0fce0bd9f20
+- **B站 · DOMAIN**　整段拦截可能影响正常 API 或初始化
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN,api.biliapi.com,REJECT`　编号 a53b1e71e3d9
+- **B站 · DOMAIN**　整段拦截可能影响正常 API 或初始化
 
-  `DOMAIN-KEYWORD,-ad.byteoversea.com,REJECT`
+  `DOMAIN,api.biliapi.net,REJECT`　编号 ca7fd4935744
+- **高德 · DOMAIN**　整段拦截可能影响正常 API 或初始化
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN,apiinit.amap.com,REJECT`　编号 f6f1fa968596
+- **B站 · DOMAIN**　整段拦截可能影响正常 API 或初始化
 
-  `DOMAIN-KEYWORD,-tos.pstatp.com,REJECT`
+  `DOMAIN,app.biliapi.com,REJECT`　编号 b9021f08e2cd
+- **B站 · DOMAIN**　整段拦截可能影响正常 API 或初始化
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN,app.biliapi.net,REJECT`　编号 6680af9c7c26
+- **其他 · DOMAIN**　保留 Apple 服务原有网络策略，不扩大 Apple 域名拦截
 
-  `DOMAIN-KEYWORD,XiaoQiang,REJECT`
+  `DOMAIN,banners.itunes.apple.com,REJECT`　编号 ec6f7e092252
+- **京东相关 · DOMAIN**　不整域拦截正常解析服务
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN,dns.jd.com,REJECT`　编号 fa092fb31d48
+- **网易相关 · DOMAIN**　不整域拦截正常解析服务
 
-  `DOMAIN-KEYWORD,a.wkanx.com,REJECT`
+  `DOMAIN,httpdns-sdk.n.netease.com,REJECT`　编号 12fd3054cd77
+- **其他 · DOMAIN**　不整域拦截正常解析服务
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN,httpdns.alicdn.com,REJECT`　编号 d3dda6ea6998
+- **其他 · DOMAIN**　不整域拦截正常解析服务
 
-  `DOMAIN-KEYWORD,a3.bytecdn.cn,REJECT`
+  `DOMAIN,httpdns.baidubce.com,REJECT`　编号 4ebc056b7740
+- **其他 · DOMAIN**　不整域拦截正常解析服务
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN,httpdns.calorietech.com,REJECT`　编号 c276937a317a
+- **网易相关 · DOMAIN**　不整域拦截正常解析服务
 
-  `DOMAIN-KEYWORD,a3.pstatp.com,REJECT`
+  `DOMAIN,httpdns.music.163.com,REJECT`　编号 37706f8577fe
+- **网易相关 · DOMAIN**　不整域拦截正常解析服务
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN,httpdns.n.netease.com,REJECT`　编号 e02af4b9564e
+- **其他 · DOMAIN**　不整域拦截正常解析服务
 
-  `DOMAIN-KEYWORD,adash.man.aliyuncs.com,REJECT`
+  `DOMAIN,httpdns.yunxindns.com,REJECT`　编号 13b20cc447ff
+- **其他 · DOMAIN**　保留 Apple 服务原有网络策略，不扩大 Apple 域名拦截
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN,iad.apple.com,REJECT`　编号 885b71e3ba5a
+- **其他 · DOMAIN**　保留 Apple 服务原有网络策略，不扩大 Apple 域名拦截
 
-  `DOMAIN-KEYWORD,adform,REJECT`
+  `DOMAIN,iadcontent.apple.com,REJECT`　编号 510a1ace7ace
+- **其他 · DOMAIN**　保留 Apple 服务原有网络策略，不扩大 Apple 域名拦截
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN,iadmoo.apple.com,REJECT`　编号 b42e27e1a0aa
+- **其他 · DOMAIN**　保留 Apple 服务原有网络策略，不扩大 Apple 域名拦截
 
-  `DOMAIN-KEYWORD,adm3.autoimg.cn,REJECT`
+  `DOMAIN,iadworkbench.apple.com,REJECT`　编号 27d684f79600
+- **其他 · DOMAIN**　保留 Apple 服务原有网络策略，不扩大 Apple 域名拦截
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN,launch.apple.com,REJECT`　编号 e132963c89ca
+- **其他 · DOMAIN**　保留 Apple 服务原有网络策略，不扩大 Apple 域名拦截
 
-  `DOMAIN-KEYWORD,adproxy.autohome.com,REJECT`
+  `DOMAIN,metrics.apple.com,REJECT`　编号 617f95a3cdaa
+- **其他 · DOMAIN**　保留安全浏览与微信安全提示
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN,proxy.safebrowsing.apple,REJECT`　编号 6c56b053922c
+- **其他 · DOMAIN**　保留 Apple 服务原有网络策略，不扩大 Apple 域名拦截
 
-  `DOMAIN-KEYWORD,adservice.kugou.com,REJECT`
+  `DOMAIN,qwapi.apple.com,REJECT`　编号 ce469826ead1
+- **其他 · DOMAIN**　保留安全浏览与微信安全提示
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN,safebrowsing.g.applimg.com,REJECT`　编号 964cd2fcf4ee
+- **其他 · DOMAIN**　保留安全浏览与微信安全提示
 
-  `DOMAIN-KEYWORD,adsfilebssdlbig.ali.kugou.com,REJECT`
+  `DOMAIN,safebrowsing.googleapis.com,REJECT`　编号 10e5c4023f51
+- **其他 · DOMAIN**　保留安全浏览与微信安全提示
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN,safebrowsing.urlsec.qq.com,REJECT`　编号 b51e0700e9a5
+- **其他 · DOMAIN**　保留 Apple 服务原有网络策略，不扩大 Apple 域名拦截
 
-  `DOMAIN-KEYWORD,adshare.toutiao.com,REJECT`
+  `DOMAIN,securemetrics.apple.com,REJECT`　编号 4d8a952ad20a
+- **其他 · DOMAIN**　保留安全浏览与微信安全提示
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN,token.safebrowsing.apple,REJECT`　编号 b2ef2d6f6ded
+- **高德 · DOMAIN-KEYWORD**　整段拦截可能影响正常 API 或初始化
 
-  `DOMAIN-KEYWORD,android.bugly.qq.com,REJECT`
+  `DOMAIN-KEYWORD,apiinit.amap.com,REJECT`　编号 e230c646f9cc
+- **其他 · DOMAIN-KEYWORD**　不干预登录、银行及支付链路
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN-KEYWORD,login.push.51y5.net,REJECT`　编号 02679c3177f4
+- **其他 · DOMAIN-SUFFIX**　保留 Apple 服务原有网络策略，不扩大 Apple 域名拦截
 
-  `DOMAIN-KEYWORD,ap.51y5.net,REJECT`
+  `DOMAIN-SUFFIX,advp.apple.com,REJECT`　编号 f9871e2e248f
+- **其他 · DOMAIN-SUFFIX**　保留 Apple 服务原有网络策略，不扩大 Apple 域名拦截
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN-SUFFIX,iadsdk.apple.com,REJECT`　编号 d30a76436655
+- **京东相关 · DOMAIN-SUFFIX**　整段拦截可能影响正常 API 或初始化
 
-  `DOMAIN-KEYWORD,api-access.pangolin-sdk-toutiao,REJECT`
+  `DOMAIN-SUFFIX,mapi.m.jd.com,REJECT`　编号 5fb23d7ef861
+- **其他 · DOMAIN-SUFFIX**　不干预登录、银行及支付链路
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN-SUFFIX,pay.mobile.sina.cn,REJECT`　编号 b1c0e50e072e
+- **其他 · DOMAIN-SUFFIX**　保留安全浏览与微信安全提示
 
-  `DOMAIN-KEYWORD,api-access.pangolin-sdk-toutiao.com,REJECT`
+  `DOMAIN-SUFFIX,safebrowsing.apple,REJECT`　编号 65850dc247c9
+- **其他 · DOMAIN-SUFFIX**　不干预浏览器安全、青少年设置与会员界面
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `DOMAIN-SUFFIX,security.browser.miui.com,REJECT`　编号 c73794992331
+- **其他 · DOMAIN-SUFFIX**　不干预登录、银行及支付链路
 
-  `DOMAIN-KEYWORD,api.freed.so,REJECT`
+  `DOMAIN-SUFFIX,ynuf.alipay.com,REJECT`　编号 56d2bbcd1b62
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `IP-CIDR,101.124.19.122/32,REJECT,no-resolve`　编号 db6c9b0a49bc
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-  `DOMAIN-KEYWORD,apiinit.amap.com,REJECT`
+  `IP-CIDR,101.227.200.11/32,REJECT,no-resolve`　编号 13573d3d47dc
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `IP-CIDR,101.227.200.28/32,REJECT,no-resolve`　编号 46f3cfe39e38
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-  `DOMAIN-KEYWORD,apimg.qunliao.info,REJECT`
+  `IP-CIDR,101.227.97.240/32,REJECT,no-resolve`　编号 589937e27d7b
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `IP-CIDR,101.36.166.16/32,REJECT,no-resolve`　编号 728af79d1194
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-  `DOMAIN-KEYWORD,app.51y5.net,REJECT`
+  `IP-CIDR,103.41.167.237/32,REJECT,no-resolve`　编号 fe044df7ae07
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `IP-CIDR,114.119.160.0/21,REJECT,no-resolve`　编号 6c8bd53f2b57
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-  `DOMAIN-KEYWORD,applogapi.autohome.com,REJECT`
+  `IP-CIDR,114.132.165.205/32,REJECT,no-resolve`　编号 39aaaf7ee568
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `IP-CIDR,115.236.121.195/32,REJECT,no-resolve`　编号 a5bece6cc59a
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-  `DOMAIN-KEYWORD,asiad.byteactivity,REJECT`
+  `IP-CIDR,115.236.121.51/32,REJECT,no-resolve`　编号 c78b26bbdeb5
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `IP-CIDR,117.71.105.23/32,REJECT,no-resolve`　编号 85ac0b2a1d8e
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-  `DOMAIN-KEYWORD,av1.xdrig.com,REJECT`
+  `IP-CIDR,117.92.229.188/32,REJECT,no-resolve`　编号 7e40209a8b57
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `IP-CIDR,118.89.204.198/32,REJECT,no-resolve`　编号 b44add81d2ca
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-  `DOMAIN-KEYWORD,bds.snssdk.com,REJECT`
+  `IP-CIDR,120.222.240.171/32,REJECT,no-resolve`　编号 5df01e050b61
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `IP-CIDR,120.240.95.37/32,REJECT,no-resolve`　编号 bc4b3c6b6857
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-  `DOMAIN-KEYWORD,bj.imp.voiceads.cn,REJECT`
+  `IP-CIDR,120.27.235.201/32,REJECT,no-resolve`　编号 0080f3d9556a
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `IP-CIDR,121.196.197.147/32,REJECT,no-resolve`　编号 3dc281c711e7
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-  `DOMAIN-KEYWORD,c-hzgt2.getui.com,REJECT`
+  `IP-CIDR,122.229.29.89/32,REJECT,no-resolve`　编号 31e55bede535
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `IP-CIDR,122.229.8.47/32,REJECT,no-resolve`　编号 1df7a7e4822f
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-  `DOMAIN-KEYWORD,c.51y5.net,REJECT`
+  `IP-CIDR,124.192.153.42/32,REJECT,no-resolve`　编号 e1e5b0100ff3
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+  `IP-CIDR,180.76.76.200/32,REJECT,no-resolve`　编号 f54dc04bfacd
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-  `DOMAIN-KEYWORD,c.wkanx.com,REJECT`
+  `IP-CIDR,180.96.2.114/32,REJECT,no-resolve`　编号 8953e4992d59
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-## DOMAIN-SUFFIX（2189 项待审核）
+  `IP-CIDR,203.107.1.1/24,REJECT,no-resolve`　编号 46144fce18b2
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-- **fmz200-exact-ad-domains** — 域名或规则参数需要审核
+  `IP-CIDR,203.107.63.154/32,REJECT,no-resolve`　编号 f8918c2fa5ca
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-  `DOMAIN-SUFFIX,-normal-lq.zijieapi.com,REJECT`
+  `IP-CIDR,211.161.101.110/32,REJECT,no-resolve`　编号 4c55f4283876
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `IP-CIDR,218.94.207.205/32,REJECT,no-resolve`　编号 78165dfa330f
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-  `DOMAIN-SUFFIX,0.r.msn.com,REJECT`
+  `IP-CIDR,47.110.187.87/32,REJECT,no-resolve`　编号 8d8e977251a5
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `IP-CIDR,47.56.131.76/32,REJECT,no-resolve`　编号 2cd620dfc25c
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-  `DOMAIN-SUFFIX,1.hao123.com,REJECT`
+  `IP-CIDR,47.97.215.55/32,REJECT,no-resolve`　编号 baaf7bb4c9bf
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `IP-CIDR,47.99.42.29/32,REJECT,no-resolve`　编号 7e861065b284
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-  `DOMAIN-SUFFIX,1.letvlive.com,REJECT`
+  `IP-CIDR,49.71.37.101/32,REJECT,no-resolve`　编号 18045217f559
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `IP-CIDR,59.111.239.61/32,REJECT,no-resolve`　编号 e0cc44aff5f7
+- **其他 · IP-CIDR**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-  `DOMAIN-SUFFIX,1.qtmojo.cn,REJECT`
+  `IP-CIDR,59.111.239.62/32,REJECT,no-resolve`　编号 9b5c565bee2e
+- **其他 · IP-CIDR6**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,REJECT,no-resolve`　编号 5cb0e737f692
+- **其他 · IP-CIDR6**　缺少专用广告主机证据，不按固定 IP 或网段封锁
 
-  `DOMAIN-SUFFIX,1.wps.cn,REJECT`
+  `IP-CIDR6,2402:db40:5100:1011::5/128,REJECT,no-resolve`　编号 887efab12e77
+- **B站 · Map Local**　保留青少年模式、认证、支付与会员权益
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.interface\.v1\.Teenagers\/ModeStatus$ data-type=base64 data="AAAAABM…`　编号 1f90826cddbc
+- **小宇宙 · Map Local**　不能用广告空响应替代账户、初始化、搜索或分类数据
 
-  `DOMAIN-SUFFIX,10086.cn.baidu.cdn.yiwk.com,REJECT`
+  `^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/ai data-type=text data="{}" header="Content-Type:application/json"`　编号 431948ac3db6
+- **小宇宙 · Map Local**　不能用广告空响应替代账户、初始化、搜索或分类数据
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/category data-type=text data="{}" header="Content-Type:application/json"`　编号 89adfc274d67
+- **小宇宙 · Map Local**　不能用广告空响应替代账户、初始化、搜索或分类数据
 
-  `DOMAIN-SUFFIX,123.sogou.com,REJECT`
+  `^https?:\/\/api\.xiaoyuzhoufm\.com\/v\d\/search\/get data-type=text data="{}" header="Content-Type:application/jso…`　编号 2a4b257b0d71
+- **其他 · Map Local**　不干预登录、银行及支付链路
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/appdmkj\.5idream\.net\/v2\/login\/message\/tip data-type=text data="{}" header="Content-Type:applicati…`　编号 16e9ffa621eb
+- **其他 · Map Local**　不干预登录、银行及支付链路
 
-  `DOMAIN-SUFFIX,1a-1791.com,REJECT`
+  `^https?:\/\/creditcardapp\.bankcomm\.(com|cn)\/mappweb_interaction\/appInfo\/appNewestVersion data-type=text data=…`　编号 5a7a3ec34bc0
+- **其他 · Map Local**　不干预登录、银行及支付链路
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/creditcardapp\.bankcomm\.(com|cn)\/mappweb_interface\/common\/(qryPopAds|qryLaunchAds)\.do data-type=t…`　编号 78a413b26cd4
+- **联通 · Map Local**　不能用广告空响应替代账户、初始化、搜索或分类数据
 
-  `DOMAIN-SUFFIX,1rtb.net,REJECT`
+  `^https?:\/\/m\.client\.10010\.com\/mobileService\/(activity|customer)\/(accountListData|get_client_adv|get_startad…`　编号 1112dab8a746
+- **联通 · Map Local**　不能用广告空响应替代账户、初始化、搜索或分类数据
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/m\.client\.10010\.com\/mobileService\/customer\/getclientconfig\.htm data-type=text data="{}" header="…`　编号 81aa17f58e06
+- **微信 · Script**　保留安全浏览与微信安全提示
 
-  `DOMAIN-SUFFIX,1sapp.com,REJECT`
+  `UnblockURLinWeChat-解除微信链接限制 = type=http-response, pattern=^https\:\/\/(weixin110\.qq|security.wechat)\.com\/cgi-bi…`　编号 6bef5669f4d7
+- **B站 · Script**　保留青少年模式、认证、支付与会员权益
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `http-response ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(interface\.v1\.(Teenagers\/ModeStatus|Search\/Default…`　编号 d2b6412b7a91
+- **闲鱼 · Script**　保留普通推荐、访问记录、订单、结算与搜索功能
 
-  `DOMAIN-SUFFIX,2.letvlive.com,REJECT`
+  `http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.circle\.visited\/1\.0 '.data.visitedCirc…`　编号 ce2cc29debe0
+- **闲鱼 · Script**　保留普通推荐、访问记录、订单、结算与搜索功能
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.fun\.follow\.often\.visit '.data.section…`　编号 c404838026a0
+- **闲鱼 · Script**　保留普通推荐、访问记录、订单、结算与搜索功能
 
-  `DOMAIN-SUFFIX,2016.sina.cn,REJECT`
+  `http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.item\.recommend\.list\/ '.data.cardList …`　编号 1d2ac86a8387
+- **闲鱼 · Script**　保留普通推荐、访问记录、订单、结算与搜索功能
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/2\.0 '.data.recommen…`　编号 b99c15bd8959
+- **闲鱼 · Script**　保留普通推荐、访问记录、订单、结算与搜索功能
 
-  `DOMAIN-SUFFIX,31.media.tumblr.com,REJECT`
+  `http-response-jq ^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.user\.strategy\.list\/ 'del(.data)'`　编号 82e8bf8bd125
+- **B站 · Script**　保留青少年模式、认证、支付与会员权益
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `http-response-jq ^https:\/\/api\.bilibili\.com\/pgc\/view\/v2\/app\/season\? 'del(.data.payment)'`　编号 a6675a309f7a
+- **B站 · Script**　保留青少年模式、认证、支付与会员权益
 
-  `DOMAIN-SUFFIX,33.autohome.com.cn,REJECT`
+  `http-response-jq ^https:\/\/app\.bilibili\.com\/x\/v2\/account\/myinfo\? '.data.vip |= if . != null and .status ==…`　编号 3173e6b6d6d1
+- **小宇宙 · Script**　保留普通推荐、访问记录、订单、结算与搜索功能
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `http-response-jq ^https?:\/\/api\.xiaoyuzhoufm\.com\/v1\/(related-episode|operation-resource)\/list '.data = []'`　编号 57a32f8a961f
+- **其他 · Script**　不干预登录、银行及支付链路
 
-  `DOMAIN-SUFFIX,360baidus.com,REJECT`
+  `mdb = type=http-response, pattern=^https?:\/\/creditcardapp\.bankcomm\.(com|cn)\/rcg\/index\.html\?callbackurl=rcg…`　编号 92207232b1a8
+- **其他 · Script**　不干预浏览器安全、青少年设置与会员界面
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `soul_ads = type=http-response, pattern=^https?:\/\/api-account\.soulapp\.cn\/teenager\/config, script-path=https:/…`　编号 b45227f77841
+- **其他 · Script**　保留 YouTube Premium 原有行为
 
-  `DOMAIN-SUFFIX,360shopping.com.cn,REJECT`
+  `youtube.request.init = type=http-request, pattern=^https?:\/\/[\w-]+\.googlevideo\.com\/initplayback.+&ack.*, scri…`　编号 748d8b055a8d
+- **其他 · Script**　保留 YouTube Premium 原有行为
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `youtube.request.log_event = type=http-request, pattern=^https:\/\/youtubei\.googleapis\.com\/youtubei\/v1\/log_eve…`　编号 6a2711d0bcda
+- **其他 · Script**　保留 YouTube Premium 原有行为
 
-  `DOMAIN-SUFFIX,3dm.huya.com,REJECT`
+  `youtube.response = type=http-response, pattern=^https:\/\/youtubei\.googleapis\.com\/(youtubei\/v1\/(browse|next|p…`　编号 e75ffb2de0be
+- **其他 · Script**　不干预浏览器安全、青少年设置与会员界面
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `优酷青少年模式弹窗 = type=http-response, pattern=^https?:\/\/acs\.youku\.com\/gw\/mtop\.youku\.huluwa\.dispatcher\.youthmod…`　编号 86888eca3206
+- **其他 · Script**　保留普通推荐、访问记录、订单、结算与搜索功能
 
-  `DOMAIN-SUFFIX,3dns-2.adobe.com,REJECT`
+  `朴朴超市 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/order\/orders\/list\/v4, script-path=https…`　编号 c7a959b723a4
+- **其他 · Script**　保留普通推荐、访问记录、订单、结算与搜索功能
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `朴朴超市 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/order_settlement\/detail, script-path=http…`　编号 6a2b8413bc85
+- **其他 · Script**　保留普通推荐、访问记录、订单、结算与搜索功能
 
-  `DOMAIN-SUFFIX,3dns-3.adobe.com,REJECT`
+  `朴朴超市 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/search\/hot_keywords\/v3, script-path=http…`　编号 9d7d645704a3
+- **其他 · Script**　保留普通推荐、访问记录、订单、结算与搜索功能
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `朴朴超市 = type=http-response, pattern=^https:\/\/j1\.pupuapi\.com\/client\/search\/hub\/search_box\/products\/v6, scr…`　编号 b29c98d9b2b9
+- **微博 · Script**　不干预浏览器安全、青少年设置与会员界面
 
-  `DOMAIN-SUFFIX,3rd.t.sohu.com,REJECT`
+  `解锁微博会员APP图标 = type=http-response, pattern=^https?:\/\/new\.vip\.weibo\.c(n|om)\/aj\/appicon\/list, script-path=htt…`　编号 37db705be700
+- **微博 · Script**　不干预浏览器安全、青少年设置与会员界面
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `非会员设置tab皮肤 = type=http-response, pattern=^https?:\/\/new\.vip\.weibo\.c(n|om)\/littleskin\/preview, script-path=ht…`　编号 fdf433e5db53
+- **其他 · URL Rewrite**　不接受跨主机通配或混合正常配置的整组拒绝
 
-  `DOMAIN-SUFFIX,4dvertible.com,REJECT`
+  `^https?:\/\/((25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\.){3}(25[0-5]|2[0-4]\d|1\d{2}|[1-9]?\d)\/music\/common\/upload\/t_…`　编号 fec81733830b
+- **其他 · URL Rewrite**　不接受跨主机通配或混合正常配置的整组拒绝
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/.+?\/music\/common\/upload\/t_splash_info\/ - reject`　编号 e5a411d97e7a
+- **当当 · URL Rewrite**　不能用广告空响应替代账户、初始化、搜索或分类数据
 
-  `DOMAIN-SUFFIX,58.xgo.com.cn,REJECT`
+  `^https?:\/\/api\.dangdang\.com\/mapi\d\/mobile\/init - reject`　编号 04fefe7dda62
+- **其他 · URL Rewrite**　不干预登录、银行及支付链路
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/creditcard\.bankcomm\.(com|cn)\/tfimg\/public00\/M00\/[a-zA-Z0-9]{2}\/[a-zA-Z0-9]{2}\/[a-zA-Z0-9-]{30}…`　编号 7fc4f58c5340
+- **高德 · URL Rewrite**　整段拦截可能影响正常 API 或初始化
 
-  `DOMAIN-SUFFIX,58mingri.cn,REJECT`
+  `^https?:\/\/m5\.amap\.com\/ws\/valueadded\/ - reject`　编号 3988cf3bea0d
+- **当当 · URL Rewrite**　不能用广告空响应替代账户、初始化、搜索或分类数据
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/mapi\.dangdang\.com\/index\.php\?action=init - reject`　编号 bd5ad903e748
+- **其他 · URL Rewrite**　不接受跨主机通配或混合正常配置的整组拒绝
 
-  `DOMAIN-SUFFIX,58mingtian.cn,REJECT`
+  `^https?:\/\/mapi\.dianping\.com\/mapi\/operating\/(?>indexopsmodules|loadsplashconfig) - reject`　编号 0f76ac9a6bbf
+- **百度网盘 · URL Rewrite**　保留青少年模式、认证、支付与会员权益
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/pan\.baidu\.com\/api\/certuser\/get - reject`　编号 fd1802885c16
+- **百度网盘 · URL Rewrite**　保留青少年模式、认证、支付与会员权益
 
-  `DOMAIN-SUFFIX,73.sinawap.com,REJECT`
+  `^https?:\/\/pan\.baidu\.com\/component\/view\/(1510|1130)\?vip - reject`　编号 3a31c7f1f923
+- **百度网盘 · URL Rewrite**　保留青少年模式、认证、支付与会员权益
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `^https?:\/\/pan\.baidu\.com\/pmall\/order\/privilege\/info - reject`　编号 587f00375a8f
+- **其他 · URL Rewrite**　不接受跨主机通配或混合正常配置的整组拒绝
 
-  `DOMAIN-SUFFIX,8.jrj.com,REJECT`
+  `^https?:\/\/r\.inews\.qq\.com\/(getBannerAds|getNewsRemoteConfig|getSplash|searchHotCatList|upLoadLoc) - reject`　编号 7d721c41217f
+- **其他 · URL Rewrite**　不接受跨主机通配或混合正常配置的整组拒绝
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+  `https?:\/\/helper\.2bulu\.com\/(greenPea\/queryTasks|proSpecial\/allData|saveSplashFrequencyStatistics|getPopInfo|…`　编号 eb632cdc857f
+- **微博 · Script**　不干预浏览器安全、青少年设置与会员界面
 
-  `DOMAIN-SUFFIX,888.tv.sohu.com,REJECT`
+  `^https://new.vip.weibo.cn/littleskin/preview url script-response-body https://raw.githubusercontent.com/ddgksf2013…`　编号 a6b7587a675a
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+</details>
 
-  `DOMAIN-SUFFIX,92x.tumblr.com,REJECT`
+## 常用应用
 
-- **fmz200-exact-ad-domains** — 受保护域名或未经审核的后缀规则
+按主机或接口关键词估算，关联应用可能合并。
 
-  `DOMAIN-SUFFIX,a.9game.cn,REJECT`
+- **豆瓣**　已有对应处理 2
 
-## IP-CIDR（33 项待审核）
+- **B站**　缩小范围后采用 1，已有对应处理 1，不采用 8，保留观察 30
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+- **京东相关**　已有对应处理 2，不采用 2，保留观察 24
 
-  `IP-CIDR,101.124.19.122/32,REJECT,no-resolve`
+- **闲鱼**　已有对应处理 4，不采用 5，保留观察 13
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+- **高德**　已有对应处理 1，不采用 3，保留观察 8
 
-  `IP-CIDR,101.227.200.11/32,REJECT,no-resolve`
+- **网易相关**　不采用 3，保留观察 26
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+- **联通**　已有对应处理 1，不采用 2，保留观察 1
 
-  `IP-CIDR,101.227.200.28/32,REJECT,no-resolve`
+- **住这儿**　已有对应处理 1
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+- **当当**　不采用 2，保留观察 6
 
-  `IP-CIDR,101.227.97.240/32,REJECT,no-resolve`
+- **航旅纵横**　保留观察 4
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+- **小宇宙**　不采用 4，保留观察 2
 
-  `IP-CIDR,101.36.166.16/32,REJECT,no-resolve`
+- **微信**　已有对应处理 1，不采用 1，保留观察 1
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+- **百度网盘**　不采用 3，保留观察 11
 
-  `IP-CIDR,103.41.167.237/32,REJECT,no-resolve`
+- **淘宝系**　缩小范围后采用 9，已有对应处理 4，保留观察 68
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+- **酷狗**　直接采用 1，缩小范围后采用 1，保留观察 47
 
-  `IP-CIDR,114.119.160.0/21,REJECT,no-resolve`
+- **腾讯视频**　缩小范围后采用 1
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+- **酷我**　直接采用 1，保留观察 29
 
-  `IP-CIDR,114.132.165.205/32,REJECT,no-resolve`
+- **微店**　已有对应处理 1
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+- **美图**　已有对应处理 1，保留观察 2
 
-  `IP-CIDR,115.236.121.195/32,REJECT,no-resolve`
+- **微博**　不采用 3，保留观察 102
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
+## 核查记录
 
-  `IP-CIDR,115.236.121.51/32,REJECT,no-resolve`
+[完整 JSON 清单](upstream-review.json) 中 pending 为未处理项，review_archive 为已分类记录，covered_endpoints 为域名已拦截的接口，changes 保留上游增删。复制编号前缀即可搜索。
 
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,117.71.105.23/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,117.92.229.188/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,118.89.204.198/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,120.222.240.171/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,120.240.95.37/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,120.27.235.201/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,121.196.197.147/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,122.229.29.89/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,122.229.8.47/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,124.192.153.42/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,180.76.76.200/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,180.96.2.114/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,203.107.1.1/24,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,203.107.63.154/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,211.161.101.110/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,218.94.207.205/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,47.110.187.87/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,47.56.131.76/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,47.97.215.55/32,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR,47.99.42.29/32,REJECT,no-resolve`
-
-## IP-CIDR6（2 项待审核）
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128,REJECT,no-resolve`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `IP-CIDR6,2402:db40:5100:1011::5/128,REJECT,no-resolve`
-
-## MITM（4 项待审核）
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `hostname = %APPEND% gab.122.gov.cn, ad.12306.cn, api.21jingji.com, tianqi.2345.com, ad.life.360.cn, gateway.36kr.com, evs.500.com, api.u51.com, vip7.fzwdyy.cn, *.qyfxgd.cn, *.weilai555.com, *.ecoliving168.com, *.58cdn.com.cn, app.58.com, aes.acfun.cn, api-new.app.acfun.cn, gw.aihuishou.com, api.bjxkhc.com, b2baifanfan.baidu.com, manager.aiqiangua.com, list-app-m.i4.cn, mapi.txcmapp.com, icc.one, acs.m.taobao.com, heic.alicdn.com, guide-acs.m.taobao.com, poplayer.template.alibaba.com, api.alipan.com, member.alipan.com, api-cslp-emt.amazon.cn, www.ahzs10000.com, interface.aomiapp.com, sso.ifanr.com, www.onstar.com.cn, api.shanghaionstar.com, -i.vip.iqiyi.com, *.iqiyi.com, cache.bydauto.com.cn, aimg.babytreeimg.com, plough.babytree.com, mapiweb.babytree.com, go.babytree.com, www.baidu.com, fcvbjbcebos.baidu.com, cover.baidu.com, baichuan.baidu.com, api*.tuisong.baidu.com, afd.baidu.com, mobads.baidu.com, issuecdn.baidupcs.com, update.pan.baidu.com, sa*.tuisong.baidu.com, m.baidu.com, sofire.baidu.com, r6.mo.baidu.com, res.mi.baidu.com, mime.baidu.com, mbd.baidu.com, dss0.bdstatic.com, tb1.bdstatic.com, tb2.bdstatic.com, ss0.bdstatic.com, gss0.bdstatic.com, newclient.map.baidu.com, pan.baidu.com, ndstatic.cdn.bcebos.com, staticsns.cdn.bcebos.com, fc-video.cdn.bcebos.com, rp.hpplay.cn, tiebac.baidu.com, appwk.baidu.com, mres.aibank.com, www.banyuetanapp.com, cdnmobibank.bankofbeijing.com.cn, apps.api.ke.com, gateway.shouqiev.com, img0*.benlailife.com, channel.beitaichufang.com, iapi.bishijie.com, pan-api.bitqiu.com, manga.bilibili.com, i*.hdslb.com, www.binance.info, www.yingwangtech.net, www.binance.com, social.blued.cn, bd-api.kuwo.cn, h5app.kuwo.cn, bodianimgcdn.kuwo.cn, api.boohee.com, bohe.sfo-tx-shanghai-01.saas.sensorsdata.cn, lego.boohee.com, status.boohee.com, api.sfacg.com, res.pizzahut.com.cn, grpc.biliapi.net, app.bilibili.com, api.bilibili.com, api.live.bilibili.com, line3-h5-mobile-api.biligame.com, app-gw.csdn.net, gw.csdn.net, api.caijingmobile.com, api3.cls.cn, cn-acs.m.cainiao.com, amdc.m.taobao.com, wrapper.cyapi.cn, api.caiyunapp.com, starplucker.cyapi.cn, gg.caixin.com, ptmpcap.caocaokeji.cn, cap.caocaokeji.cn, fintechappdr.cgws.com, 182.92.244.70, ad.myfriday.cn, ios-api.lucklyworld.com, learn.chaoxing.com, pic1.chelaile.net.cn, api.chelaile.net.cn, atrace.chelaile.net.cn, web.chelaile.net.cn, cdn.*.chelaileapp.cn, gw.chuangkit.com, app.hbooker.com, beta-api.crunchyroll.com, js-ad.ayximgs.com, ap.dongdianqiu.com, se-api.djiits.com, dudian-oss.oss-cn-shenzhen.aliyuncs.com, imagepc.ctaiot.com, delivery-api.imdada.cn, sdk.alibaba.com.ailbaba.me, adservice.sigmob.cn, ssp.dzh.com.cn, e.dangdang.com, api.dangdang.com, mapi.dangdang.com, appdmkj.5idream.net, app.dewu.com, cdn.poizon.com, capis*.didapinche.com, adx-cn.anythinktech.com, www.didapinche.com, pt-starimg.didistatic.com, omgup*.xiaojukeji.com, res.xiaojukeji.com, common.diditaxi.com.cn, hd.xiaojukeji.com, freight.xiaojukeji.com, daijia.kuaidadi.com, ct.xiaojukeji.com, conf.diditaxi.com.cn, as.xiaojukeji.com, img.ddrk.me, ddrk.me, app.95598pay.com, 103.37.155.60, *.dianping.com, img.meituan.net, p.meituan.com, rms.meituan.com, www.dpfile.com, awp-assets.meituan.net, s3plus.meituan.net, p*.meituan.net, ddplus.meituan.net, api.gaoqingdianshi.com, cdn.dianshihome.com, app-v1.ecoliving168.com, img.admobile.top, webcdn.m.qq.com, *.pglstatp-toutiao.com, api.htp.ad-scope.com.cn, appgw.ddpai.com, init.sms.mob.com, apphw.ddpai.com, maicai.api.ddxq.mobi, gw.api.ddxq.mobi, user.api.ddxq.mobi, gw.alicdn.com, img.alicdn.com, dxy.com, dq.dxy.cn, app.ceair.com, api.gamer.com.tw, ump.sz.creditcard.ecitic.com, m.creditcard.ecitic.com, api.douban.com, daoyu.sdo.com, rtbapi.douyucdn.cn, staticlive.douyucdn.cn, capi.douyucdn.cn, douyucdn.cn, elemecdn.com, fuss10.elemecdn.com, cube.elemecdn.com, www1.elecfans.com, nr-op.elemecdn.com, cdn-evone-ceph.echargenet.com, pic.edaijia.cn, static.95508.com, gateway-api.dushu365.com, l*.51fanli.net, *.pangolin-sdk-toutiao.com, *.pangolin-sdk-toutiao.*, *.pstatp.com, *.pstatp.com.*, *.pglstatp-toutiao.com.*, gurd.snssdk.com, gurd.snssdk.com.*, i-lq.snssdk.com, i-lq.snssdk.com.*, *default.ixigua.com, api.flydigi.com, app.flymodem.com.cn, tiku.fenbi.com, fm.fenqile.com, external.fcbox.com, dsp.fcbox.com, consumer.fcbox.com, rtm.fcbox.com, dsa-mfp.fengshows.cn, api.fengshows.com, ecloud.tppension.cntaiping.com, apis.folidaymall.com, api*.futunn.com, app.variflight.com, m*.amap.com, optimus-ads.amap.com, amap-aos-info-nogw.amap.com, mobile.cebbank.com, yghsh.cebbank.com, mps.95508.com, gha.ghac.cn, gsp.gacmotor.com, zone.guiderank-app.com, qiye.gaoding.com, cdn.133.cn, jt.rsscc.com, jp.rsscc.com, prom.mobile.gome.com.cn, api.gongkaoleida.com, yun.tuitiger.com, mi.gdt.qq.com, open.e.kuaishou.com, pagead2.googlesyndication.com, kano.guahao.cn, app.wy.guahao.com, awg.enmonster.com, aag.enmonster.com, guanyu.longfor.com, mbank.grcbank.com, dl.app.gtja.com, dl*.app.gtja.com, v.icbc.com.cn, pv.elife.icbc.com.cn, elife.icbc.com.cn, fuwu.nhsa.gov.cn, gugongmini.dpm.org.cn, m.prod.app.hsbcfts.com.cn, emisdatacenteraws.hafoo.com, hmbaby.simshine.cn, *.townmalls.cn, www.haixue.com, service.haiersmarthomes.com, gfp.veta.naver.com, api.hanju.koudaibaobao.com, home.umetrip.com, discardrp.umetrip.com, startup.umetrip.com, oss.umetrip.com, m.ibuscloud.com, ads.iconntech.com, smkmp.96225.com, api.haohaozhu.cn, notch.qdaily.com, app3.qdaily.com, open.fitdays.cn, hfapp-service.qweather.net, promote-trx.helipay.com, acs-m.freshippo.com, api.hengdianfilm.com, fbchina.flipchina.cn, api.touker.com, static.creditcard.hxb.com.cn, cmsapi.wifi8.com, cmsfile.wifi8.com, interface.hstong.com, res.hongyibo.com.cn, api4.bybutter.com, appapi.huazhu.com, hweb-hotel.huazhu.com, hweb-manager.huazhu.com, mcsp.cloudpnr.com, saas-ad.cloudpnr.com, api.huomao.com, games.mobileapi.hupu.com, du.hupucdn.com, i*.hoopchina.com.cn, goblin.hupu.com, api-ad-product.huxiu.com, cdn.wup.huya.com, business.msstatic.com, cdnfile1.msstatic.com, live-ads.huya.com, api-one-wscn.awtmt.com, api.wallstreetcn.com, napi.ithome.com, www.i3zh.com, mbank5.jsbchina.cn, cdn.jlbank.com.cn, yunbusiness.ccb.com, g.alicdn.com, waimai-guide.ele.me, api.m.jd.com, dns.jd.com, router-app-api.jdcloud.com, m.360buyimg.com, bdsp-x.jd.com, dsp-x.jd.com, ms.jr.jd.com, appconf.mail.163.com, support.you.163.com, jdread-api.jd.com, www.gcores.com, explorer.tratao.com, *.kakamobi.cn, smart.789.image.mucang.cn, richmanrules.ksedt.com, api.jxedt.com, richmanapi.jxedt.com, img.gdoil.cn, api.tipsoon.com, s.jiediankeji.com, img.jiemian.com, api.sogaha.cn, p*.pstatp.com, jad-api.jin10.com, jiucaigongshe.oss-cn-beijing.aliyuncs.com, dict-mobile.iciba.com, mobile-pic.cache.iciba.com, service.iciba.com, *.kingsoft-office-service.com, api-access.pangolin-sdk-toutiao.com, api.coolapk.com, www.coolapk.com, res.kfc.com.cn, bp-api.bestv.com.cn, bp-api.bestv.cn, api.vistopia.com.cn, open3.vistastory.com, api.gotokeep.com, kad.gotokeep.com, static1.keepcdn.com, pocketuni.net, p.kuaidi100.com, video-dsp.pddpic.com, t-dsp.pinduoduo.com, images.pinduoduo.com, api.kkmh.com, az4-api.ksapisrv.com, az4-api-idc.ksapisrv.com, az2-api.ksapisrv.com, az2-api-idc.ksapisrv.com, apissl.gifshow.com, apissl.ksapisrv.com, az2-api-js.gifshow.com, az2-live.ksapisrv.com, audiobookpay.kuwo.cn, mgxhtj.kuwo.cn, nmobi.kuwo.cn, searchrecterm.kuwo.cn, musicpay.kuwo.cn, vip1.kuwo.cn, www.oschina.net, open-cms-api.uc.cn, open-cms-api.quark.cn, cdn-oss.00bang.cn, api.00bang.cn, mobile.laichon.com, shop.laichon.com, mobile-api.imlaidian.com, api.laifeng.com, gmp.lakala.com, wallet.lakala.com, tk.lanjiyin.com.cn, tagit.hyhuo.com, 118.178.214.118, dapis.mting.info, display.wting.info, ios.lantouzi.com, tbgapplet.carlsberg.asia, dl-cu-hz.lechange.cn, lens.leoao.com, api.club.lenovo.cn, abcapi.lenovoimage.com, api-ac.liepin.com, api-wanda.liepin.com, a.line.me, ad.line-scdn.net, w.line.me, gw.line.naver.jp, lan.line.me, buy.line.me, crs-event.line.me, obs.line-scdn.net, d.line-scdn.net, scdn.line-apps.com, sch.line.me, static.line-scdn.net, nelo2-col.linecorp.com, uts-front.line-apps.com, cix.line-apps.com, legy.line-apps.com, ec-bot-obs.line-scdn.net, app.aa-ab.com, ad.lofter.com, lofter.lf127.net, order-app-api.lbdj.com, plt.yorentown.com, lawsonapi.yorentown.com, www.iyingdi.cn, www.1314zhilv.com, api.internetofcity.cn, www.cmbc.com.cn, rs.creditcard.cmbc.com.cn, dispatcher.camera360.com, mada-travel.17u.cn, ebk.17u.cn, app.api.versa-ai.com, static01.versa-ai.com, qimg.cdnmama.com, mapi.mafengwo.cn, creditcardapp.bankcomm.cn, creditcardapp.bankcomm.com, creditcard.bankcomm.cn, creditcard.bankcomm.com, sfo.mddcloud.com.cn, mob.mddcloud.com.cn, toblog.ctobsnssdk.com, mobads-pre-config.cdn.bcebos.com, sdk1xyajs.data.kuiniuca.com, conf-darwin.xycdn.com, *.ubixioe.com, open.taou.com, h3.open.taou.com, mangaapi.manhuaren.com, *mangaapi.manhuaren.*, *.mgtv.com, app.missevan.com, p0.pipi.cn, api.mcd.cn, api.bevol.com, j-image.missfresh.cn, capi.mwee.cn, mea.meitudata.com, adui.tg.meitu.com, flowplus.meituan.net, cdb.meituan.com, peisongapi.meituan.com, x.seeyouyima.com, axxd.xmseeyouyima.com, config-service.seeyouyima.com, apiwz.midukanshu.com, upload-bbs.mihoyo.com, b-api.ins.miaopai.com, ggc.miguvideo.com, public-deliver9.miguvideo.com, display*-sc.miguvideo.com, recommend-dy.miguvideo.com, app-sc.miguvideo.com, common-sc.miguvideo.com, ggx*.miguvideo.com, ggic*.miguvideo.com, home.mi.com, api.mgzf.com, midc.cdn-static.abchina.com.cn, enjoy.cdn-static.abchina.com, 3g.csair.com, blog.nilbt.com, www.nfmovies.com, api.nj.nbtv.cn, gateway.benewtech.cn, ntt-app.benewtech.cn, oxadmin.cp.com.cn, v3.wufazhuce.com, app.api.d3yuiw4.com, api.21ec74.com, slapi.oray.net, supportda.ofo.com, ma.ofo.com, activity2.api.ofo.com, 103.91.210.141, adapi.izuiyou.com, pss.txffp.com, appapi.caiyicloud.com, api.pinduoduo.com, api.yangkeduo.com, mobile.yangkeduo.com, iobs.pingan.com.cn, hcz-member.pingan.com.cn, cdn.sdb.com.cn, pacdn.m.stock.pingan.com, mobile.1qianbao.com, image.spdbccc.com.cn, j1.pupuapi.com, image.pushplus.plus, www.pushplus.plus, lban.spdb.com.cn, wap.spdb.com.cn, adpai.thepaper.cn, access.mypikpak.com, appapi.51job*.com, cupid.51job*.com, img01.51jobcdn.com, adproxy.autohome.com.cn, app2.autoimg.cn, mobile-consumer-sapp.chery.cn, fmapp.chinafamilymart.com.cn, facade-api.black-unique.com, us.l.qq.com, y.gtimg.cn, music.y.qq.com, m.qianbao.qq.com, qidian.qpic.cn, mage.if.qidian.com, magev6.if.qidian.com, webapi.qmai.cn, miniapp.qmai.cn, open.e.kuaishou.cn, api-access.pangolin-sdk-toutiao-b.com, api-access.pangolin-sdk-toutiao1.com, api-cfg.wtzw.com, p1-lm.adukwai.com, lf-cdn-tos.bytescm.com, webcast-open.douyin.com, beta-luna.douyin.com, ether-pack.pangolin-sdk-toutiao.com, api-access.pangolin-sdk-toutiao?.com, sf*-fe-tos.pglstatp-toutiao.com, api.qbb6.com, open.qyer.com, media.qyer.com, a.qiumibao.com, iqushangwang.8quan.com, qde.qunar.com, homefront.qunar.com, client.qunar.com, capi.lkcoffee.com, ecapi.lkcoffee.com, m.lkcoffee.com, img0*.luckincoffeecdn.com, oneapph5.dongfeng-nissan.com.cn, app.peopleapp.com, stat.peopleapp.com, adstatic.peopleapp.com, dyncdn.me, gql.reddit.com, gql-fed.reddit.com, api.rr.tv, cms.daydaycook.com.cn, api.daydaycook.com.cn, app.meruki.cn, app.homeinns.com, api.mos.csvw.com, mapi.sfbest.com, ccsp-egmas.sf-express.com, ucmp.sf-express.com, mcs-mimp-web.sf-express.com, homepage-api.smzdm.com, haojia-api.smzdm.com, app-api.smzdm.com, user-api.smzdm.com, article-api.smzdm.com, qianbao.smzdm.com, s-api.smzdm.com, haojia.m.smzdm.com, api-sams.walmartmobile.cn, apis.lifeweek.com.cn, api.huachenjie.com, ad.shunchangzhixing.com, zlsdk.1rtb.net, api.gameplus.qq.com, ios.sspai.com, editor.sm.cn, ecard.shenzhentong.com, img01.10101111cdn.com, www.ymm56.com, sh-gateway.shihuo.cn, static.shihuocdn.cn, gw-passenger.01zhuanche.com, img.yun.01zhuanche, ut2.shuqistat.com, dsp.toutiao.com, sf3-be-pack.pglstatp-toutiao.com, sq.sljkj.com, ocean.shuqireader.com, img-tailor.11222.cn, message.shuqireader.com, feedback.uc.cn, *.shuqireader.com, 101.91.69.26, service.4gtv.tv, mapi.sichuanair.com, business-cdn.shouji.sogou.com, ios.sogou.com, android.sogou.com, h5api.sginput.qq.com, *.souhu.com, wxs-weixin.sd.zhumanggroup.com, 47.110.187.87, ssp.soulapp.cn, chat-live.soulapp.cn, api-chat.soulapp.cn, api-account.soulapp.cn, api-global.soulapp.me, api-a.soulapp.cn, api-pay.soulapp.cn, gateway-mobile-gray.soulapp.cn, post.soulapp.cn, api-user.soulapp.cn, *-spclient.spotify.com, spclient.wg.spotify.com, api.sodalife.xyz, api.bwton.com, szdmobile.suzhou.gov.cn, mpcs.suning.com, image.suning.com, luckman.suning.com, mrobot.pconline.com.cn, mrobot.pcauto.com.cn, agent-count.pconline.com.cn, ga-album-cdnqn.52tt.com, www.tailgdd.com, alt-r.my.com, imgx.jampp.com, bid.adview.cn, api.taptapdada.com, btrace.qq.com, api2.helper.qq.com, *.beacon.qq.com, lives.l.qq.com, imgcache.qq.com, mtteve.beacon.qq.com, vv.video.qq.com, qt.qq.com, 3gimg.qq.com, splashqqlive.gtimg.com, qzonestyle.gtimg.cn, discuz.gtimg.cn, bla.gtimg.com, mmgr.gtimg.com, bk.bingo.qq.com, static.gameplus.qq.com, 4gimg.map.qq.com, otheve.beacon.qq.com, r.inews.qq.com, news.ssp.qq.com, ccmsupport-sz.tenpay.com, sports3.gtimg.com, chl.tf.cn, wechat.tf.cn, cgbank.oss-cn-shenzhen.aliyuncs.com, tfsmy.chengdu.gov.cn, tft-app.cdtft.cn, ams-cdn.cdtft.cn, www.tsytv.com.cn, j5.dfcfw.com, appactive.1234567.com.cn, t1.market.xiaomi.com, api.cloud.189.cn, api.ncarzone.com, ossgw.alicdn.com, zconfig.alibabausercontent.com, *.ly.com, *.17usoft.com, *.17u.cn, mobilehotelapi.elong.com, quic-tcmapi.elong.com, truthsocial.com, *.i18n-pglstatp.com, mkt-gateway.tuhu.cn, cl-gateway.tuhu.cn, gateway.tuhu.cn, m.pvp.xoyo.com, client.tujia.com, m.tuniu.com, adm.10jqka.com.cn, iphone.ac.qq.com, stat.10jqka.com.cn, top-widgets-api.xiaozujian.com, api-marketing.zhinengxiyifang.cn, adsoss.zhinengxiyifang.cn, ads.zhinengxiyifang.cn, pubads.g.doubleclick.net, pagead2.googleadservices.com, app02.vgtime.com, ipv4.music.163.com, interface.music.163.com, interface3.music.163.com, interface9.music.163.com, god.gameyw.netease.com, app-conf.ds.163.com, kaola-haitao.oss.kaolacdn.com, sp.kaola.com, gw.kaola.com, *.music.126.net, img1.126.net, www.icourse163.org, nex.163.com, g1.163.com, client.mail.163.com, c.m.163.com, interface*.music.163.com, easyreadfs.nosdn.127.net, p.du.163.com, m.you.163.com, yanxuan.nosdn.127.net, dict.youdao.com, api-overmind.youdao.com, cdke.youdao.com, dictvip-business.youdao.com, dsp-impr2.youdao.com, impservice.dictapp.youdao.com, oral.youdao.com, oimage*.ydstatic.com, api.wmpvp.com, snailsleep.net, b.appsimg.com, mapi.appvipshop.com, ios.wps.cn, wanciwangdata.oss-cn-beijing.aliyuncs.com, recite.perfectlingo.com, misc-api-prd-mx.wandafilm.com, osg-static.sgcc.com.cn, osg-service.sgcc.com.cn, mp.weixin.qq.com, weixin110.qq.com, security.wechat.com, *.weibo.cn, *.weibo.com, weibo.com, api.wfdata.club, overseas.weico.cc, thor.weidian.com, cds.wifi188.com, vue3-api.zhixiny.cn, api.51credit.com, img.wukongtv.com, api-release.wuta-cam.com, res-release.wuta-cam.com, *.pipiapps.com, *.fuliapps.com, *.xiangjiaoapps.com, *.xiangxiangapps.com, m.ctrip.com, ma-adx.ctrip.com, wcprd.hilton.com.cn, file.cibfintech.com, cstore-en-public-tx.seewo.com, edit.sinaapp.com, app.chinahxzq.com.cn, client-api-v2.oray.com, images.client.vip.xunlei.com, api-shoulei-ssl.xunlei.com, x.com, lchttpapi.xczim.com, pzoap.moedot.net, vapp.tmuyun.com, res1.hubcloud.com.cn, api.xiachufang.com, mobileapi.xiamenair.com, acs.m.goofish.com, g-acs.m.goofish.com, info.mina.xiaoaisound.com, marketing-aibox.v.mitvos.com, api.xbxxhz.com, shcss.suning.com, web2.realtech-inc.com, sdk.1rtb.net, gw.xiaocantech.com, smarket.dian.so, file.dian.so, xhtz.oss-cn-guangzhou.aliyuncs.com, mpos-pic.helipay.com, mgesq.api.mgtv.com, *.hitv.com, app-api.niu.com, api.petkit.cn, myusmile.online, wemallh5.usmile.com, www.myusmile.online, api.psy-1.com, lcen.xiaote.net, ad.xiaotucc.com, mapi.xiaotucc.com, portal-portm.meituan.com, mall.meituan.com, xxyx-client-api.xiaoxiaoyouxuan.com, statistic.live.126.net, www.xiaoxiongmeishu.com, spamblocker-api.zeekstudio.com, api.xiaoyi.com, api.xiaoyuzhoufm.com, edith.xiaohongshu.com, www.xiaohongshu.com, ci.xiaohongshu.com, rec.xiaohongshu.com, so.xiaohongshu.com, edith.rnote.com, www.rnote.com, ci.rnote.com, so.rnote.com, rec.rnote.com, api.jr.mi.com, api.m.mi.com, api-miprint.hannto.com, api.indeedpower.com, api-mifit*.huami.com, shopapi.io.mi.com, gslbali.ximalaya.com, search.ximalaya.com, searchwsa.ximalaya.com, mobile.ximalaya.com, mobilehera.ximalaya.com, mobwsa.ximalaya.com, m.ximalaya.com, mwsa.ximalaya.com, app.xinpianchang.com, bgw.xinyue.qq.com, operationapi.fosunhanig.com, api*.sparke.cn, static.xyzq.cn, static.api.m.panda.tv, api.xueqiu.com, open.xueqiu.com, stock.xueqiu.com, 39.103.79.14, 39.106.97.84, 47.95.49.75, 101.201.62.20, 101.201.62.26, 101.201.175.228, 124.250.48.3, 182.92.145.50, 182.92.251.113, portal-xunyou.qingcdn.com, imeclient.openspeech.cn, e-static.aia.com.cn, api2.yaduo.com, www.cntv.cn, cdn.cmgadx.com, mobile-api2011.elong.com, webboot.zhangyue.com, saad.ms.zhangyue.net, app.yinxiang.com, i.ys7.com, oneapp-api.faw-vw.com, www.vgtime.com, *.gamersky.com, service.busi.inke.cn, static.psbc.com, mcc.psbc.com, static.mobile-bank.psbc.com, d.psbc.com, pipi.4kya.com, m.yap.yahoo.com, patient-api.suh.cn, userpms-api.suh.cn, venus.yhd.com, a.sinopecsales.com, ocrifs.ejoy.sinopec.com, api.yikaobang.com.cn, api.17kjs.com, compus.xiaofubao.com, mapi-app.bestpay.com.cn, api.ycapp.yiche.com, cheyouapi.ycapp.yiche.com, ad.ysepay.com, ads.ysepay.com, api.winbull8.com, hz.yxzq.com, api5.youonbike.com, api.yonghuivip.com, new-app-api.ylyk.com, gongdu.youshu.cc, img.dailmo.com, img.allahall.com, app.zhoudamozi.com, *.googlevideo.com, youtubei.googleapis.com, api.ulife.group, acs.youku.com, push.m.youku.com, un-acs.youku.com, *.yuxueyuan.cn, xyst.yuanfudao.com, nnapp.cloudbae.cn, gw3.ykccn.com, restapi.iyunmai.com, m.airchina.com.cn, mlife.jf365.boc.cn, openapi.boc.cn, amemv.com, musical.com, snssdk.com, tiktokv.com, xyz.cnki.net, app.10099.com.cn, wap.bank.ecitic.com, imcs.citicbank.com, ecssmobile.e-chinalife.com, webappcfg.paas.cmbchina.com, mbmodule-openapi.paas.cmbchina.com, marketing.cmschina.com, client.app.coc.10086.cn, app.10086.cn, mcmm.caiyun.feixin.10086.cn, mrp.mcloud.139.com, ad.mcloud.139.com, middle.yun.139.com, cloud.189.cn, zt-app.go189.cn, m.client.10010.com, m1.ad.10010.com, res.mall.10010.cn, e.weather.com.cn, zgrb.epicc.com.cn, apicloud.zol.com.cn, c.zhangle.com, live.inst-service.htsc.com, geetest.htsc.com, 119.29.29.*, djcapp.game.qq.com, quanguo.mygolbs.com, wx.mygolbs.com, cdn-xyk-app.bankofbeijing.com.cn, ossweb-img.qq.com, mlol.qt.qq.com, mbasecc.bas.cmbchina.com, mbasecc.bcs.cmbchina.com, intellicc.bas.cmbchina.com, intellicc.bcs.cmbchina.com, beehiveapi.58.com, portal.zjzwfw.gov.cn, app-izz.zhengzhou.gov.cn, apio.zhengqi100.com, zua.zhidiantianxia.cn, preprod.cdzghome.com, api.zhihu.com, www.zhihu.com, appcloud2.zhihu.com, m-cloud.zhihu.com, zhuanlan.zhihu.com, link.zhihu.com, direct.z-bank.com, hdgateway.zto.com, minipro.95504.net, sichuan.95504.net, app.badmintoncn.com, fastbuyer.zbj.com, z.onewo.com, app.zhuanzhuan.com, zjdr666.com, ztoread.ziroom.com, api.izuiyou.com, syh.zybang.com, www.zybang.com, ih2.ireader.com, book.img.ireader.com`
-
-- **app2smile QQ News** — 参考上游变化；不自动导入脚本或解密配置
-
-  `hostname = %APPEND% news.ssp.qq.com, r.inews.qq.com`
-
-- **app2smile Tieba** — 参考上游变化；不自动导入脚本或解密配置
-
-  `hostname = %APPEND% tiebac.baidu.com`
-
-- **ddgksf Weibo Ads** — 参考上游变化；不自动导入脚本或解密配置
-
-  `hostname = api.weibo.*, *.api.weibo.*, mapi.weibo.*, *.uve.weibo.com, new.vip.weibo.cn, boot.biz.weibo.com`
-
-## Map Local（798 项待审核）
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^http:\/\/.+\.gamersky\.com\/.+\/adSystem\/ad\/.+ data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^http:\/\/59\.82\.113\.10\/amdc\/mobileDispatch\?appkey=213807& data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^http:\/\/ad\.shunchangzhixing\.com\/getAd data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^http:\/\/ebk\.17u\.cn\/tctrafficappversionadmin\/api\/getLatestVersionApp data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^http:\/\/res1\.hubcloud\.com\.cn data-type=text data=" "`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^http?:\/\/.*\.pglstatp-toutiao\.com data-type=text data=" "`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^http?:\/\/tianqi\.2345\.com\/api\/content\/getContentFeeds\.php data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^http[s]?:\/\/magev6\.if\.qidian\.com\/argus\/api\/v1\/bookshelf\/refresh data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/pendragon\/ data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(?:gmp|wallet)\.lakala\.com\/(?:gmp\/openapi\/v2\/resource_space\/getResourceSpace|m\/(?:a\/lama\/mgt\/activity\/biz\/query\/byMerInfo|lama\/mgt\/activity\/(?:bank|biz)\/query\/list)) data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(h3\.)?open\.taou\.com\/maimai\/adshow\? data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(h3\.)?open\.taou\.com\/maimai\/go_gossip_darwin\/external\/v2\/query_flow_cards\? data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(h3\.)?open\.taou\.com\/maimai\/pay\/v5\/check_gift\? data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(live|livewsa)\.ximalaya\.com\/lamia\/v1\/subscribe\/status$ data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/app-skin-service\/skin\/setting\/info\/ data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/business-sale-promotion-guide-mobile-web\/popup\/ data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/discovery-feed\/v\d\/scene\/listen\/refresh\? data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/firework-portal\/v\d+\/sync\? data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-playpage\/playpage\/recommendContentV\d\/ data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-playpage\/playpage\/recommend\/resource\/allocation\/ data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/mobile-user\/v\d\/purchased\/recommend\/ data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/social-web\/follow-stream\/category\/\d+$ data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/subscribe\/v\d\/subscribe\/recommend\? data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/subscribe\/v\d\/subscribe\/tagAlbumList$ data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(mobile|mobilehera|mobwsa)\.ximalaya\.com\/track-feed\/v\d\/chase\/recommend\/ data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(m|mwsa)\.ximalaya\.com\/community\/square\/v\d\/stream\? data-type=text data="{"data":{"cards":[{"content":{},"type":"RECOMMENDS"}]},"ret":0}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(m|mwsa)\.ximalaya\.com\/x-web-activity\/signIn\/getHomePageSignInInfo\/ data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/(search|searchwsa)\.ximalaya\.com\/hub\/(guideWord|hotWord)V\d\/ data-type=text data="{}" header="Content-Type:application/json"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/a\.line\.me\/er\/l.*\/v\d\/event\/image data-type=tiny-gif`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `^https:\/\/a\.line\.me\/er\/lads\/v\d\/ei\? data-type=tiny-gif`
-
-## Other（3 项待审核）
-
-- **ddgksf Weibo Ads** — 参考上游变化；不自动导入脚本或解密配置
-
-  `host, adstrategy.biz.weibo.com, reject`
-
-- **ddgksf Weibo Ads** — 参考上游变化；不自动导入脚本或解密配置
-
-  `host, sdkapp.uve.weibo.com, direct`
-
-- **ddgksf Weibo Ads** — 参考上游变化；不自动导入脚本或解密配置
-
-  `host-suffix, api.touch-moblie.com, reject`
-
-## RULE-SET（1 项待审核）
-
-- **app2smile Tieba** — 参考上游变化；不自动导入脚本或解密配置
-
-  `RULE-SET,https://raw.githubusercontent.com/app2smile/rules/master/rule/tieba-ad.list,REJECT-DROP`
-
-## Script（364 项待审核）
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `12306 = type=http-request, pattern=^https?:\/\/ad\.12306\.cn\/ad\/ser\/getAdList, script-path=https://raw.githubusercontent.com/kokoryh/Script/master/js/12306.js, requires-body=true, timeout=60`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `51job = type=http-response, pattern=^https?:\/\/cupid\.51job(app)?\.com\/open\/noauth\/recommend\/job-tab-dynamic, script-path=https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/51job.js, requires-body=true, timeout=60`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `51信用卡管家 = type=http-response, pattern=^https?:\/\/api\.u51\.com\/generic-config-gateway\/api\/v\d\/guanjia\/me-tab2\/config, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/51card.js, requires-body=true, timeout=60`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `51信用卡管家 = type=http-response, pattern=^https?:\/\/api\.u51\.com\/liabilitygateway\/api\/v\d\/homepage\/liabilityline, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/51card.js, requires-body=true, timeout=60`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `555影视广告 = type=http-response, pattern=^https?:\/\/[a-zA-Z0-9-]+(\.[a-zA-Z0-9-]+){1,3}(:\d+)?\/api\/v\d\/movie\/index_recommend, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/555Ad.js, requires-body=true, timeout=60`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `NetEaseCloudMusic_foll = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/user\/follow\/users\/mixed\/get, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `NetEaseCloudMusic_fx = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/page\/discovery\/resource\/show, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `NetEaseCloudMusic_home = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(homepage\/block\/page|link\/page\/rcmd\/(resource\/show|block\/resource\/multi\/refresh)), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20, argument=PRGG="{PRGG}"&PRRK="{PRRK}"&PRDRD="{PRDRD}"&PRSCVPT="{PRSCVPT}"&PRST="{PRST}"&PRRR="{PRRR}"&HMPR="{HMPR}"&PRMST="{PRMST}"&PRCN="{PRCN}"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `NetEaseCloudMusic_mian = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/(batch|v\d\/resource\/comment\/floor\/get), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `NetEaseCloudMusic_mybarad = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/position\/show\/resource, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `NetEaseCloudMusic_tab = type=http-response, pattern=^https?:\/\/(ipv4|interface\d?)\.music\.163\.com\/e?api\/link\/home\/framework\/tab, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/wyy/wyy.js, requires-body=true, binary-body-mode=true, timeout=20, argument="[{{{MY}}},{{{DT}}},{{{FX}}}]"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `Protobuf = type=http-response, pattern=^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/(?:bootstrap|user-customization-service), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/Spotify/Spotify.Crack.Dev.js, requires-body=true, binary-body-mode=true, timeout=3, argument="[{{{tab}}},{{{useractivity}}}]"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `Smzdm = type=http-response, pattern=^https?:\/\/app-api\.smzdm\.com\/util\/loading, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js, requires-body=true, timeout=60`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `Smzdm = type=http-response, pattern=^https?:\/\/app-api\.smzdm\.com\/util\/update, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js, requires-body=true, timeout=60`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `Smzdm = type=http-response, pattern=^https?:\/\/article-api\.smzdm\.com\/publish\/get_bubble, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js, requires-body=true, timeout=60`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `Smzdm = type=http-response, pattern=^https?:\/\/haojia-api\.smzdm\.com\/home\/list, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js, requires-body=true, timeout=60`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `Smzdm = type=http-response, pattern=^https?:\/\/homepage-api\.smzdm\.com\/v3\/home, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js, requires-body=true, timeout=60`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `Smzdm = type=http-response, pattern=^https?:\/\/qianbao\.smzdm\.com\/v\d\/app\/home, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js, requires-body=true, timeout=60`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `Smzdm = type=http-response, pattern=^https?:\/\/user-api\.smzdm\.com\/vip\/bottom_card_list, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/smzdm/Smzdm.js, requires-body=true, timeout=60`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `UnblockURLinWeChat-解除微信链接限制 = type=http-response, pattern=^https\:\/\/(weixin110\.qq|security.wechat)\.com\/cgi-bin\/mmspamsupport-bin\/newredirectconfirmcgi\?, script-path=https://raw.githubusercontent.com/zZPiglet/Task/master/asset/UnblockURLinWeChat.js, requires-body=true, timeout=60`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `X网页版去广告 = type=http-response, pattern=^https?:\/\/x\.com\/i\/api\/graphql\/[^\/]+\/(HomeTimeline|HomeLatestTimeline|TweetDetail), script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/X/X_ads.js, requires-body=true`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `bilibili.airborne = type=http-request, pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.community\.service\.dm\.v1\.DM\/DmSegMobile$, script-path=https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.protobuf.request.js, requires-body=true, binary-body-mode=true, timeout=10, argument=[{{{logLevel}}}]`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `bilibili.live = type=http-response, pattern=^https:\/\/api\.live\.bilibili\.com\/xlive\/(app-interface\/v2\/index\/feed|app-room\/v1\/index\/getInfoBy(Room|User))\?, script-path=https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.json.js, requires-body=true`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `bilibili.protobuf = type=http-response, pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(app\.(show\.v1\.Popular\/Index|dynamic\.v2\.Dynamic\/DynAll|view(unite)?\.v1\.View\/(View|ViewProgress|RelatesFeed)|playurl\.v1\.PlayURL\/PlayView|playerunite\.v1\.Player\/PlayViewUnite)|polymer\.app\.search\.v1\.Search\/SearchAll|community\.service\.dm\.v1\.DM\/DmView|main\.community\.reply\.v1\.Reply\/MainList|pgc\.gateway\.player\.v2\.PlayURL\/PlayView)$, script-path=https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.protobuf.response.js, requires-body=true, binary-body-mode=true, argument="[{displayUpList}, {purifyComment}, {{{sponsorBlock}}}, {{{logLevel}}}]"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `bilibili.request = type=http-request, pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.(app\.viewunite\.v1\.View\/View|main\.community\.reply\.v1\.Reply\/MainList)$, script-path=https://raw.githubusercontent.com/kokoryh/Sparkle/refs/heads/master/dist/bilibili.protobuf.request.js, requires-body=true, binary-body-mode=true, timeout=10, argument="[{purifyComment}, {{{logLevel}}}]"`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `blued登录后个人界面广告 = type=http-response, pattern=^https?:\/\/social\.blued\.cn\/users\/.+\/more\/ios\?v=2, script-path=https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/blued.js, requires-body=true, timeout=60`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `http-response ^https:\/\/api\.zhihu\.com\/search\/recommend_query\/v2\? "recommend_queries":\{.+\} "recommend_queries":{}`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `http-response ^https:\/\/grpc\.biliapi\.net\/bilibili\.app\.(interface\.v1\.(Teenagers\/ModeStatus|Search\/DefaultWords)|view\.v1\.View\/TFInfo|viewunite\.v1\.View\/ViewEndPage)$ header-add 'grpc-status' '0'`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `http-response ^https?:\/\/47\.100\.65\.202\/api\/mobile\/index\.php\?version=\d&mobile=yes&module=basicdata&type=forumlist adv fmz200`
-
-- **fmz200-exact-ad-domains** — 脚本、响应处理或 HTTPS 解密范围需要审核
-
-  `http-response ^https?:\/\/adservice\.sigmob\.cn\/extconfig false true`
-
-## Script body（4 项待审核）
-
-- **app2smile-bilibili-json** — 上游脚本内容尚未审核；不自动替换本地脚本
-
-  `https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-json.js`
-
-- **app2smile-bilibili-proto** — 上游脚本内容尚未审核；不自动替换本地脚本
-
-  `https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-proto.js`
-
-- **zirawell-umetrip-ads** — 上游脚本内容尚未审核；不自动替换本地脚本
-
-  `https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/umetrip.js`
-
-- **fmz200-taobao-script** — 上游脚本内容尚未审核；不自动替换本地脚本
-
-  `https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/myBlockAds.js`
-
-## URL Rewrite（521 项待审核）
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^(http:\/\/www\.vgtime\.com\/app\/topic\/\d+\.jhtml\?.*?&close_ad=)false(&page=\d&sign=\w+&timestamp=\d+&font_size=\d$) $1true$2 302`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^http:\/\/101\.42\.130\.147\/httpdns\/resolve\/ - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^http:\/\/106\.55\.220\.18:8053\/httpdns\/ - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^http:\/\/139\.196\.12\.179:8053\/httpdns\/ - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^http:\/\/54\.222\.159\.138:8053\/httpdns\/ - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^http:\/\/x\.seeyouyima\.com\/adx\/staticstics\? - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^http?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/(?:\w+-spclient|spclient\.wg)\.spotify\.com(?::443)?\/artistview\/v1\/artist\/(.*)&platform=iphone https://spclient.wg.spotify.com/artistview/v1/artist/$1&platform=ipad header`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idle\.playboy\.recommend\/1\.0 - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/ad\.line-scdn\.net\/0h - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/api-access\.pangolin-sdk-toutiao\d?\.com\/api\/ad\/ - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/api\.weibo\.cn\/2\/logservice\/service\? - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/api\.zhihu\.com\/ab\/api\/v1\/products\/zhihu\/platforms\/ios\/config - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/api\.zhihu\.com\/unlimited\/go\/my_card - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/app\.flymodem\.com\.cn\/Appapi\/Public\/welecome - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/axxd\.xmseeyouyima\.com\/ad\/ - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/axxd\.xmseeyouyima\.com\/ad_statistics\? - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/axxd\.xmseeyouyima\.com\/pregetad\? - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/axxd\.xmseeyouyima\.com\/v1\/getad\? - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/buy\.line\.me\/api\/graphql\?variables - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/cix\.line-apps\.com\/R4\? - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/dl-cu-hz\.lechange\.cn\/oms-online\/advertisementPush - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/dsp\.fcbox\.com\/adSearch\/get\? - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/dudian-oss\.oss-cn-shenzhen\.aliyuncs\.com\/dlabel\/1\/startpage - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/ether-pack\.pangolin-sdk-toutiao\.com\/union\/endcard\/ - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/external\.fcbox\.com\/wxgw\/post\/suggestion\/query - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/gae2-spclient\.spotify\.com:443\/ad - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/god\.gameyw\.netease\.com\/v\d\/ad - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/gw\.line\.naver\.jp\/ext\/lgfp\/lad\/v1$ - reject`
-
-- **fmz200-exact-ad-domains** — 广告接口路径或动作需要审核
-
-  `^https:\/\/gw\.line\.naver\.jp\/lass\/api\/v1\/ads$ - reject`
-
-## URL-REGEX（16 项待审核）
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `URL-REGEX,"^http:\/\/p\d+-be-pack-sign\.pglstatp-toutiao\.com\/(ad-app-package|web\.business\.image)\/",REJECT`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `URL-REGEX,"^https:\/\/a\.line\.me\/cs\/v\d\/oa$",REJECT-DROP`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `URL-REGEX,"^https:\/\/a\.line\.me\/lass\/api\/v\d\/ads$",REJECT-DROP`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `URL-REGEX,"^https:\/\/a\.line\.me\/oa\/v\d\/e$",REJECT-DROP`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `URL-REGEX,"^https:\/\/crs-event\.line\.me\/v\d\/imp",REJECT-DROP`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/0h.+\/(o|m)\d+x\d+$",REJECT-DROP`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/0h.+\/\d+p\.mp4$",REJECT-DROP`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `URL-REGEX,"^https:\/\/obs\.line-scdn\.net\/0hGH\d",REJECT-DROP`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `URL-REGEX,"^https:\/\/scdn\.line-apps\.com\/lan\/document\/pageEvent\/line\/ios\/",REJECT-DROP`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `URL-REGEX,"^https:\/\/scdn\.line-apps\.com\/lan\/image\/line\/bannerImageEvent\/",REJECT-DROP`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `URL-REGEX,"^https:\/\/sch\.line\.me\/api\/v\d\/ads$",REJECT-DROP`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `URL-REGEX,"^https:\/\/uts-front\.line-apps\.com\/event$",REJECT-DROP`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `URL-REGEX,"^https:\/\/uts-front\.line-apps\.com\/settings$",REJECT-DROP`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `URL-REGEX,"^https:\/\/w\.line\.me\/adp\/api\/ad\/v\d\/",REJECT-DROP`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `URL-REGEX,"^https?:\/\/api-cloudim\.api\.weibo\.com\/v1\/log\/",REJECT-DROP`
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `URL-REGEX,"^https?:\/\/api\.weibo\.cn\/2\/(push\/active|client\/addlog_batch|ad\/preload)",REJECT-DROP`
-
-## USER-AGENT（1 项待审核）
-
-- **fmz200-exact-ad-domains** — 不属于可自动导入的规则类型
-
-  `USER-AGENT,"AVOS*",REJECT`
-
+上游内容改变或本地依据失效时重新评估。观察项持续比对，未自动启用脚本或 HTTPS 解密。

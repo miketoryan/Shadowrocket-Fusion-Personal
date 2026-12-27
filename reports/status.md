@@ -1,11 +1,11 @@
 # 广告规则自动同步状态
 
-- **最近检查：** 2026-12-27 22:49（北京时间）
-- **检查结果：** 有变化待审核
-- **规则有效更新时间：** 2026-12-27 22:44
-- **上游文件：** 10 个；发生变化 2 个
+- **最近检查：** 2026-12-27 23:12（北京时间）
+- **检查结果：** 上游无变化
+- **规则有效更新时间：** 2026-12-27 23:09
+- **上游文件：** 10 个；发生变化 0 个
 - **本次发布：** 0 条；因异常或校验失败暂缓 0 条
-- **持续待审核：** 4403 项；失败 0 项
+- **持续待审核：** 0 项；失败 0 项
 
 每天北京时间 08:30 计划检查，GitHub 调度可能延迟。只有正式模块内容变化才刷新模块有效更新时间；单纯检查或待审核不会刷新。
 
@@ -16,8 +16,8 @@
 | 上游 | 结果 | 规则变动 | 内容 SHA-256 |
 |---|---|---|---|
 | [AWAvenue](https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt) | 无变化 | +0 / −0 | `71d54c48fa24` |
-| [217heidai-DNS-Lite](https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockdnslite.txt) | 首次建立基线 | +0 / −0 | `f7f3c0ab6fe4` |
-| [fmz200-exact-ad-domains](https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule) | 检测到变化 | +1 / −1 | `e26b5767922c` |
+| [217heidai-DNS-Lite](https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockdnslite.txt) | 无变化 | +0 / −0 | `f7f3c0ab6fe4` |
+| [fmz200-exact-ad-domains](https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule) | 无变化 | +0 / −0 | `e26b5767922c` |
 | [app2smile-bilibili-json](https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-json.js) | 无变化 | +0 / −0 | `748ad16a9253` |
 | [app2smile-bilibili-proto](https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-proto.js) | 无变化 | +0 / −0 | `70fa7cf0e339` |
 | [zirawell-umetrip-ads](https://raw.githubusercontent.com/zirawell/R-Store/main/Res/Scripts/AntiAd/umetrip.js) | 无变化 | +0 / −0 | `64db067778ac` |
@@ -26,4 +26,10 @@
 | [ddgksf Weibo Ads](https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeiboAds.conf) | 无变化 | +0 / −0 | `9cc47e68231a` |
 | [fmz200-taobao-script](https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/myBlockAds.js) | 无变化 | +0 / −0 | `4cf621004248` |
 
-已由域名拦截覆盖的接口共 26 项，另列在 JSON 的 covered_endpoints。待审后缀中有 58 项已拦截主机本身，扩大到子域仍需审核。
+## 分类与变化
+
+本次新增或变化待审 **0** 项，未处理 **0** 项。另有 26 条接口已由域名拦截，单独归档。
+
+分类共 4403 条上游记录。直接采用 3，缩小范围后采用 12，已有对应处理 22，不采用 118，保留观察 4248。多条候选可能对应同一条本地规则。保留观察包含尚待判断的变化。
+
+61 条后缀仅拦截了主机本身，未自动批准其子域。
