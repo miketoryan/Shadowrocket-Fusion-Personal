@@ -1,7 +1,14 @@
 #!name=广告屏蔽联网版
-#!desc=仓库更新时间：2026-12-27 22:44
+#!desc=仓库更新时间：2026-12-27 23:09
 
 [Rule]
+
+# 2026-12-27 待审补充，按具体主机拦截，不使用关键词或后缀
+DOMAIN,adsfile.bssdlbig.kugou.com,REJECT,extended-matching,pre-matching
+DOMAIN,adsfs.oppomobile.com,REJECT,extended-matching,pre-matching
+DOMAIN,mobilead.kuwo.cn,REJECT,extended-matching,pre-matching
+DOMAIN,splashimgbssdl.yun.kugou.com,REJECT,extended-matching,pre-matching
+DOMAIN,splashqqlive.gtimg.com,REJECT,extended-matching,pre-matching
 
 # 2026-12-27 高德、京东、当当，仅精确广告主机
 DOMAIN,optimus-ads-ykx.amap.com,REJECT,extended-matching,pre-matching
@@ -1114,6 +1121,10 @@ DOMAIN,adx-open-service.youku.com,REJECT,extended-matching,pre-matching
 ^https?:\/\/m\.360buyimg\.com\/babel\/jfs\/t1\/[0-9]{6}\/[0-9]{2}\/[0-9]{5}\/[0-9]{6}\/.*\.jpg - reject-200
 
 # ===== 淘宝 =====
+# 仅匹配广告方法或参数值为 tao_splash 的请求。保留通用查询、订单与包裹详情。
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/\d+(?:\.\d+)*\/?\?(?:[^&#]*&)*[A-Za-z0-9_.-]+=tao_splash(?:&|$) - reject-dict
+^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.film\.mtopadvertiseapi\.(?:queryadvertise|queryloadingbanner)\/\d+(?:\.\d+)*\/?(?:\?|$) - reject-dict
+^https?:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.(?:adx\.flyad\.getad|guoguo\.nbnetflow\.ads(?:\.mshow)?)\/\d+(?:\.\d+)*\/?(?:\?|$) - reject-dict
 ^https?:\/\/acs\.m\.taobao\.com\/gw\/mtop\.alibaba\.advertisementservice\.getadv - reject-dict
 
 # ===== 闲鱼：只保留开屏/搜索广告入口 =====
@@ -1126,7 +1137,7 @@ DOMAIN,adx-open-service.youku.com,REJECT,extended-matching,pre-matching
 
 wechat-article-ads =type=http-response, pattern=^https?:\/\/mp\.weixin\.qq\.com\/s(?:\/[A-Za-z0-9_-]+\/?)?(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/wechat_article_ads.js?v=4bb5383af410cd02, requires-body=true, max-size=0
 
-json-ads-safe =type=http-response, pattern=^https?:\/\/(?:api\.douban\.com\/(?!b.*\/common_ads\?|v\d+\/app_ads(?:\/|\?|$))|api\.xiaoyuzhoufm\.com\/(?!v1\/flash-(?:screen|mob)\/list(?:\?|$))|home\.umetrip\.com\/gateway\/api\/umetrip\/native\/?(?:\?|$)|app\.bilibili\.com\/x\/v2\/feed\/index(?:\?|$)), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/json_ads_safe.js?v=077b6982d3001358, requires-body=true, max-size=0
+json-ads-safe =type=http-response, pattern=^https?:\/\/(?:api\.douban\.com\/(?!b.*\/common_ads\?|v\d+\/app_ads(?:\/|\?|$))|api\.xiaoyuzhoufm\.com\/(?!v1\/flash-(?:screen|mob)\/list(?:\?|$))|home\.umetrip\.com\/gateway\/api\/umetrip\/native\/?(?:\?|$)|app\.bilibili\.com\/x\/v2\/feed\/index(?:\/story)?(?:\?|$)), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/json_ads_safe.js?v=cc5f63b0d88e09a5, requires-body=true, max-size=0
 
 # 2026-11-01 高德启动图层接口：只移除明确的开屏控制字段
 amap-splash-config =type=http-response, pattern=^https?:\/\/m\d+(?:-x)?\.amap\.com\/ws\/shield\/frogserver\/aocs\/updatable\/1\/?(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/amap_splash_config.js?v=79da8de8bda66f23, requires-body=true, max-size=0, timeout=10
