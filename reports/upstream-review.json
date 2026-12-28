@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "checked_at": "2026-12-27 23:12",
-  "status": "no_upstream_changes",
+  "checked_at": "2026-12-28 15:03",
+  "status": "observed_no_publish",
   "sources": [
     {
       "id": "AWAvenue",
@@ -15,9 +15,9 @@
       "id": "217heidai-DNS-Lite",
       "url": "https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockdnslite.txt",
       "kind": "supplemental",
-      "changed": false,
+      "changed": true,
       "baseline": false,
-      "sha256": "f7f3c0ab6fe4f6c2bd3213856bd416ea787b39717f5be9ce2abdd3d0f7426adc"
+      "sha256": "a33ec5c7c906fc9ecd000ff5e0d760657b41f930714063f3cf033451d87eca61"
     },
     {
       "id": "fmz200-exact-ad-domains",

@@ -1,9 +1,9 @@
 # 广告规则自动同步状态
 
-- **最近检查：** 2026-12-27 23:12（北京时间）
-- **检查结果：** 上游无变化
+- **最近检查：** 2026-12-28 15:03（北京时间）
+- **检查结果：** 已检测变化，无需发布规则
 - **规则有效更新时间：** 2026-12-27 23:09
-- **上游文件：** 10 个；发生变化 0 个
+- **上游文件：** 10 个；发生变化 1 个
 - **本次发布：** 0 条；因异常或校验失败暂缓 0 条
 - **持续待审核：** 0 项；失败 0 项
 
@@ -16,7 +16,7 @@
 | 上游 | 结果 | 规则变动 | 内容 SHA-256 |
 |---|---|---|---|
 | [AWAvenue](https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt) | 无变化 | +0 / −0 | `71d54c48fa24` |
-| [217heidai-DNS-Lite](https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockdnslite.txt) | 无变化 | +0 / −0 | `f7f3c0ab6fe4` |
+| [217heidai-DNS-Lite](https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockdnslite.txt) | 检测到变化 | +0 / −0 | `a33ec5c7c906` |
 | [fmz200-exact-ad-domains](https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule) | 无变化 | +0 / −0 | `e26b5767922c` |
 | [app2smile-bilibili-json](https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-json.js) | 无变化 | +0 / −0 | `748ad16a9253` |
 | [app2smile-bilibili-proto](https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-proto.js) | 无变化 | +0 / −0 | `70fa7cf0e339` |
