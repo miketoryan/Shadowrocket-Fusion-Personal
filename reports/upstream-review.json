@@ -1,14 +1,14 @@
 {
   "schema_version": 3,
-  "checked_at": "2026-12-28 15:03",
-  "status": "observed_no_publish",
+  "checked_at": "2026-12-29 15:28",
+  "status": "sync_failed",
   "sources": [
     {
       "id": "AWAvenue",
       "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt",
       "kind": "evidence",
-      "sha256": "71d54c48fa247c54bf187ff1ed3c947194aac01d9bef22888d33eeb5459ebacc",
-      "changed": false,
+      "sha256": "1dcdc6138bf7705f76f62767030780ed7e6ebfc2627f0b8c6f284ff90d17df41",
+      "changed": true,
       "baseline": false
     },
     {
@@ -17,7 +17,7 @@
       "kind": "supplemental",
       "changed": true,
       "baseline": false,
-      "sha256": "a33ec5c7c906fc9ecd000ff5e0d760657b41f930714063f3cf033451d87eca61"
+      "sha256": "c417cc85ded023c426cffacf92e391512fb6314c2c6e9bcd87152241f3f4c7b2"
     },
     {
       "id": "fmz200-exact-ad-domains",
@@ -103,7 +103,9 @@
   "applied": [],
   "pending": [],
   "deferred": [],
-  "errors": [],
+  "errors": [
+    "Publication validation failed; generated module and timestamps were restored."
+  ],
   "covered_endpoints": [
     {
       "source": "fmz200-exact-ad-domains",

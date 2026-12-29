@@ -1,11 +1,11 @@
 # 广告规则自动同步状态
 
-- **最近检查：** 2026-12-28 15:03（北京时间）
-- **检查结果：** 已检测变化，无需发布规则
-- **规则有效更新时间：** 2026-12-27 23:09
-- **上游文件：** 10 个；发生变化 1 个
+- **最近检查：** 2026-12-29 15:28（北京时间）
+- **检查结果：** 同步失败
+- **规则有效更新时间：** 2026-12-29 10:27
+- **上游文件：** 10 个；发生变化 2 个
 - **本次发布：** 0 条；因异常或校验失败暂缓 0 条
-- **持续待审核：** 0 项；失败 0 项
+- **持续待审核：** 0 项；失败 1 项
 
 每天北京时间 08:30 计划检查，GitHub 调度可能延迟。只有正式模块内容变化才刷新模块有效更新时间；单纯检查或待审核不会刷新。
 
@@ -15,8 +15,8 @@
 
 | 上游 | 结果 | 规则变动 | 内容 SHA-256 |
 |---|---|---|---|
-| [AWAvenue](https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt) | 无变化 | +0 / −0 | `71d54c48fa24` |
-| [217heidai-DNS-Lite](https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockdnslite.txt) | 检测到变化 | +0 / −0 | `a33ec5c7c906` |
+| [AWAvenue](https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt) | 检测到变化 | +0 / −0 | `1dcdc6138bf7` |
+| [217heidai-DNS-Lite](https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockdnslite.txt) | 检测到变化 | +0 / −0 | `c417cc85ded0` |
 | [fmz200-exact-ad-domains](https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule) | 无变化 | +0 / −0 | `e26b5767922c` |
 | [app2smile-bilibili-json](https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-json.js) | 无变化 | +0 / −0 | `748ad16a9253` |
 | [app2smile-bilibili-proto](https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-proto.js) | 无变化 | +0 / −0 | `70fa7cf0e339` |
@@ -33,3 +33,7 @@
 分类共 4403 条上游记录。直接采用 3，缩小范围后采用 12，已有对应处理 22，不采用 118，保留观察 4248。多条候选可能对应同一条本地规则。保留观察包含尚待判断的变化。
 
 61 条后缀仅拦截了主机本身，未自动批准其子域。
+
+## 失败原因
+
+- Publication validation failed; generated module and timestamps were restored.
