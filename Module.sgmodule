@@ -1,5 +1,5 @@
 #!name=广告屏蔽联网版
-#!desc=仓库更新时间：2026-12-29 10:27
+#!desc=仓库更新时间：2026-12-29 15:42
 
 [Rule]
 
@@ -1053,7 +1053,7 @@ DOMAIN,adx-open-service.youku.com,REJECT,extended-matching,pre-matching
 # 2026-10-15 实机日志定点补漏：联通首页顶部广告与活动弹窗（仅精确命中这两个接口）
 ^https?:\/\/m\.client\.10010\.com\/getDataFromService\?(?:[^&]*&)*methodType=topAdGet(?:&|$) - reject-dict
 ^https?:\/\/m\.client\.10010\.com\/mobileService\/activity\/homePopUpActivityNew\.htm(?:\?|$) - reject-dict
-# 2026-12-28 中国联通 iOS 13.2 开屏测试，仅限该版本预加载接口。
+# 2026-12-28 中国联通 iOS 13.2 开屏拦截，仅限该版本预加载接口。
 ^https:\/\/m\.client\.10010\.com\/clientIndex\/query\/preload\/[0-9]+\/iphone_c@13\.0200\/ - reject-dict
 # 闲鱼：专用广告素材 / 活动弹层，不拦商品推荐、发布或支付。
 ^https?:\/\/h5\.m\.goofish\.com\/app\/idleFish-F2e\/idlefish-pop(?:\/|\?|$) - reject-200
@@ -1136,10 +1136,10 @@ DOMAIN,adx-open-service.youku.com,REJECT,extended-matching,pre-matching
 ^https?:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade\/ - reject-dict
 
 [Script]
-# 联通 iOS 13.2 保留原开屏过滤和诊断，另清空已拦截联通广告域名上的媒体链接。
-unicom-media-v4 =type=http-response, pattern=^https:\/\/m\.client\.10010\.com\/mobileService\/customer\/getclientconfig\.htm\?(?:[^&#]*&)*version=iphone_c(?:@|%40)13\.0200(?:&|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/unicom_media_v4.js?v=df0ac70bbbed0330, requires-body=true, max-size=1048576, timeout=5
-# 联通启动诊断，另外六个接口仅统计格式和广告特征，原样放行。
-unicom-observe-v3 =type=http-response, pattern=^https:\/\/m\.client\.10010\.com\/(?:mobileService\/activity\/getClientNoticeProIds\.htm|mobileService\/customer\/getDynamicData\.htm|video_recommend\/content\/screenSwitch|clientIndex\/homefusion\/fuInter|clientIndex\/api\/v1\/index\/queryIndexCfig\/[0-9]+\/[0-9]+|mobileserviceNine\/api\/v1\/index\/queryCfig)(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/unicom_diag_v3.js?v=edb63ca6bede65e1, requires-body=true, max-size=1048576, timeout=5
+# 联通开屏过滤，保留首页和账号接口，不输出诊断日志。
+unicom-launch-endpoint =type=http-response, pattern=^https:\/\/m\.client\.10010\.com\/mobileService\/customer\/getclientconfig\.htm\?(?:[^&#]*&)*version=iphone_c(?:@|%40)13\.0200(?:&|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/unicom_launch.js?v=db38cb00f29c5f10, requires-body=true, max-size=1048576, timeout=5
+unicom-launch-home =type=http-response, pattern=^https:\/\/m\.client\.10010\.com\/clientIndex\/api\/v1\/index\/queryIndexCfig\/[0-9]+\/[0-9]+(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/unicom_launch.js?v=db38cb00f29c5f10, requires-body=true, max-size=1048576, timeout=5
+unicom-launch-account =type=http-response, pattern=^https:\/\/m\.client\.10010\.com\/mobileService\/customer\/accountListData\.htm(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/unicom_launch.js?v=db38cb00f29c5f10, requires-body=true, max-size=1048576, timeout=5
 
 
 wechat-article-ads =type=http-response, pattern=^https?:\/\/mp\.weixin\.qq\.com\/s(?:\/[A-Za-z0-9_-]+\/?)?(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/wechat_article_ads.js?v=4bb5383af410cd02, requires-body=true, max-size=0
