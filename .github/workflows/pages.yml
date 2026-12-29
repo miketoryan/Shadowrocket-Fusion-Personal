@@ -1,0 +1,127 @@
+name: Publish Pages subscription
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['Module.sgmodule', 'scripts/**', '.github/workflows/pages.yml']
+  # Daily sync pushes with GITHUB_TOKEN, so it needs a completion trigger.
+  workflow_run:
+    workflows: ['Safe daily ad-domain sync']
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+concurrency:
+  group: subscription-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    outputs:
+      checksum: ${{ steps.package.outputs.checksum }}
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Validate original subscription
+        run: |
+          python3 tools/validate_personal_rules.py
+          node tools/test_adblock_scripts.js
+      - name: Stage only the module and its referenced scripts
+        id: package
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, re, subprocess
+          base = 'https://miketoryan.github.io/Shadowrocket-Fusion-Personal/'
+          local = 'https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/'
+          vendor = 'https://raw.githubusercontent.com/fmz200/wool_scripts/5d5f63fcf98bc69d5f8f1b1bae6f86a01ee4bb97/'
+          site = Path('_site')
+          site.mkdir()
+          (site/'scripts').mkdir()
+          module = Path('Module.sgmodule').read_text()
+          assert module.startswith('#!name=') and not re.search(r'(?im)^\s*ca-(p12|passphrase)\s*=', module)
+          urls = set(re.findall(r'script-path=([^,\s]+)', module))
+          assert urls and module.count('script-path=') == len(re.findall(r'script-path=([^,\s]+)', module))
+          for url in sorted(urls):
+              if url.startswith(local):
+                  path, _, version = url[len(local):].partition('?v=')
+                  assert re.fullmatch(r'scripts/[a-zA-Z0-9_.-]+\.js', path)
+                  assert Path(path).resolve().parent == Path('scripts').resolve() and not Path(path).is_symlink()
+                  data = Path(path).read_bytes()
+                  assert version == hashlib.sha256(data.rstrip()).hexdigest()[:16], path
+                  (site/path).write_bytes(data)
+                  dest = base + path + '?v=' + version
+              elif url == vendor + 'Scripts/myBlockAds.js':
+                  folder = site/'fmz200'
+                  folder.mkdir()
+                  for src in ['Scripts/myBlockAds.js', 'LICENSE']:
+                      file = folder/Path(src).name
+                      subprocess.run(['curl','-fsS','--retry','3','--max-time','30','-o',str(file),vendor+src],check=True)
+                      assert file.stat().st_size > 100 and not file.read_bytes().lstrip().startswith(b'<')
+                  (folder/'SOURCE.txt').write_text('fmz200/wool_scripts, unmodified source, see LICENSE\n'+url+'\n')
+                  dest = base + 'fmz200/myBlockAds.js?v=5d5f63fcf98b'
+              else:
+                  raise ValueError('Review new remote dependency before publishing')
+              module = module.replace('script-path='+url,'script-path='+dest)
+          assert all(u.startswith(base) for u in re.findall(r'script-path=([^,\s]+)',module))
+          module = re.sub(r'^#!name=.*', '#!name=广告屏蔽联网版（Pages）', module)
+          (site/'Module.sgmodule').write_text(module)
+          stamp = re.search(r'仓库更新时间：(\d{4}-\d\d-\d\d \d\d:\d\d)',module)[1]
+          (site/'index.html').write_text(f"""<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+          <meta name="viewport" content="width=device-width,initial-scale=1">
+          <title>广告屏蔽联网版 · Pages</title>
+          <style>body{{max-width:36rem;margin:12vh auto;padding:0 1.5rem;font:17px/1.7 system-ui;color:#17334a}}a{{color:#006690}}code{{overflow-wrap:anywhere}}</style>
+          <h1>广告屏蔽联网版</h1><p>规则更新于 {stamp}（北京时间）</p>
+          <p>复制下方链接，在 Shadowrocket 的模块中添加。请勿同时启用原版和 Pages 版。</p>
+          <a href="Module.sgmodule"><code>{base}Module.sgmodule</code></a>
+          <p>共 {len(urls)} 个脚本。<a href="fmz200/SOURCE.txt">淘宝脚本来源</a> · <a href="fmz200/LICENSE">许可</a></p></html>""")
+          print(stamp, len(urls), 'unique scripts')
+          PY
+          find _site -name '*.js' -print0 | xargs -0 -n1 node --check
+          (cd _site && sha256sum Module.sgmodule scripts/*.js fmz200/*.js > checksums.txt)
+          echo "checksum=$(sha256sum _site/checksums.txt | cut -d" " -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.release.outputs.page_url }}
+    steps:
+      - id: release
+        uses: actions/deploy-pages@v4
+      - name: Check the live module and every script against build hashes
+        env:
+          EXPECTED: ${{ needs.build.outputs.checksum }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, os, re, time, urllib.request
+          base = 'https://miketoryan.github.io/Shadowrocket-Fusion-Personal/'
+          def get(path, digest):
+              for i in range(6):
+                  try:
+                      with urllib.request.urlopen(base+path+'?check='+digest[:16], timeout=15) as r:
+                          data = r.read()
+                      if hashlib.sha256(data).hexdigest() == digest:
+                          print('Verified',path)
+                          return data
+                  except OSError as e:
+                      print(e)
+                  time.sleep(6)
+              raise RuntimeError(path)
+          for row in get('checksums.txt',os.environ['EXPECTED']).decode().splitlines():
+              digest, path = row.split()
+              assert re.fullmatch(r'(Module\.sgmodule|(?:scripts|fmz200)/[\w.-]+\.js)',path)
+              get(path,digest)
+          PY
