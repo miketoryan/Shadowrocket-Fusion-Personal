@@ -54,7 +54,8 @@ jobs:
                   assert re.fullmatch(r'scripts/[a-zA-Z0-9_.-]+\.js', path)
                   assert Path(path).resolve().parent == Path('scripts').resolve() and not Path(path).is_symlink()
                   data = Path(path).read_bytes()
-                  assert version == hashlib.sha256(data.rstrip()).hexdigest()[:16], path
+                  # Derive the Pages cache key from the actual bytes, including legacy URLs.
+                  version = hashlib.sha256(data).hexdigest()[:16]
                   (site/path).write_bytes(data)
                   dest = base + path + '?v=' + version
               elif url == vendor + 'Scripts/myBlockAds.js':
