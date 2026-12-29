@@ -1,5 +1,5 @@
 #!name=广告屏蔽联网版
-#!desc=仓库更新时间：2026-12-28 23:12
+#!desc=仓库更新时间：2026-12-29 10:06
 
 [Rule]
 
@@ -1136,6 +1136,9 @@ DOMAIN,adx-open-service.youku.com,REJECT,extended-matching,pre-matching
 ^https?:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade\/ - reject-dict
 
 [Script]
+# 联通 iOS 13.2 仅处理初始化响应中明确的开屏广告字段。
+unicom-splash-v2 =type=http-response, pattern=^https:\/\/m\.client\.10010\.com\/mobileService\/customer\/getclientconfig\.htm\?(?:[^&#]*&)*version=iphone_c(?:@|%40)13\.0200(?:&|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/unicom_splash_config.js?v=be016971481230b8, requires-body=true, max-size=1048576, timeout=5
+
 
 wechat-article-ads =type=http-response, pattern=^https?:\/\/mp\.weixin\.qq\.com\/s(?:\/[A-Za-z0-9_-]+\/?)?(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/wechat_article_ads.js?v=4bb5383af410cd02, requires-body=true, max-size=0
 
