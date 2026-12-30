@@ -1,5 +1,5 @@
 #!name=广告屏蔽联网版
-#!desc=仓库更新时间：2026-12-29 15:42
+#!desc=仓库更新时间：2026-12-30 21:32
 
 [Rule]
 
@@ -302,7 +302,6 @@ DOMAIN,ads.instagram.com,REJECT,extended-matching,pre-matching
 DOMAIN,ads.twitch.tv,REJECT,extended-matching,pre-matching
 DOMAIN,ads.tumblr.com,REJECT,extended-matching,pre-matching
 DOMAIN,ads.weather.com,REJECT,extended-matching,pre-matching
-DOMAIN,ads.spotify.com,REJECT,extended-matching,pre-matching
 DOMAIN,adserver.snapads.com,REJECT,extended-matching,pre-matching
 DOMAIN,ads.threads.com,REJECT,extended-matching,pre-matching
 DOMAIN,ads.duolingo.com,REJECT,extended-matching,pre-matching
