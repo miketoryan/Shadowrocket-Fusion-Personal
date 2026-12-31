@@ -1136,9 +1136,9 @@ DOMAIN,adx-open-service.youku.com,REJECT,extended-matching,pre-matching
 
 [Script]
 # 联通开屏过滤，保留首页和账号接口，不输出诊断日志。
-unicom-launch-endpoint =type=http-response, pattern=^https:\/\/m\.client\.10010\.com\/mobileService\/customer\/getclientconfig\.htm\?(?:[^&#]*&)*version=iphone_c(?:@|%40)13\.0200(?:&|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/unicom_launch.js?v=db38cb00f29c5f10, requires-body=true, max-size=1048576, timeout=5
-unicom-launch-home =type=http-response, pattern=^https:\/\/m\.client\.10010\.com\/clientIndex\/api\/v1\/index\/queryIndexCfig\/[0-9]+\/[0-9]+(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/unicom_launch.js?v=db38cb00f29c5f10, requires-body=true, max-size=1048576, timeout=5
-unicom-launch-account =type=http-response, pattern=^https:\/\/m\.client\.10010\.com\/mobileService\/customer\/accountListData\.htm(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/unicom_launch.js?v=db38cb00f29c5f10, requires-body=true, max-size=1048576, timeout=5
+unicom-launch-endpoint =type=http-response, pattern=^https:\/\/m\.client\.10010\.com\/mobileService\/customer\/getclientconfig\.htm\?(?:[^&#]*&)*version=iphone_c(?:@|%40)13\.0200(?:&|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/unicom_launch.js?v=d4ef83e7be1bfb13, requires-body=true, max-size=1048576, timeout=5
+unicom-launch-home =type=http-response, pattern=^https:\/\/m\.client\.10010\.com\/clientIndex\/api\/v1\/index\/queryIndexCfig\/[0-9]+\/[0-9]+(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/unicom_launch.js?v=d4ef83e7be1bfb13, requires-body=true, max-size=1048576, timeout=5
+unicom-launch-account =type=http-response, pattern=^https:\/\/m\.client\.10010\.com\/mobileService\/customer\/accountListData\.htm(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/unicom_launch.js?v=d4ef83e7be1bfb13, requires-body=true, max-size=1048576, timeout=5
 
 
 wechat-article-ads =type=http-response, pattern=^https?:\/\/mp\.weixin\.qq\.com\/s(?:\/[A-Za-z0-9_-]+\/?)?(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/wechat_article_ads.js?v=4bb5383af410cd02, requires-body=true, max-size=0
