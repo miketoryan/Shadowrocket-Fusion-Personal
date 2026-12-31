@@ -1,5 +1,5 @@
 #!name=广告屏蔽联网版
-#!desc=仓库更新时间：2026-12-31 16:46
+#!desc=仓库更新时间：2026-12-31 17:24
 
 [Rule]
 
@@ -123,6 +123,8 @@ DOMAIN,wximg.wxs.qq.com,REJECT,extended-matching,pre-matching
 DOMAIN,wxsmw.wxs.qq.com,REJECT,extended-matching,pre-matching
 
 # ===== 微博广告 SDK：日志实证，域名级拦截，不增加 MITM =====
+DOMAIN,wbapp.uve.weibo.com,REJECT,extended-matching,pre-matching
+DOMAIN,sdkapp.uve.weibo.com,REJECT,extended-matching,pre-matching
 DOMAIN,adstrategy.biz.weibo.com,REJECT,extended-matching,pre-matching
 DOMAIN,sdkaction.biz.weibo.com,REJECT,extended-matching,pre-matching
 DOMAIN,sdkmonitor.biz.weibo.com,REJECT,extended-matching,pre-matching

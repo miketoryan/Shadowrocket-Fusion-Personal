@@ -558,5 +558,25 @@
       "ed793e04e99c75b805bb03e58027b0d9e4ea203d133aa524e338f36ac5d56fde",
       "2ba4f9f4c4a588784f87645743e457db0f0c36ffde2d8376f2ee4c1b65336ebc"
     ]
+  },
+  {
+    "decision": "adapted",
+    "note": "微博启动时的广告候选，仅拦截精确主机，不扩展至子域",
+    "ids": [
+      "a793fec36a20450a4bf1748637d4bbf3e345bff03704909a9c6abe7f650ced4e"
+    ],
+    "requires": [
+      "465fd707b67f43bc5852922a07560698805bb935a16ac7a5574125d185ceae0b"
+    ]
+  },
+  {
+    "decision": "adapted",
+    "note": "微博启动时的广告候选，仅拦截精确主机，不扩展至子域",
+    "ids": [
+      "bd08bbb84bff8f4af096330a8970cad2f8f0c3f60be661594e82c42e361c5b60"
+    ],
+    "requires": [
+      "9c527e82072ca16ea91d72c4f5c710260621c547a25aeabdb47b5de0a4bd0f4f"
+    ]
   }
 ]
