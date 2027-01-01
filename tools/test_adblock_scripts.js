@@ -244,9 +244,11 @@ assert.deepEqual(apply(safe,storyUrl.replace('story?', 'story/detail?'),story),s
   for (const host of ["ads-twitter.com","p.twitter.com","scribe.twitter.com","syndication.twitter.com","syndication-o.twitter.com","urls.api.twitter.com"]) {
     assert.ok(moduleText.includes("DOMAIN-SUFFIX,"+host+",REJECT,"));
   }
+  assert.ok(moduleText.includes("DOMAIN,ads-api.x.com,REJECT,"));
+  assert.ok(!moduleText.includes("DOMAIN,api.twitter.com,REJECT,"));
   const hosts = moduleText.match(/^hostname = (.*)$/m)[1].split(",");
-  for (const host of ["x.com","twitter.com","albtls.t.co","api.twitter.com","api.x.com"]) assert.ok(hosts.includes(host));
-  for (const host of ["*.twitter.com","*.x.com"]) assert.ok(!hosts.includes(host));
+  for (const host of ["x.com","twitter.com","albtls.t.co","api.x.com"]) assert.ok(hosts.includes(host));
+  for (const host of ["api.twitter.com","*.twitter.com","*.x.com"]) assert.ok(!hosts.includes(host));
   const raw = [ad,normal,{item:{advertiser_results:{result:{id:"42"}}}},
     {entryId:"promotedFoo-1"},{content:{itemContent:{clientEventInfo:{action:"ad_click"}}}},
     {content:{itemContent:{tweet_results:{result:{legacy:{extended_entities:{media:[
@@ -258,6 +260,18 @@ assert.deepEqual(apply(safe,storyUrl.replace('story?', 'story/detail?'),story),s
     assert.ok(pattern.test(target));
     assert.deepEqual(apply(file,target,{payload:{replies:raw}}),{payload:{replies:[normal,cursor]}});
     assert.deepEqual(apply(file,target,raw),[normal,cursor]);
+  }
+  for (const [target,body,match] of [
+    ["https://api.x.com/graphql/SECRET/TweetDetailV2?token=SECRET",JSON.stringify(input),/api\.x\.com TweetDetail json lists=\d+ removed=5$/],
+    ["https://api.twitter.com/i/api/2/timeline/conversation/123456789.json","SECRET",/legacy-replies not-json lists=0 removed=0$/],
+    [url,JSON.stringify({data:{text:"SECRET"}}),/TweetDetail json lists=0 removed=0$/]
+  ]) {
+    assert.ok(pattern.test(target));
+    const lines=[];
+    vm.runInNewContext(fs.readFileSync(file,"utf8"),{$request:{url:target},$response:{body},console:{log:m=>lines.push(m)},$done:()=>{}});
+    assert.equal(lines.length,1);
+    assert.match(lines[0],match);
+    assert.doesNotMatch(lines[0],/SECRET|123456789/);
   }
   console.log("X native API and web response fixtures passed.");
 }
