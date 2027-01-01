@@ -1,10 +1,10 @@
 # 广告规则审核
 
-北京时间 2026-12-31 14:57
+北京时间 2027-01-01 15:20
 
-本次新增或变化待审 **0** 项，未处理 **0** 项。另有 26 条接口已由域名拦截，单独归档。
+本次新增或变化待审 **0** 项，未处理 **0** 项。另有 28 条接口已由域名拦截，单独归档。
 
-分类共 4403 条上游记录。直接采用 3，缩小范围后采用 12，已有对应处理 22，不采用 118，保留观察 4248。多条候选可能对应同一条本地规则。保留观察包含尚待判断的变化。
+分类共 4401 条上游记录。直接采用 3，缩小范围后采用 14，已有对应处理 22，不采用 118，保留观察 4244。多条候选可能对应同一条本地规则。保留观察包含尚待判断的变化。
 
 ## 新增或变化
 
@@ -248,9 +248,9 @@
 
 ## 观察项按类型统计
 
-- DOMAIN-SUFFIX　2181 项
+- DOMAIN-SUFFIX　2179 项
 - Map Local　773 项
-- URL Rewrite　505 项
+- URL Rewrite　503 项
 - Script　329 项
 - DOMAIN　292 项
 - DOMAIN-KEYWORD　101 项
@@ -278,14 +278,20 @@
 </details>
 
 <details>
-<summary>缩小范围后采用（12 条上游记录）</summary>
+<summary>缩小范围后采用（14 条上游记录）</summary>
 
 - **酷狗 · DOMAIN-KEYWORD**　酷狗开屏素材，仅拦主机，不按关键词拦截
 
   `DOMAIN-KEYWORD,splashimgbssdl.yun.kugou.com,REJECT`　编号 729a0a3011df
+- **微博 · DOMAIN-SUFFIX**　微博启动时的广告候选，仅拦截精确主机，不扩展至子域
+
+  `DOMAIN-SUFFIX,sdkapp.uve.weibo.com,REJECT`　编号 bd08bbb84bff
 - **腾讯视频 · DOMAIN-SUFFIX**　腾讯视频开屏素材，仅拦主机，不扩展子域
 
   `DOMAIN-SUFFIX,splashqqlive.gtimg.com,REJECT`　编号 146adb1bc3c2
+- **微博 · DOMAIN-SUFFIX**　微博启动时的广告候选，仅拦截精确主机，不扩展至子域
+
+  `DOMAIN-SUFFIX,wbapp.uve.weibo.com,REJECT`　编号 a793fec36a20
 - **淘宝系 · Map Local**　一淘查询只匹配明确的 tao_splash 参数值
 
   `^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.etao\.noah\.query\/.+tao_splash data-type=text data="{}" header="Content…`　编号 2e871e9e9b37
@@ -793,14 +799,10 @@
 
 - **美图**　已有对应处理 1，保留观察 2
 
-- **微博**　不采用 3，保留观察 102
+- **微博**　缩小范围后采用 2，不采用 3，保留观察 98
 
 ## 核查记录
 
 [完整 JSON 清单](upstream-review.json) 中 pending 为未处理项，review_archive 为已分类记录，covered_endpoints 为域名已拦截的接口，changes 保留上游增删。复制编号前缀即可搜索。
 
 上游内容改变或本地依据失效时重新评估。观察项持续比对，未自动启用脚本或 HTTPS 解密。
-
-## 检查异常
-
-请查看[状态报告](status.md)，失败来源沿用上次记录。

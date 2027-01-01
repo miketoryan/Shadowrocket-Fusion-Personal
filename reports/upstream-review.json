@@ -1,14 +1,14 @@
 {
   "schema_version": 3,
-  "checked_at": "2026-12-31 14:57",
-  "status": "sync_failed",
+  "checked_at": "2027-01-01 15:20",
+  "status": "observed_no_publish",
   "sources": [
     {
       "id": "AWAvenue",
       "url": "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt",
       "kind": "evidence",
       "sha256": "bc1fc66f9eedd31f008726b245994ea6d93257eb73788742c8839622baee399a",
-      "changed": true,
+      "changed": false,
       "baseline": false
     },
     {
@@ -17,7 +17,7 @@
       "kind": "supplemental",
       "changed": true,
       "baseline": false,
-      "sha256": "017d5510787484fa685588b5dbd7bb7b8a3c46bcffe55b9527f9008f0962b45a"
+      "sha256": "76f617ae2cf44fcd2876d748af16f87b2bf8d0b949447037de8a324df41c46aa"
     },
     {
       "id": "fmz200-exact-ad-domains",
@@ -103,9 +103,7 @@
   "applied": [],
   "pending": [],
   "deferred": [],
-  "errors": [
-    "Publication validation failed; generated module and timestamps were restored."
-  ],
+  "errors": [],
   "covered_endpoints": [
     {
       "source": "fmz200-exact-ad-domains",
@@ -242,6 +240,12 @@
     {
       "source": "fmz200-exact-ad-domains",
       "category": "URL Rewrite",
+      "line": "^https?:\\/\\/sdkapp\\.uve\\.weibo\\.com\\/interface\\/sdk\\/(get-lbs-cell-info\\.php|sdkconfig\\.php) - reject",
+      "blocked_host": "sdkapp.uve.weibo.com"
+    },
+    {
+      "source": "fmz200-exact-ad-domains",
+      "category": "URL Rewrite",
       "line": "^https?:\\/\\/sf3-be-pack\\.pglstatp-toutiao\\.com\\/img\\/ad\\.union\\.api - reject",
       "blocked_host": "sf3-be-pack.pglstatp-toutiao.com"
     },
@@ -262,6 +266,12 @@
       "category": "URL Rewrite",
       "line": "^https?:\\/\\/us\\.l\\.qq\\.com\\/exapp\\?spsa=\\d - reject",
       "blocked_host": "us.l.qq.com"
+    },
+    {
+      "source": "ddgksf Weibo Ads",
+      "category": "URL Rewrite",
+      "line": "^https?:\\/\\/sdkapp\\.uve\\.weibo\\.com\\/interface\\/sdk\\/sdkconfig\\.php url reject",
+      "blocked_host": "sdkapp.uve.weibo.com"
     }
   ],
   "changes": [
@@ -31258,13 +31268,14 @@
       "source": "fmz200-exact-ad-domains",
       "category": "DOMAIN-SUFFIX",
       "line": "DOMAIN-SUFFIX,sdkapp.uve.weibo.com,REJECT",
-      "reason": "受保护域名或未经审核的后缀规则",
+      "reason": "按本地审核记录处理",
       "first_seen": "2026-12-13 21:39",
       "last_changed": "2026-12-13 21:39",
-      "review_status": "保留观察",
+      "review_status": "缩小范围后采用",
+      "exact_only": true,
       "review_id": "bd08bbb84bff8f4af096330a8970cad2f8f0c3f60be661594e82c42e361c5b60",
-      "decision": "watch",
-      "review_note": "未批准扩大至子域，继续交叉核对",
+      "decision": "adapted",
+      "review_note": "微博启动时的广告候选，仅拦截精确主机，不扩展至子域",
       "app": "微博",
       "splash_candidate": false
     },
@@ -35851,13 +35862,14 @@
       "source": "fmz200-exact-ad-domains",
       "category": "DOMAIN-SUFFIX",
       "line": "DOMAIN-SUFFIX,wbapp.uve.weibo.com,REJECT",
-      "reason": "受保护域名或未经审核的后缀规则",
+      "reason": "按本地审核记录处理",
       "first_seen": "2026-12-13 21:39",
       "last_changed": "2026-12-13 21:39",
-      "review_status": "保留观察",
+      "review_status": "缩小范围后采用",
+      "exact_only": true,
       "review_id": "a793fec36a20450a4bf1748637d4bbf3e345bff03704909a9c6abe7f650ced4e",
-      "decision": "watch",
-      "review_note": "未批准扩大至子域，继续交叉核对",
+      "decision": "adapted",
+      "review_note": "微博启动时的广告候选，仅拦截精确主机，不扩展至子域",
       "app": "微博",
       "splash_candidate": false
     },
@@ -60211,20 +60223,6 @@
     {
       "source": "fmz200-exact-ad-domains",
       "category": "URL Rewrite",
-      "line": "^https?:\\/\\/sdkapp\\.uve\\.weibo\\.com\\/interface\\/sdk\\/(get-lbs-cell-info\\.php|sdkconfig\\.php) - reject",
-      "reason": "广告接口路径或动作需要审核",
-      "first_seen": "2026-12-13 21:39",
-      "last_changed": "2026-12-13 21:39",
-      "review_status": "保留观察",
-      "review_id": "93d87654dcfb342bcc139ce2bfc9ae61cae8864d3291a74ab7653a7bf3936dc9",
-      "decision": "watch",
-      "review_note": "需核实解密范围、数据结构或脚本行为",
-      "app": "微博",
-      "splash_candidate": false
-    },
-    {
-      "source": "fmz200-exact-ad-domains",
-      "category": "URL Rewrite",
       "line": "^https?:\\/\\/service\\.busi\\.inke\\.cn\\/api\\/flash\\/screen - reject",
       "reason": "广告接口路径或动作需要审核",
       "first_seen": "2026-11-26 07:54",
@@ -62001,20 +61999,6 @@
       "last_changed": "2026-11-26 07:54",
       "review_status": "保留观察",
       "review_id": "d2f0c2906e68c2c91aa898eab5670d8a190946869b2e364eade6e384e6560b04",
-      "decision": "watch",
-      "review_note": "需核实解密范围、数据结构或脚本行为",
-      "app": "微博",
-      "splash_candidate": false
-    },
-    {
-      "source": "ddgksf Weibo Ads",
-      "category": "URL Rewrite",
-      "line": "^https?:\\/\\/sdkapp\\.uve\\.weibo\\.com\\/interface\\/sdk\\/sdkconfig\\.php url reject",
-      "reason": "参考上游变化；不自动导入脚本或解密配置",
-      "first_seen": "2026-11-26 07:54",
-      "last_changed": "2026-11-26 07:54",
-      "review_status": "保留观察",
-      "review_id": "2837f0f8d009d0d7131a1c54c57b5d32128bbad4337e28da464a9b516e9ffd31",
       "decision": "watch",
       "review_note": "需核实解密范围、数据结构或脚本行为",
       "app": "微博",
