@@ -206,10 +206,46 @@ assert.deepEqual(apply(safe,storyUrl.replace('story?', 'story/detail?'),story),s
     assert.ok(!pattern.test(target));
     assert.deepEqual(apply(file,target,input),input);
   }
-  for (const body of ["","{promoted",JSON.stringify(expected),JSON.stringify(input).replace('"thread"', '"id":1234567890123456789,"thread"')]) {
+  for (const body of ["","{promoted",JSON.stringify(expected),JSON.stringify(input).replace('"thread"', '"__srXInt_1234567890123456789"')]) {
     const calls=[];
     vm.runInNewContext(fs.readFileSync(file,"utf8"),{$request:{url},$response:{body},$done:v=>calls.push(v)});
     assert.equal(JSON.stringify(calls),"[{}]");
   }
+  const withId = value => JSON.stringify(value).replace('"thread"', '"id":1234567890123456789,"otherId":"1234567890123456789","thread"');
+  let precise;
+  vm.runInNewContext(fs.readFileSync(file,"utf8"),{$request:{url},$response:{body:withId(input)},$done:v=>precise=v});
+  assert.equal(precise.body,withId(expected));
+  const cursorWithAdId = {entryId:"cursor-ad-3"};
+  const organic = {entryId:"tweet-22",content:{itemContent:{text:"广告",monetizable:true,impression_id:"123",advertiser_results:{}}}};
+  const promoted = [
+    {entry_id:"promoted-carousel-1"}, {entryId:"ad-2"},
+    {content:{promoted_metadata:{}}}, {content:{item_content:{is_promoted:true}}},
+    {item:{client_event_info:{details:{timelines_details:{injection_type:"PromotedReply"}}}}},
+    {content:{itemContent:{tweet_results:{result:{tweet:{legacy:{scribe_key:"ad"}}}}}}},
+    {content:{itemContent:{tweet_results:{result:{__typename:"TimelineTweetPromoted"}}}}},
+    {content:{itemContent:{socialContext:{text:"Sponsored"}}}}
+  ];
+  const more = {data:{instructions:[
+    {entry:ad},{replaceEntry:{entry:promoted[0]}},
+    {addToModule:{moduleItems:[normal,...promoted]}},
+    {entries:[cursorWithAdId,organic,moduleOf([normal,...promoted]),...promoted]}
+  ]}};
+  const clean = {data:{instructions:[{addToModule:{moduleItems:[normal]}},
+    {entries:[cursorWithAdId,organic,moduleOf([normal])]}]}};
+  for (const op of ["HomeTimelineUrt","ForYouTimeline","FollowingTimeline","ListRankedTweetsTimeline","UserMedia","Bookmarks","GenericTimelineById","homeTimeline"]) {
+    const target = "https://albtls.t.co/graphql/abc/"+op;
+    assert.ok(pattern.test(target));
+    assert.deepEqual(apply(file,target,more),clean);
+  }
+  const legacyURL = "https://twitter.com/2/timeline/conversation/12.json?count=20";
+  const oldDoc = entries => ({globalObjects:{tweets:{"5":{promoted_metadata:{}}}},timeline:{instructions:[{addEntries:{entries}}]}});
+  assert.ok(pattern.test(legacyURL));
+  assert.deepEqual(apply(file,legacyURL,oldDoc([normal,{content:{item:{tweet:{id:"5"}}}},cursor])),oldDoc([normal,cursor]));
+  for (const host of ["ads-twitter.com","p.twitter.com","scribe.twitter.com","syndication.twitter.com","syndication-o.twitter.com","urls.api.twitter.com"]) {
+    assert.ok(moduleText.includes("DOMAIN-SUFFIX,"+host+",REJECT,"));
+  }
+  const hosts = moduleText.match(/^hostname = (.*)$/m)[1].split(",");
+  for (const host of ["x.com","twitter.com","albtls.t.co"]) assert.ok(hosts.includes(host));
+  for (const host of ["api.twitter.com","api.x.com","*.twitter.com","*.x.com"]) assert.ok(!hosts.includes(host));
   console.log("X web timeline and reply filters passed.");
 }

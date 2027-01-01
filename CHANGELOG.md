@@ -6,6 +6,12 @@
 
 <!-- EFFECTIVE_UPDATES_START -->
 
+## 2027-01-01 15:30（北京时间）｜X 广告域名和推广列表过滤扩展
+
+- 合并 6 条域名后缀，补充推广轮播、嵌套回复、旧版时间线及替换条目。对 x.com、twitter.com、albtls.t.co 启用 HTTPS 解密，未对 api.x.com 和 api.twitter.com 解密。外站嵌入推文或链接预览可能受影响，原生 X 评论区未实测。
+- 保留 analytics.twitter.com 和 ads-api.twitter.com 精确拦截，原 ads-twitter.com 和 static.ads-twitter.com 由后缀覆盖。
+- 参考 lzr52o/Surge、suyang1113/Surge、fmz200/wool_scripts、master-zen/Net-Link、fkhb90/Surge。未引入画质、分流、单凭可变现标记删除视频或对损坏 JSON 做文本替换的逻辑。
+
 ## 2027-01-01 15:26（北京时间）｜X 网页版时间线及评论区推广过滤
 
 - 仅处理 x.com、twitter.com 网页接口中带明确推广标记的列表项，保留普通回复和分页。API 子域名不加入 MITM，未验证原生 X 客户端。
