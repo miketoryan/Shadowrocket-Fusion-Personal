@@ -1,5 +1,5 @@
 #!name=广告屏蔽联网版
-#!desc=仓库更新时间：2027-01-01 15:46
+#!desc=仓库更新时间：2027-01-01 15:51
 
 [Rule]
 
@@ -248,6 +248,7 @@ DOMAIN,ads.linkedin.com,REJECT,extended-matching,pre-matching
 DOMAIN,analytics.pointdrive.linkedin.com,REJECT,extended-matching,pre-matching
 DOMAIN,px.ads.linkedin.com,REJECT,extended-matching,pre-matching
 DOMAIN,ads-api.twitter.com,REJECT,extended-matching,pre-matching
+DOMAIN,ads-api.x.com,REJECT,extended-matching,pre-matching
 DOMAIN,adnxs.com,REJECT,extended-matching,pre-matching
 DOMAIN,secure.adnxs.com,REJECT,extended-matching,pre-matching
 DOMAIN,ib.adnxs.com,REJECT,extended-matching,pre-matching

@@ -6,6 +6,10 @@
 
 <!-- EFFECTIVE_UPDATES_START -->
 
+## 2027-01-01 15:51（北京时间）｜单独拦截 ads-api.x.com
+
+- 仅新增 ads-api.x.com 精确拒绝规则，可能影响广告账户管理，尚未确认能减少评论区广告。保留 api.x.com 和 api.twitter.com 正常连接，网页只过滤首页，帖子详情和评论不改写。
+
 ## 2027-01-01 15:46（北京时间）｜恢复 X 客户端和评论区直通
 
 - 撤回本轮 X 新增域名拦截和客户端 API 解密。仅处理 x.com、twitter.com 网页首页的 HomeTimeline 和 HomeLatestTimeline，帖子详情和评论不改写。
