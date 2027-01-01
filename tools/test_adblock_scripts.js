@@ -179,3 +179,37 @@ const story = {code:0,data:{cursor:7,items:[ordinary,{card_goto:'vertical_ad_av'
 assert.deepEqual(apply(safe,storyUrl,story), {code:0,data:{cursor:7,items:[ordinary,null]}});
 assert.deepEqual(apply(safe,storyUrl,{...story,code:-1}),{...story,code:-1});
 assert.deepEqual(apply(safe,storyUrl.replace('story?', 'story/detail?'),story),story);
+
+// X web: retain organic replies, cursors, ordinary text and unrelated lists.
+{
+  const file = "scripts/x_timeline_ads.js";
+  const url = "https://x.com/i/api/graphql/a-B_4/TweetDetail?variables=1";
+  const normal = {entryId:"tweet-1",content:{itemContent:{text:"promoted-tweet-2 Ad"}}};
+  const cursor = {entryId:"cursor-bottom-3"};
+  const ad = {entryId:"promoted-tweet-2"};
+  const nested = {item:{itemContent:{tweet_results:{result:{promotedMetadata:{id:"4"}}}}}};
+  const event = {item:{clientEventInfo:{details:{timelinesDetails:{injectionType:"ForYouPromoted"}}}}};
+  const moduleOf = items => ({entryId:"thread-1",content:{items}});
+  const doc = (entries,moduleItems) => ({data:{thread:{instructions:[{entries},{moduleItems}]},other:[ad]}});
+  const input = doc([ad,normal,moduleOf([nested,normal]),moduleOf([event]),cursor],[nested,event,normal]);
+  const expected = doc([normal,moduleOf([normal]),cursor],[normal]);
+  const moduleText = fs.readFileSync("Module.sgmodule","utf8");
+  const pattern = new RegExp(moduleText.match(/^x_timeline_ads .*?pattern=([^,]+)/m)[1]);
+  for (const op of ["TweetDetail","ConversationTimeline","HomeTimeline","HomeLatestTimeline","SearchTimeline","UserTweets","UserTweetsAndReplies","ListLatestTweetsTimeline","CommunityTweetsTimeline","ExplorePage"]) {
+    for (const host of ["x.com","twitter.com"]) {
+      const target = url.replace("TweetDetail",op).replace("x.com",host);
+      assert.ok(pattern.test(target));
+      assert.deepEqual(apply(file,target,input),expected);
+    }
+  }
+  for (const target of [url.replace("x.com","api.x.com"),url.replace("x.com","api.twitter.com"),url.replace("TweetDetail","TweetDetailOther"),url.replace("TweetDetail","DMInbox")]) {
+    assert.ok(!pattern.test(target));
+    assert.deepEqual(apply(file,target,input),input);
+  }
+  for (const body of ["","{promoted",JSON.stringify(expected),JSON.stringify(input).replace('"thread"', '"id":1234567890123456789,"thread"')]) {
+    const calls=[];
+    vm.runInNewContext(fs.readFileSync(file,"utf8"),{$request:{url},$response:{body},$done:v=>calls.push(v)});
+    assert.equal(JSON.stringify(calls),"[{}]");
+  }
+  console.log("X web timeline and reply filters passed.");
+}
