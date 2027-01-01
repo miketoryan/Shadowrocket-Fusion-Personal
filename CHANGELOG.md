@@ -6,6 +6,10 @@
 
 <!-- EFFECTIVE_UPDATES_START -->
 
+## 2027-01-01 15:46（北京时间）｜恢复 X 客户端和评论区直通
+
+- 撤回本轮 X 新增域名拦截和客户端 API 解密。仅处理 x.com、twitter.com 网页首页的 HomeTimeline 和 HomeLatestTimeline，帖子详情和评论不改写。
+
 ## 2027-01-01 15:42（北京时间）｜X 广告 API 候选域名及本机过滤计数
 
 - 精确拒绝 ads-api.x.com，可能影响广告管理。因连续短连接撤回 api.twitter.com 解密，保留 api.x.com 和网页规则。XFilter4 仅在本机记录匹配域名、固定接口类别、响应状态与计数。未证实评论区广告由此域名下发。

@@ -180,32 +180,36 @@ assert.deepEqual(apply(safe,storyUrl,story), {code:0,data:{cursor:7,items:[ordin
 assert.deepEqual(apply(safe,storyUrl,{...story,code:-1}),{...story,code:-1});
 assert.deepEqual(apply(safe,storyUrl.replace('story?', 'story/detail?'),story),story);
 
-// X app and web: keep ordinary replies, cursors and text.
+// Only web home feeds may be rewritten. Native APIs and replies pass through.
 {
   const file = "scripts/x_timeline_ads.js";
-  const url = "https://x.com/i/api/graphql/a-B_4/TweetDetail?variables=1";
-  const normal = {entryId:"tweet-1",content:{itemContent:{text:"promoted-tweet-2 Ad"}}};
+  const text = fs.readFileSync("Module.sgmodule","utf8");
+  const pattern = new RegExp(text.match(/^x_timeline_ads .*?pattern=([^,]+)/m)[1]);
+  const hosts = text.match(/^hostname = (.*)$/m)[1].split(",");
+  const normal = {entryId:"tweet-1",content:{itemContent:{text:"Ad",extended_entities:{media:[{additional_media_info:{monetizable:true}}]}}}};
   const cursor = {entryId:"cursor-bottom-3"};
   const ad = {entryId:"promoted-tweet-2"};
-  const nested = {item:{itemContent:{tweet_results:{result:{promotedMetadata:{id:"4"}}}}}};
-  const event = {item:{clientEventInfo:{details:{timelinesDetails:{injectionType:"ForYouPromoted"}}}}};
-  const moduleOf = items => ({entryId:"thread-1",content:{items}});
-  const doc = (entries,moduleItems) => ({data:{thread:{instructions:[{entries},{moduleItems}]},other:[normal]}});
-  const input = doc([ad,normal,moduleOf([nested,normal]),moduleOf([event]),cursor],[nested,event,normal]);
-  const expected = doc([normal,moduleOf([normal]),cursor],[normal]);
-  const moduleText = fs.readFileSync("Module.sgmodule","utf8");
-  const pattern = new RegExp(moduleText.match(/^x_timeline_ads .*?pattern=([^,]+)/m)[1]);
-  for (const op of ["TweetDetail","ConversationTimeline","HomeTimeline","HomeLatestTimeline","SearchTimeline","UserTweets","UserTweetsAndReplies","ListLatestTweetsTimeline","CommunityTweetsTimeline","ExplorePage"]) {
-    for (const host of ["x.com","twitter.com","api.x.com","api.twitter.com"]) {
-      const target = url.replace("TweetDetail",op).replace("x.com",host);
-      assert.ok(pattern.test(target));
-      assert.deepEqual(apply(file,target,input),expected);
+  const doc = entries => ({data:{thread:{instructions:[{entries}]}}});
+  const input = doc([normal,ad,cursor]);
+  for (const host of ["api.twitter.com","api.x.com","albtls.t.co","*.twitter.com","*.x.com"]) {
+    assert.ok(!hosts.includes(host));
+    assert.ok(!text.includes("DOMAIN,"+host+",REJECT,"));
+  }
+  for (const host of ["x.com","twitter.com","api.x.com","api.twitter.com","albtls.t.co","x.com.example.org"]) {
+    const web = ["x.com","twitter.com"].includes(host);
+    if (web) assert.ok(hosts.includes(host));
+    for(const path of ["i/api/graphql/id/HomeTimeline","i/api/graphql/id/HomeLatestTimeline",
+      "i/api/graphql/id/TweetDetail","i/api/graphql/id/TweetDetailV2","graphql/id/TweetReplies",
+      "i/api/graphql/id/ConversationTimeline","i/api/graphql/id/ConversationDetail",
+      "i/api/2/timeline/conversation/12.json","2/timeline/conversation/12.json","graphql/id/HomeTimeline"]) {
+      const url = "https://"+host+"/"+path+"?variables=1";
+      const allowed = web && path.startsWith("i/api/graphql/id/Home");
+      assert.equal(pattern.test(url),allowed);
+      assert.deepEqual(apply(file,url,input),allowed ? doc([normal,cursor]) : input);
     }
   }
-  for (const target of [url.replace("x.com","api.x.com.example.org"),url.replace("x.com","user.twitter.com"),url.replace("TweetDetail","TweetDetailOther"),url.replace("TweetDetail","DMInbox")]) {
-    assert.ok(!pattern.test(target));
-    assert.deepEqual(apply(file,target,input),input);
-  }
+  const url = "https://x.com/i/api/graphql/id/HomeTimeline";
+  const expected = doc([normal,cursor]);
   for (const body of ["","{promoted",JSON.stringify(expected),JSON.stringify(input).replace('"thread"', '"__srXInt_1234567890123456789"')]) {
     const calls=[];
     vm.runInNewContext(fs.readFileSync(file,"utf8"),{$request:{url},$response:{body},$done:v=>calls.push(v)});
@@ -215,63 +219,5 @@ assert.deepEqual(apply(safe,storyUrl.replace('story?', 'story/detail?'),story),s
   let precise;
   vm.runInNewContext(fs.readFileSync(file,"utf8"),{$request:{url},$response:{body:withId(input)},$done:v=>precise=v});
   assert.equal(precise.body,withId(expected));
-  const cursorWithAdId = {entryId:"cursor-ad-3"};
-  const organic = {entryId:"tweet-22",content:{itemContent:{text:"广告",monetizable:true,impression_id:"123",advertiser_results:{}}}};
-  const promoted = [
-    {entry_id:"promoted-carousel-1"}, {entryId:"ad-2"},
-    {content:{promoted_metadata:{}}}, {content:{item_content:{is_promoted:true}}},
-    {item:{client_event_info:{details:{timelines_details:{injection_type:"PromotedReply"}}}}},
-    {content:{itemContent:{tweet_results:{result:{tweet:{legacy:{scribe_key:"ad"}}}}}}},
-    {content:{itemContent:{tweet_results:{result:{__typename:"TimelineTweetPromoted"}}}}},
-    {content:{itemContent:{socialContext:{text:"Sponsored"}}}}
-  ];
-  const more = {data:{instructions:[
-    {entry:ad},{replaceEntry:{entry:promoted[0]}},
-    {addToModule:{moduleItems:[normal,...promoted]}},
-    {entries:[cursorWithAdId,organic,moduleOf([normal,...promoted]),...promoted]}
-  ]}};
-  const clean = {data:{instructions:[{addToModule:{moduleItems:[normal]}},
-    {entries:[cursorWithAdId,organic,moduleOf([normal])]}]}};
-  for (const op of ["HomeTimelineUrt","ForYouTimeline","FollowingTimeline","ListRankedTweetsTimeline","UserMedia","Bookmarks","GenericTimelineById","homeTimeline"]) {
-    const target = "https://albtls.t.co/graphql/abc/"+op;
-    assert.ok(pattern.test(target));
-    assert.deepEqual(apply(file,target,more),clean);
-  }
-  const legacyURL = "https://twitter.com/2/timeline/conversation/12.json?count=20";
-  const oldDoc = entries => ({globalObjects:{tweets:{"5":{promoted_metadata:{}}}},timeline:{instructions:[{addEntries:{entries}}]}});
-  assert.ok(pattern.test(legacyURL));
-  assert.deepEqual(apply(file,legacyURL,oldDoc([normal,{content:{item:{tweet:{id:"5"}}}},cursor])),oldDoc([normal,cursor]));
-  for (const host of ["ads-twitter.com","p.twitter.com","scribe.twitter.com","syndication.twitter.com","syndication-o.twitter.com","urls.api.twitter.com"]) {
-    assert.ok(moduleText.includes("DOMAIN-SUFFIX,"+host+",REJECT,"));
-  }
-  assert.ok(moduleText.includes("DOMAIN,ads-api.x.com,REJECT,"));
-  assert.ok(!moduleText.includes("DOMAIN,api.twitter.com,REJECT,"));
-  const hosts = moduleText.match(/^hostname = (.*)$/m)[1].split(",");
-  for (const host of ["x.com","twitter.com","albtls.t.co","api.x.com"]) assert.ok(hosts.includes(host));
-  for (const host of ["api.twitter.com","*.twitter.com","*.x.com"]) assert.ok(!hosts.includes(host));
-  const raw = [ad,normal,{item:{advertiser_results:{result:{id:"42"}}}},
-    {entryId:"promotedFoo-1"},{content:{itemContent:{clientEventInfo:{action:"ad_click"}}}},
-    {content:{itemContent:{tweet_results:{result:{legacy:{extended_entities:{media:[
-      {additional_media_info:{monetizable:true}}
-    ]}}}}}}},cursor];
-  for (const target of ["https://api.twitter.com/graphql/q123/TweetDetail?x=1",
-     "https://api.x.com/2/timeline/conversation/123.json",
-     "https://api.x.com/graphql/q123/HomeTimelineV2"]) {
-    assert.ok(pattern.test(target));
-    assert.deepEqual(apply(file,target,{payload:{replies:raw}}),{payload:{replies:[normal,cursor]}});
-    assert.deepEqual(apply(file,target,raw),[normal,cursor]);
-  }
-  for (const [target,body,match] of [
-    ["https://api.x.com/graphql/SECRET/TweetDetailV2?token=SECRET",JSON.stringify(input),/api\.x\.com TweetDetail json lists=\d+ removed=5$/],
-    ["https://api.twitter.com/i/api/2/timeline/conversation/123456789.json","SECRET",/legacy-replies not-json lists=0 removed=0$/],
-    [url,JSON.stringify({data:{text:"SECRET"}}),/TweetDetail json lists=0 removed=0$/]
-  ]) {
-    assert.ok(pattern.test(target));
-    const lines=[];
-    vm.runInNewContext(fs.readFileSync(file,"utf8"),{$request:{url:target},$response:{body},console:{log:m=>lines.push(m)},$done:()=>{}});
-    assert.equal(lines.length,1);
-    assert.match(lines[0],match);
-    assert.doesNotMatch(lines[0],/SECRET|123456789/);
-  }
-  console.log("X native API and web response fixtures passed.");
+  console.log("X API and conversation passthrough fixtures passed.");
 }

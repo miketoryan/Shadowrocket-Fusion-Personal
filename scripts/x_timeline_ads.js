@@ -2,7 +2,7 @@
 // Keep the route in sync with Module.sgmodule. Do not log request or user data.
 (function () {
   "use strict";
-  const route = /^https?:\/\/(?:(?:api\.)?(?:x|twitter)\.com|albtls\.t\.co)\/(?:(?:i\/)?(?:api\/)?graphql\/[^/?#]+\/(?:[A-Za-z0-9_]*[Tt]imeline[A-Za-z0-9_]*|TweetDetail(?:V[0-9]+)?|UserTweets|UserTweetsAndReplies|UserMedia|Bookmarks|ExplorePage|TweetResultByRestId|TweetReplies(?:V[0-9]+)?|ConversationDetail(?:V[0-9]+)?)|(?:i\/api\/)?(?:[0-9.]+\/)?timeline\/[A-Za-z0-9_./-]+)(?:[?#]|$)/;
+  const route = /^https?:\/\/(?:x|twitter)\.com\/i\/api\/graphql\/[^/?#]+\/(?:HomeTimeline|HomeLatestTimeline)(?:[?#]|$)/;
   const adId = /(?:^|[-_])(?:promoted[A-Za-z]*|advertisement|ad)(?:[-_]|$)/i;
   const label = /^(?:ad|promoted|sponsored|advertisement|广告|廣告|推广|推廣)$/i;
   const signal = /promoted|advertisement|sponsored|(?:^|[-_])ad(?:[-_]|$)/i;
@@ -20,7 +20,7 @@
       v.ext_has_promoted === true || (advertiser && advertiser.result) ||
       (Array.isArray(media) && media.some(m => {
         const info = m && m.additional_media_info;
-        return info && (info.advertiser || info.monetizable === true);
+        return info && (info.advertiser);
       })) ||
       v.isPromoted === true || v.is_promoted === true ||
       label.test(v.disclosureType || v.disclosure_type || v.scribe_key) ||
