@@ -144,5 +144,217 @@
       "max_bytes": 800000
     },
     "content_review": true
-  }
+  },
+  "extended_sources": [
+    {
+      "id": "Shu-Ji-sr-anti-ad.conf",
+      "url": "https://raw.githubusercontent.com/Shu-Ji/shadowrocket-anti-ad/master/rules/sr-anti-ad.conf",
+      "tier": "reference",
+      "max_bytes": 8388608,
+      "min_lines": 54329
+    },
+    {
+      "id": "SherryBX-xiaoqi.sgmodule",
+      "url": "https://raw.githubusercontent.com/SherryBX/XiaoQi-sgmodule/main/xiaoqi.sgmodule",
+      "tier": "reference",
+      "max_bytes": 1733550,
+      "min_lines": 4894
+    },
+    {
+      "id": "Kuroba-Sayuki-FuLingBlockList.txt",
+      "url": "https://raw.githubusercontent.com/Kuroba-Sayuki/FuLing-AdRules/main/FuLingRules/FuLingBlockList.txt",
+      "tier": "reference",
+      "max_bytes": 64000,
+      "min_lines": 343
+    },
+    {
+      "id": "hwind2021-AdBlock-Feed.conf",
+      "url": "https://raw.githubusercontent.com/hwind2021/QuantumultX-AdBlock-CN/main/quantumultx/rewrite/AdBlock-Feed.conf",
+      "tier": "reference",
+      "max_bytes": 64000,
+      "min_lines": 54
+    },
+    {
+      "id": "hwind2021-AdBlock-Splash.conf",
+      "url": "https://raw.githubusercontent.com/hwind2021/QuantumultX-AdBlock-CN/main/quantumultx/rewrite/AdBlock-Splash.conf",
+      "tier": "reference",
+      "max_bytes": 64000,
+      "min_lines": 56
+    },
+    {
+      "id": "Hey-sayiwanna-JDPure.sgmodule",
+      "url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.sgmodule",
+      "tier": "focus",
+      "max_bytes": 64000,
+      "min_lines": 36
+    },
+    {
+      "id": "Hey-sayiwanna-JDPure.v31.js",
+      "url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js",
+      "tier": "focus",
+      "max_bytes": 235728,
+      "min_bytes": 22330
+    },
+    {
+      "id": "GrandpaNiuu-Ronghemokuai.sgmodule",
+      "url": "https://raw.githubusercontent.com/GrandpaNiuu/GrandpaNiu/main/Ronghemokuai.sgmodule",
+      "tier": "reference",
+      "max_bytes": 8362023,
+      "min_lines": 1019
+    },
+    {
+      "id": "misakayyds-BaiduNetdisk-AdBlock.sgmodule",
+      "url": "https://raw.githubusercontent.com/misakayyds/shadowrocket-modules/main/modules/BaiduNetdisk-AdBlock.sgmodule",
+      "tier": "focus",
+      "max_bytes": 64000,
+      "min_lines": 29
+    },
+    {
+      "id": "misakayyds-Bilibili-Sparkle-Shadowrocket-Fix.sgmodule",
+      "url": "https://raw.githubusercontent.com/misakayyds/shadowrocket-modules/main/modules/Bilibili-Sparkle-Shadowrocket-Fix.sgmodule",
+      "tier": "focus",
+      "max_bytes": 64000,
+      "min_lines": 34
+    },
+    {
+      "id": "misakayyds-bilibili-splash-sr.js",
+      "url": "https://raw.githubusercontent.com/misakayyds/shadowrocket-modules/main/scripts/bilibili-splash-sr.js",
+      "tier": "focus",
+      "max_bytes": 64000,
+      "min_bytes": 898
+    },
+    {
+      "id": "misakayyds-baidunetdisk-feed.js",
+      "url": "https://raw.githubusercontent.com/misakayyds/shadowrocket-modules/main/scripts/baidunetdisk-feed.js",
+      "tier": "focus",
+      "max_bytes": 64000,
+      "min_bytes": 258
+    },
+    {
+      "id": "osuphi-StartupAds.module",
+      "url": "https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/StartupAds.module",
+      "tier": "focus",
+      "max_bytes": 90429,
+      "min_lines": 100
+    },
+    {
+      "id": "memoryttt-merged.sgmodule",
+      "url": "https://raw.githubusercontent.com/memoryttt/shadowrocket-adblock/main/dist/merged.sgmodule",
+      "tier": "reference",
+      "max_bytes": 296082,
+      "min_lines": 622
+    },
+    {
+      "id": "Cats-Team-dns.txt",
+      "url": "https://raw.githubusercontent.com/Cats-Team/AdRules/main/dns.txt",
+      "tier": "reference",
+      "max_bytes": 8388608,
+      "min_lines": 117430
+    },
+    {
+      "id": "privacy-protection-tools-anti-ad-easylist.txt",
+      "url": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-easylist.txt",
+      "tier": "reference",
+      "max_bytes": 6741504,
+      "min_lines": 51406
+    },
+    {
+      "id": "AdguardTeam-adservers.txt",
+      "url": "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/ChineseFilter/sections/adservers.txt",
+      "tier": "reference",
+      "max_bytes": 64000,
+      "min_lines": 96
+    },
+    {
+      "id": "ishowshu-goofish.snippet",
+      "url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/goofish.snippet",
+      "tier": "focus",
+      "max_bytes": 64000,
+      "min_lines": 17
+    },
+    {
+      "id": "ishowshu-jd.snippet",
+      "url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/jd.snippet",
+      "tier": "focus",
+      "max_bytes": 64000,
+      "min_lines": 1
+    },
+    {
+      "id": "ishowshu-amap-new.snippet",
+      "url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/amap-new.snippet",
+      "tier": "focus",
+      "max_bytes": 64000,
+      "min_lines": 14
+    },
+    {
+      "id": "ishowshu-goofish.js",
+      "url": "https://raw.githubusercontent.com/ishowshu/qx/main/script/goofish.js",
+      "tier": "focus",
+      "max_bytes": 64000,
+      "min_bytes": 2378
+    },
+    {
+      "id": "m4a1dada-JD_remove_ads.plugin",
+      "url": "https://raw.githubusercontent.com/m4a1dada/Loon-Plugin-Collection/main/JD_remove_ads.plugin",
+      "tier": "reference",
+      "max_bytes": 64000,
+      "min_lines": 7
+    },
+    {
+      "id": "m4a1dada-WeChat_remove_ads.plugin",
+      "url": "https://raw.githubusercontent.com/m4a1dada/Loon-Plugin-Collection/main/WeChat_remove_ads.plugin",
+      "tier": "reference",
+      "max_bytes": 64000,
+      "min_lines": 8
+    },
+    {
+      "id": "z744dx79jq-ux-X-AdBlock.plugin",
+      "url": "https://raw.githubusercontent.com/z744dx79jq-ux/x-adblock-loon-plugin/main/X-AdBlock.plugin",
+      "tier": "reference",
+      "max_bytes": 64000,
+      "min_lines": 4
+    },
+    {
+      "id": "z744dx79jq-ux-x-strip-ads.js",
+      "url": "https://raw.githubusercontent.com/z744dx79jq-ux/x-adblock-loon-plugin/main/x-strip-ads.js",
+      "tier": "reference",
+      "max_bytes": 64000,
+      "min_bytes": 567
+    },
+    {
+      "id": "fxboomflash-shadowrocket-adblock.srmodule",
+      "url": "https://raw.githubusercontent.com/fxboomflash/shadowrocket-adblock/main/shadowrocket-adblock.srmodule",
+      "tier": "focus",
+      "max_bytes": 2767149,
+      "min_lines": 10356
+    },
+    {
+      "id": "fxboomflash-adblock-runtime.b4c5e68250ab.js",
+      "url": "https://raw.githubusercontent.com/fxboomflash/shadowrocket-adblock/main/assets/adblock-runtime.b4c5e68250ab.js",
+      "tier": "focus",
+      "max_bytes": 362112,
+      "min_bytes": 39811
+    },
+    {
+      "id": "qq2292228620-svg-unicom.lpx",
+      "url": "https://raw.githubusercontent.com/qq2292228620-svg/loon-unicom/main/unicom.lpx",
+      "tier": "reference",
+      "max_bytes": 67032,
+      "min_lines": 10
+    },
+    {
+      "id": "Tag36-unicom.sgmodule",
+      "url": "https://raw.githubusercontent.com/Tag36/Surge/main/unicom.sgmodule",
+      "tier": "focus",
+      "max_bytes": 69114,
+      "min_lines": 8
+    },
+    {
+      "id": "Tag36-unicom-ad-clean.js",
+      "url": "https://raw.githubusercontent.com/Tag36/Surge/main/unicom-ad-clean.js",
+      "tier": "focus",
+      "max_bytes": 119208,
+      "min_bytes": 12677
+    }
+  ]
 }

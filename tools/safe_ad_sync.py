@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import argparse
+import extended_ads
+import time
+import urllib.error
 import review_queue as queue
 import hashlib
 import json
@@ -112,11 +115,18 @@ def source_list(config):
 
 def fetch_text(url):
     request = urllib.request.Request(url, headers={"User-Agent": "Shadowrocket-UpstreamSync/2"})
-    with urllib.request.urlopen(request, timeout=30) as response:
-        if response.status != 200:
-            raise ValueError(f"HTTP {response.status}")
-        payload = response.read(LIMIT_BYTES + 1)
-    if len(payload) > LIMIT_BYTES:
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(request, timeout=15) as response:
+                if response.status != 200 or urllib.parse.urlsplit(response.url).netloc != "raw.githubusercontent.com":
+                    raise ValueError("Unexpected upstream response")
+                payload = response.read(extended_ads.LIMIT + 1)
+            break
+        except OSError as err:
+            if attempt == 2 or (isinstance(err, urllib.error.HTTPError) and err.code not in (408, 429, 500, 502, 503, 504)):
+                raise
+            time.sleep(2 ** attempt)
+    if len(payload) > extended_ads.LIMIT:
         raise ValueError("Upstream exceeds size budget")
     return payload.decode("utf-8")
 
@@ -318,11 +328,17 @@ def write_reports(root, report, state):
         "## 各上游状态\n\n| 上游 | 结果 | 规则变动 | 内容 SHA-256 |\n|---|---|---|---|\n"
     )
     for source in report["sources"]:
-        outcome = "失败" if source.get("error") else "首次建立基线" if source.get("baseline") else "检测到变化" if source.get("changed") else "无变化"
-        summary += f"| [{source['id']}]({source['url']}) | {outcome} | +{source.get('added', 0)} / −{source.get('removed', 0)} | {BT}{source.get('sha256', '')[:12]}{BT} |\n"
+        outcome = "失败" if source.get("error") else "首次建立基线" if source.get("baseline") else "清单相同，文件有变" if source.get("same_inventory") else "仅注释或格式" if source.get("metadata_only") else "检测到变化" if source.get("changed") else "无变化"
+        delta = f"+{source.get('added', 0)} / −{source.get('removed', 0)}" if "added" in source and not source.get("baseline") else "—"
+        summary += f"| [{source['id']}]({source['url']}) | {outcome} | {delta} | {BT}{source.get('sha256', '')[:12]}{BT} |\n"
     for source in report["sources"]:
         if source.get("warning"):
             summary += "\n- " + source["warning"] + "\n"
+    optional = [s for s in report["sources"] if s.get("tier")]
+    if optional:
+        summary += (f"\n## 扩展监控\n\n专项与补充共 {len(optional)} 份，首次建档 {sum(bool(x.get('baseline') and not x.get('error')) for x in optional)} 份，"
+                    f"仅注释或格式 {sum(bool(x.get('metadata_only')) for x in optional)} 份，"
+                    f"读取异常 {sum(bool(x.get('error')) for x in optional)} 份。专项增删数仅计跟踪的接口和精确域名。脚本按正文摘要比对，补充库仅比对文件。\n")
     exact_only = sum(bool(i.get("exact_only")) for i in queue.history_items(report))
     if "review_archive" in report:
         highlights, detail = queue.render(report)
@@ -332,6 +348,22 @@ def write_reports(root, report, state):
         summary += f"\n已由域名拦截覆盖的接口共 {len(report.get('covered_endpoints', []))} 项。\n"
     if report["errors"]:
         summary += "\n## 失败原因\n\n" + "\n".join("- " + e for e in report["errors"]) + "\n"
+    if optional:
+        # Keep only the most recent result per run. A validator rollback replaces that run.
+        runs = state.setdefault("runs", [])
+        if report.get("run_key"):
+            runs[:] = [r for r in runs if r["key"] != report["run_key"]]
+            runs.append(dict(key=report["run_key"], stamp=report["checked_at"],
+                             changed=sum(bool(x.get("changed")) for x in report["sources"]),
+                             published=len(report["applied"]), new=len(report.get("new_review_ids", [])),
+                             failed=bool(report["errors"]), warnings=sum(bool(x.get("warning")) for x in report["sources"])))
+            del runs[:-30]
+        if runs:
+            summary += (f"\n## 最近 {len(runs)} 次自动检查\n\n"
+                        f"文件变化 {sum(bool(r['changed']) for r in runs)} 次，新增或重开待审 {sum(r['new'] for r in runs)} 条次，"
+                        f"发布 {sum(bool(r['published']) for r in runs)} 次，共 {sum(r['published'] for r in runs)} 条，"
+                        f"失败 {sum(r['failed'] for r in runs)} 次，含警告 {sum(bool(r['warnings']) for r in runs)} 次。"
+                        "仅统计升级后留档的运行，手动改动不计入。\n")
     write_json(reports / "upstream-state.json", state)
     write_json(reports / "upstream-review.json", report)
     (reports / "status.md").write_text(summary, "utf-8")
@@ -434,6 +466,8 @@ def run(root, config, fetch=fetch_text, check=validate_candidate, stamp=None):
                     raise ValueError("Upstream inventory shrank unexpectedly")
             fingerprint = sha(content)
             changed = fingerprint != prior.get("sha256")
+            if prior and changed and source["kind"] != "script" and old.keys() == current.keys():
+                item_status["same_inventory"] = True
             retired = {key(x): x for x in prior.get("retired", [])}
             retired.update({k: old[k] for k in old.keys() - current.keys()})
             retired = {k: x for k, x in retired.items() if k not in current}
@@ -501,7 +535,10 @@ def run(root, config, fetch=fetch_text, check=validate_candidate, stamp=None):
                     pending(sid, item, "上游已删除；本地仍在使用，需确认后再移除")
         except Exception as error:
             item_status["error"] = f"{type(error).__name__}: {error}"
-            report["errors"].append(sid + ": " + item_status["error"])
+            if source["auto"]:
+                report["errors"].append(sid + ": " + item_status["error"])
+            else:
+                item_status["warning"] = sid + " 观察来源异常，保留上次记录"
             report["covered_endpoints"].extend(
                 x for x in previous_report.get("covered_endpoints", []) if x["source"] == sid)
             for item in queue.history_items(previous_report):
@@ -510,9 +547,36 @@ def run(root, config, fetch=fetch_text, check=validate_candidate, stamp=None):
                             **{k: item[k] for k in ("sha256", "previous_sha256", "evidence_source") if k in item})
         report["sources"].append(item_status)
 
+    def approve_extension(sid, host, item):
+        if (not cross or not extra or host not in evidence or host not in extra_domains
+                or normalize_host(host) != host or len(host.split(".")) < 3
+                or not safe_ad_domain(host) or sensitive_host(host)
+                or any(host == x or host.endswith("." + x) for x in
+                       ("spotify.com", "x.com", "twitter.com", "10010.com", "goofish.com", "amap.com"))
+                or queue.identity(dict(item, source=sid)) in decisions):
+            return False
+        publish = f"DOMAIN,{host},REJECT,extended-matching,pre-matching"
+        if publish not in attempted:
+            attempted.add(publish)
+            candidates.append(dict(item, source=sid, published=publish,
+                                   evidence=[sid, cross["id"], extra["id"], "anti-AD"]))
+        return True
+
+    entries = config.get("extended_sources", [])
+    if entries:
+        report["run_key"] = os.environ.get("GITHUB_RUN_ID") or stamp
+    ids = [x["id"] for x in entries + report["sources"]]
+    if len(ids) != len(set(ids)):
+        raise ValueError("Duplicate upstream ID")
+    extensions = extended_ads.update(entries, state.get("extensions", {}), fetch, stamp,
+        report, pending, queue.history_items(previous_report), approve_extension,
+        lambda row: covered(row, old_module), evidence_domains)
+    for status in report["sources"]:
+        if status.get("baseline"):
+            status["changed"] = False
     chosen = candidates
     try:
-        if cross and report["errors"]:
+        if report["errors"]:
             raise ValueError("关键上游或交叉来源检查失败，整批暂停发布")
         check_batch_growth(chosen, old_module, policy)
         proposal = add_block(old_module, BEGIN, END,
@@ -549,7 +613,7 @@ def run(root, config, fetch=fetch_text, check=validate_candidate, stamp=None):
         report["status"] = "review_required"
     elif any(s.get("changed") for s in report["sources"]):
         report["status"] = "observed_no_publish"
-    write_reports(root, report, {"schema_version": 2, "sources": next_sources, "pending_ledger": ledger,
+    write_reports(root, report, {"schema_version": 2, "runs": state.get("runs", []), "sources": next_sources, "pending_ledger": ledger, "extensions": extensions,
                                  "supplemental_sha256": extra_hash, "evidence_sha256": sha(blob) if cross and evidence else state.get("evidence_sha256")})
     return report
 
@@ -557,6 +621,9 @@ def run(root, config, fetch=fetch_text, check=validate_candidate, stamp=None):
 def record_failure(root, reason):
     report = read_json(root / "reports/upstream-review.json",
                        {"schema_version": 2, "sources": [], "pending": [], "deferred": [], "applied": [], "errors": []})
+    run_id = os.environ.get("GITHUB_RUN_ID")
+    if run_id and report.get("run_key") != run_id:
+        report.update(run_key=run_id, applied=[], new_review_ids=[])
     report.update(status="sync_failed", checked_at=datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M"))
     report["errors"].append(reason)
     report["deferred"] = report.get("applied", []) + report.get("deferred", [])
