@@ -626,6 +626,17 @@ def record_failure(root, reason):
         report.update(run_key=run_id, applied=[], new_review_ids=[])
     report.update(status="sync_failed", checked_at=datetime.now(timezone(timedelta(hours=8))).strftime("%Y-%m-%d %H:%M"))
     report["errors"].append(reason)
+    # A stale local script version blocks publication even with no upstream additions.
+    module = (root / "Module.sgmodule").read_text("utf-8")
+    prefix = "https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/"
+    for name, version in re.findall(re.escape(prefix) + r"([\w.-]+\.js)(?:\?v=([^,\s]+))?", module):
+        path = root / "scripts" / name
+        if not path.is_file():
+            report["errors"].append(f"本地脚本缺失：{name}")
+        else:
+            expected = sha(path.read_text("utf-8").rstrip())[:16]
+            if version != expected:
+                report["errors"].append(f"本地脚本版本不符：{name}，应为 {expected}")
     report["deferred"] = report.get("applied", []) + report.get("deferred", [])
     report["applied"] = []
     write_reports(root, report, read_json(root / "reports/upstream-state.json", {"schema_version": 2, "sources": {}}))

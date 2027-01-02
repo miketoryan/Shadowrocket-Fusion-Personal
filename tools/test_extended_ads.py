@@ -108,3 +108,11 @@ class ExtensionTests(unittest.TestCase):
         sync.record_failure(self.root,"test rollback")
         status = (self.root/"reports/status.md").read_text()
         self.assertIn("发布 0 次，共 0 条，失败 1 次",status)
+
+    def test_failed_version_diagnostic(self):
+        (self.root/"scripts").mkdir()
+        (self.root/"scripts/demo.js").write_text("demo\n")
+        url = "https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/demo.js?v=old"
+        (self.root/"Module.sgmodule").write_text(self.module()+"\n# "+url+"\n")
+        sync.record_failure(self.root,"validation failed")
+        self.assertIn("demo.js，应为 "+sync.sha("demo")[:16], (self.root/"reports/status.md").read_text())
