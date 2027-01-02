@@ -1,0 +1,6 @@
+#!name=iReloc 防回弹（个人）
+#!desc=2027-01-02 v1.0 · 仅在远距离模拟定位时开启，恢复正常定位时关闭。
+
+[Rule]
+DOMAIN-SUFFIX,gs-loc.apple.com,REJECT
+DOMAIN-SUFFIX,gs-loc-cn.apple.com,REJECT
