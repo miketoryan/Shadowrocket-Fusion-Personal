@@ -221,3 +221,26 @@ assert.deepEqual(apply(safe,storyUrl.replace('story?', 'story/detail?'),story),s
   assert.equal(precise.body,withId(expected));
   console.log("X API and conversation passthrough fixtures passed.");
 }
+
+const wb = "scripts/weibo_inapp.js", base = "https://api.weibo.cn/2/";
+const post = {data:{text:"广告", is_ad:0},type:"trend"};
+for (const path of ["statuses/container_detail_comment","statuses/container_detail_mix"]) {
+  assert.deepEqual(apply(wb,base+path+"?id=3",{items:[post,{commentAdType:1},{commentAdType:0}],cursor:9}),
+    {items:[post,{commentAdType:0}],cursor:9});
+}
+for (const path of ["statuses/container_timeline_topic","statuses/container_timeline_topicpage","searchall"]) {
+  assert.deepEqual(apply(wb,base+path,{items:[post,{data:{is_ad:1}},{data:{mblogtypename:"广告"}}]}),{items:[post]});
+}
+assert.deepEqual(apply(wb,base+"searchall",{items:[{items:[post,{data:{ad_state:1}}]}]}),{items:[{items:[post]}]});
+const comments = {datas:[{adType:"广告"},post]};
+for (const url of [base+"comments/mix_comments_other",base+"account/login",base.replace(".cn",".cn.example")+"comments/mix_comments"]) {
+  assert.deepEqual(apply(wb,url,comments),comments);
+}
+function weiboRaw(body) {
+  let out;
+  vm.runInNewContext(fs.readFileSync(wb,"utf8"),{$request:{url:base+"comments/mix_comments?id=2"},$response:{body},$done:v=>{out=v;}});
+  return out.body;
+}
+assert.equal(weiboRaw('{"datas":[{"adType":"广告"},{"id":9876543210123456789}]}'),'{"datas":[{"id":9876543210123456789}]}');
+for (const body of ["bad json","null",'{"datas":[]}', '{"error_code":1,"datas":[{"adType":"广告"}]}','{"datas":[{"adType":"广告"}],"test":"__wb_original_number_0"}']) assert.equal(weiboRaw(body),undefined);
+console.log("Weibo in-app response checks passed.");

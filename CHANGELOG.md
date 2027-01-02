@@ -6,6 +6,10 @@
 
 <!-- EFFECTIVE_UPDATES_START -->
 
+## 2027-01-02 09:21（北京时间）｜微博评论区、搜索和超话广告过滤
+
+- 仅对 api.weibo.cn 的 6 个 HTTPS 路径过滤带明确广告标记的列表项。保留未标记的热门内容、普通评论和分组，不增加解密域名。参考 fmz200/wool_scripts 的 Scripts/weibo/weibo_ads.js 接口和字段，自行实现过滤。仅经离线样例验证。
+
 ## 2027-01-01 15:51（北京时间）｜单独拦截 ads-api.x.com
 
 - 仅新增 ads-api.x.com 精确拒绝规则，可能影响广告账户管理，尚未确认能减少评论区广告。保留 api.x.com 和 api.twitter.com 正常连接，网页只过滤首页，帖子详情和评论不改写。

@@ -122,12 +122,43 @@ def classify(report, previous, decisions, module):
         if fresh and attention:
             changed.append(token)
         (inbox if attention else archive).append(item)
+    for row in inbox + archive:
+        row["placement"] = placement(row)
     report.update(schema_version=3, pending=inbox, review_archive=archive, new_review_ids=changed)
 
 
 def safe_preview(text, limit=114):
     text = " ".join(text.split()).replace(chr(96), "'")
     return text[:limit] + ("…" if len(text) > limit else "")
+
+
+# Report hints only. Never use these labels as an approval signal.
+PLACEMENTS = (
+    ("非广告功能或敏感操作", r"水印|解锁|去更新|去升级|会员破解|login|passport|payment|checkout|去限制"),
+    ("开屏", r"openscreen|openingbanner|app_start_page|launch_v2|开机广告|启动广告"),
+    ("弹窗或插屏", r"popup|pop[-_]?window|弹窗|插屏|interstitial|popadvert"),
+    ("评论区", r"评论区|comments?[/_.]|mix_comments|detail_comment"),
+    ("悬浮窗", r"悬浮|浮窗|float[_-]?(?:layer|ad|window|ball)"),
+    ("视频贴片", r"贴片|pre[_-]?roll|mid[_-]?roll|post[_-]?roll|videopre"),
+    ("横幅或轮播", r"banner|横幅|轮播|carousel"),
+    ("信息流或推荐", r"信息流|feed(?!back|ing)|timeline|推荐|recommend"),
+    ("搜索或话题", r"热搜|话题|searchall|searchad|search_ad"),
+    ("广告 SDK 或联盟", r"广告联盟|穿山甲|优量汇|adsdk|ad-sdk|pangolin-sdk|admob|doubleclick|gdt[.]qq|applovin|unityads|googlesyndication|adservice[.]google"),
+    ("统计或追踪", r"analytics|tracking|telemetry|tracker|统计|埋点|umeng|appsflyer|monitor[.]|click[.]|log[.]|sensorsdata"),
+    ("广告相关，位置不明", r"广告|advert|(?:^|[,./_-])ads?(?:[./,_-]|$)|adserver|adservice|adclick|adview|adimg|adapi|adnet|admob|adnxs"),
+)
+
+
+def placement(item):
+    if item["category"] in {"MITM", "RULE-SET", "Script body", "USER-AGENT"}:
+        return "复合规则或配置"
+    line = item["line"].split("script-path=")[0].split(" data-type=")[0].replace("\\", "")
+    if item["splash_candidate"] and SPLASH.search(line):
+        return "开屏"
+    for label, pattern in PLACEMENTS:
+        if re.search(pattern, line, re.I):
+            return label
+    return "用途待核实"
 
 
 def render(report):
@@ -167,6 +198,13 @@ def render(report):
             rows += ["", "<details>", f"<summary>{name}（{len(group)} 项）</summary>", ""]
             rows.extend(describe(x) for x in group)
             rows += ["", "</details>"]
+    watched = [x for x in all_items if x["decision"] == "watch"]
+    rows += ["", "## 观察项按场景初筛", "",
+             "每条记录按关键词归入一个主类。不同来源可能重复，命中页面名不代表含广告。分类只用于审核，不会自动放行。",
+             "完整 JSON 的 placement 字段可按下列名称筛选。开屏统计排除仅脚本地址命中并补充部分启动接口。", ""]
+    counts_by_scene = Counter(placement(x) for x in watched)
+    for label, count in counts_by_scene.most_common():
+        rows.append(f"- {label}　{count} 条")
     rows += ["", "## 观察项按类型统计", ""]
     counts_by_kind = Counter(x["category"] for x in all_items if x["decision"] == "watch")
     rows.extend(f"- {cat}　{n} 项" for cat, n in counts_by_kind.most_common())

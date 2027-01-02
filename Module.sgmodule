@@ -1,5 +1,5 @@
 #!name=广告屏蔽联网版
-#!desc=仓库更新时间：2027-01-01 15:51
+#!desc=仓库更新时间：2027-01-02 09:21
 
 [Rule]
 
@@ -1138,6 +1138,7 @@ DOMAIN,adx-open-service.youku.com,REJECT,extended-matching,pre-matching
 ^https?:\/\/acs\.m\.goofish\.com\/gw\/mtop\.taobao\.idlemtopsearch\.search\.shade\/ - reject-dict
 
 [Script]
+weibo-inapp =type=http-response, pattern=^https:\/\/api\.weibo\.cn\/2\/(comments\/mix_comments|statuses\/container_detail_(?:comment|mix)|searchall|statuses\/container_timeline_topic(?:page)?)(?:\?|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/weibo_inapp.js?v=1ffde2801570b067, requires-body=true, max-size=4000000, timeout=5
 x_timeline_ads =type=http-response, pattern=^https?:\/\/(?:x|twitter)\.com\/i\/api\/graphql\/[^/?#]+\/(?:HomeTimeline|HomeLatestTimeline)(?:[?#]|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/x_timeline_ads.js?v=35d9ca2ffa407cc6, requires-body=true, max-size=16777216
 # 联通开屏过滤，保留首页和账号接口，不输出诊断日志。
 unicom-launch-endpoint =type=http-response, pattern=^https:\/\/m\.client\.10010\.com\/mobileService\/customer\/getclientconfig\.htm\?(?:[^&#]*&)*version=iphone_c(?:@|%40)13\.0200(?:&|$), script-path=https://raw.githubusercontent.com/miketoryan/Shadowrocket-Fusion-Personal/main/scripts/unicom_launch.js?v=d4ef83e7be1bfb13, requires-body=true, max-size=1048576, timeout=5

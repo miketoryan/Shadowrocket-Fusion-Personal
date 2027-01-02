@@ -1,10 +1,10 @@
 # 广告规则审核
 
-北京时间 2027-01-01 15:20
+上游检查时间（北京时间） 2027-01-01 15:20　｜　本地复核 2027-01-02 09:21
 
 本次新增或变化待审 **0** 项，未处理 **0** 项。另有 28 条接口已由域名拦截，单独归档。
 
-分类共 4401 条上游记录。直接采用 3，缩小范围后采用 14，已有对应处理 22，不采用 118，保留观察 4244。多条候选可能对应同一条本地规则。保留观察包含尚待判断的变化。
+分类共 4401 条上游记录。直接采用 3，缩小范围后采用 19，已有对应处理 22，不采用 118，保留观察 4239。多条候选可能对应同一条本地规则。保留观察包含尚待判断的变化。
 
 ## 新增或变化
 
@@ -246,12 +246,31 @@
 
 </details>
 
+## 观察项按场景初筛
+
+每条记录按关键词归入一个主类。不同来源可能重复，命中页面名不代表含广告。分类只用于审核，不会自动放行。
+完整 JSON 的 placement 字段可按下列名称筛选。开屏统计排除仅脚本地址命中并补充部分启动接口。
+
+- 用途待核实　3372 条
+- 广告相关，位置不明　407 条
+- 统计或追踪　140 条
+- 信息流或推荐　102 条
+- 开屏　53 条
+- 横幅或轮播　51 条
+- 广告 SDK 或联盟　45 条
+- 弹窗或插屏　33 条
+- 非广告功能或敏感操作　14 条
+- 复合规则或配置　10 条
+- 评论区　7 条
+- 悬浮窗　3 条
+- 搜索或话题　2 条
+
 ## 观察项按类型统计
 
 - DOMAIN-SUFFIX　2179 项
 - Map Local　773 项
 - URL Rewrite　503 项
-- Script　329 项
+- Script　324 项
 - DOMAIN　292 项
 - DOMAIN-KEYWORD　101 项
 - AND　38 项
@@ -278,7 +297,7 @@
 </details>
 
 <details>
-<summary>缩小范围后采用（14 条上游记录）</summary>
+<summary>缩小范围后采用（19 条上游记录）</summary>
 
 - **酷狗 · DOMAIN-KEYWORD**　酷狗开屏素材，仅拦主机，不按关键词拦截
 
@@ -310,6 +329,21 @@
 - **B站 · Script**　B站竖屏仅清理三种明确广告卡，不删除课程、图片和商品字段
 
   `http-response-jq ^https:\/\/app\.bilibili\.com\/x\/v2\/feed\/index\/story\? 'if .data.items then .data.items |= ma…`　编号 82bfb1df3500
+- **微博 · Script**　仅限 api.weibo.cn，按明确广告字段过滤微博评论、搜索及超话列表，保留正常内容
+
+  `微博评论区广告 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/2\/comments\/mix_comments\?, script-path=…`　编号 77264a0de640
+- **微博 · Script**　仅限 api.weibo.cn，按明确广告字段过滤微博评论、搜索及超话列表，保留正常内容
+
+  `微博评论区广告 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/2\/statuses\/(container_detail_comment|co…`　编号 01b042997575
+- **微博 · Script**　仅限 api.weibo.cn，按明确广告字段过滤微博评论、搜索及超话列表，保留正常内容
+
+  `微博话题页面广告 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/2\/searchall\?, script-path=https://raw.…`　编号 2060e204a150
+- **微博 · Script**　仅限 api.weibo.cn，按明确广告字段过滤微博评论、搜索及超话列表，保留正常内容
+
+  `微博超话tab页净化 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/2\/statuses\/container_timeline_topic\…`　编号 b8b9d6476086
+- **微博 · Script**　仅限 api.weibo.cn，按明确广告字段过滤微博评论、搜索及超话列表，保留正常内容
+
+  `微博超话页面广告 = type=http-response, pattern=^https?:\/\/m?api\.weibo\.c(n|om)\/2\/statuses\/container_timeline_topicpag…`　编号 1794191f9641
 - **淘宝系 · Script**　菜鸟限定三个广告方法，保留包裹和订单查询
 
   `阿里巴巴广告 = type=http-response, pattern=^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.cainiao\.guoguo\.nbnetflow\.a…`　编号 2ea5e4f7211e
@@ -799,7 +833,7 @@
 
 - **美图**　已有对应处理 1，保留观察 2
 
-- **微博**　缩小范围后采用 2，不采用 3，保留观察 98
+- **微博**　缩小范围后采用 7，不采用 3，保留观察 93
 
 ## 核查记录
 

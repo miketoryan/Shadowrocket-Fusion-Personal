@@ -578,5 +578,19 @@
     "requires": [
       "9c527e82072ca16ea91d72c4f5c710260621c547a25aeabdb47b5de0a4bd0f4f"
     ]
+  },
+  {
+    "decision": "adapted",
+    "note": "仅限 api.weibo.cn，按明确广告字段过滤微博评论、搜索及超话列表，保留正常内容",
+    "ids": [
+      "77264a0de64024065e7710cb8051eed5155392e7754139da8eacca48e8182a83",
+      "01b042997575041e7e2f14705121cd448e7c01b7941b1e7ea3f0f3dba0790b5b",
+      "2060e204a150638b72d5bfa85fd2a831bdf35afe6f06fabb235884e425e1e2fc",
+      "b8b9d6476086b10b7a2ff3bf15ca184bd1ba192ef0f6c99ad7d0472bb0074fb3",
+      "1794191f964172d2b81e71a0cc8112a373e77b1dbaeb52fd64436129e3a9a981"
+    ],
+    "requires": [
+      "a34d0bb4e41a4964f4f99eed71cbc48a9e0c6f66ccfe886367e4e36759519f2e"
+    ]
   }
 ]
