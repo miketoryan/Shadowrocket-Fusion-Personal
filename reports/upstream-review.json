@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "checked_at": "2027-01-02 09:41",
-  "status": "no_upstream_changes",
+  "checked_at": "2027-01-02 14:51",
+  "status": "observed_no_publish",
   "sources": [
     {
       "id": "AWAvenue",
@@ -15,9 +15,9 @@
       "id": "217heidai-DNS-Lite",
       "url": "https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockdnslite.txt",
       "kind": "supplemental",
-      "changed": false,
+      "changed": true,
       "baseline": false,
-      "sha256": "5ca74b4129754d03d3712376b9e632919c566c1a4c0b943153b2cc1f6d2e377f"
+      "sha256": "3843ff93bcd5469b9925d4addb6dba94ee5cb8148e0036ac3016e7e4787d207e"
     },
     {
       "id": "fmz200-exact-ad-domains",
@@ -105,8 +105,8 @@
       "kind": "module",
       "tier": "reference",
       "baseline": false,
-      "sha256": "5079fee82f96eb060bdf2349adf41ca118400a71a222246b99a6104bf893323e",
-      "changed": false,
+      "sha256": "4fa61e8abca4c129c9612d197687232d9af2b38a71f8c82ab81137c348b57637",
+      "changed": true,
       "metadata_only": false
     },
     {
@@ -253,8 +253,8 @@
       "kind": "module",
       "tier": "reference",
       "baseline": false,
-      "sha256": "fd4e2acf855a2274e76de03abe32e6328936da1503ed850c4fc68f626795aa14",
-      "changed": false,
+      "sha256": "5d9183c067a8fe304b6484f9ba12dbbd0754b92168e21d696d34f6ee548cbdcc",
+      "changed": true,
       "metadata_only": false
     },
     {
@@ -738,7 +738,7 @@
       "removed": []
     }
   ],
-  "run_key": "53231000119",
+  "run_key": "53262587046",
   "review_archive": [
     {
       "source": "fmz200-exact-ad-domains",

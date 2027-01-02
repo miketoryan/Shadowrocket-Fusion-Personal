@@ -1,9 +1,9 @@
 # 广告规则自动同步状态
 
-- **最近检查：** 2027-01-02 09:41（北京时间）
-- **检查结果：** 上游无变化
+- **最近检查：** 2027-01-02 14:51（北京时间）
+- **检查结果：** 已检测变化，无需发布规则
 - **规则有效更新时间：** 2027-01-02 09:41
-- **上游文件：** 40 个；发生变化 0 个
+- **上游文件：** 40 个；发生变化 3 个
 - **本次发布：** 0 条；因异常或校验失败暂缓 0 条
 - **持续待审核：** 0 项；失败 0 项
 
@@ -16,7 +16,7 @@
 | 上游 | 结果 | 规则变动 | 内容 SHA-256 |
 |---|---|---|---|
 | [AWAvenue](https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/AWAvenue-Ads-Rule.txt) | 无变化 | — | `bc1fc66f9eed` |
-| [217heidai-DNS-Lite](https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockdnslite.txt) | 无变化 | — | `5ca74b412975` |
+| [217heidai-DNS-Lite](https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockdnslite.txt) | 检测到变化 | — | `3843ff93bcd5` |
 | [fmz200-exact-ad-domains](https://raw.githubusercontent.com/fmz200/wool_scripts/main/Shadowrocket/module/blockAds.srmodule) | 无变化 | +0 / −0 | `e26b5767922c` |
 | [app2smile-bilibili-json](https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-json.js) | 无变化 | +0 / −0 | `748ad16a9253` |
 | [app2smile-bilibili-proto](https://raw.githubusercontent.com/app2smile/rules/master/js/bilibili-proto.js) | 无变化 | +0 / −0 | `70fa7cf0e339` |
@@ -25,7 +25,7 @@
 | [app2smile Tieba](https://raw.githubusercontent.com/app2smile/rules/master/module/tieba.sgmodule) | 无变化 | +0 / −0 | `b20d792a1f44` |
 | [ddgksf Weibo Ads](https://raw.githubusercontent.com/ddgksf2013/Rewrite/master/AdBlock/WeiboAds.conf) | 无变化 | +0 / −0 | `9cc47e68231a` |
 | [fmz200-taobao-script](https://raw.githubusercontent.com/fmz200/wool_scripts/main/Scripts/myBlockAds.js) | 无变化 | +0 / −0 | `4cf621004248` |
-| [Shu-Ji-sr-anti-ad.conf](https://raw.githubusercontent.com/Shu-Ji/shadowrocket-anti-ad/master/rules/sr-anti-ad.conf) | 无变化 | — | `5079fee82f96` |
+| [Shu-Ji-sr-anti-ad.conf](https://raw.githubusercontent.com/Shu-Ji/shadowrocket-anti-ad/master/rules/sr-anti-ad.conf) | 检测到变化 | — | `4fa61e8abca4` |
 | [SherryBX-xiaoqi.sgmodule](https://raw.githubusercontent.com/SherryBX/XiaoQi-sgmodule/main/xiaoqi.sgmodule) | 无变化 | — | `3cc925746964` |
 | [Kuroba-Sayuki-FuLingBlockList.txt](https://raw.githubusercontent.com/Kuroba-Sayuki/FuLing-AdRules/main/FuLingRules/FuLingBlockList.txt) | 无变化 | — | `675306f8bae1` |
 | [hwind2021-AdBlock-Feed.conf](https://raw.githubusercontent.com/hwind2021/QuantumultX-AdBlock-CN/main/quantumultx/rewrite/AdBlock-Feed.conf) | 无变化 | — | `ce85cccb1d5b` |
@@ -39,7 +39,7 @@
 | [misakayyds-baidunetdisk-feed.js](https://raw.githubusercontent.com/misakayyds/shadowrocket-modules/main/scripts/baidunetdisk-feed.js) | 无变化 | — | `071c23608e64` |
 | [osuphi-StartupAds.module](https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/StartupAds.module) | 无变化 | +0 / −0 | `e9c36065d8b5` |
 | [memoryttt-merged.sgmodule](https://raw.githubusercontent.com/memoryttt/shadowrocket-adblock/main/dist/merged.sgmodule) | 无变化 | — | `e09e286b70a0` |
-| [Cats-Team-dns.txt](https://raw.githubusercontent.com/Cats-Team/AdRules/main/dns.txt) | 无变化 | — | `fd4e2acf855a` |
+| [Cats-Team-dns.txt](https://raw.githubusercontent.com/Cats-Team/AdRules/main/dns.txt) | 检测到变化 | — | `5d9183c067a8` |
 | [privacy-protection-tools-anti-ad-easylist.txt](https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-easylist.txt) | 无变化 | — | `ccd2be38100e` |
 | [AdguardTeam-adservers.txt](https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/ChineseFilter/sections/adservers.txt) | 无变化 | — | `694bff69df9f` |
 | [ishowshu-goofish.snippet](https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/goofish.snippet) | 无变化 | +0 / −0 | `0f57de6cfac6` |
@@ -68,6 +68,6 @@
 
 63 条后缀仅拦截了主机本身，未自动批准其子域。
 
-## 最近 2 次自动检查
+## 最近 3 次自动检查
 
-文件变化 1 次，新增或重开待审 0 条次，发布 0 次，共 0 条，失败 1 次，含警告 0 次。仅统计升级后留档的运行，手动改动不计入。
+文件变化 2 次，新增或重开待审 0 条次，发布 0 次，共 0 条，失败 1 次，含警告 0 次。仅统计升级后留档的运行，手动改动不计入。
