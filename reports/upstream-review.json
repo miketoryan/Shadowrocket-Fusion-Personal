@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "checked_at": "2027-01-02 09:40",
-  "status": "sync_failed",
+  "checked_at": "2027-01-02 09:41",
+  "status": "no_upstream_changes",
   "sources": [
     {
       "id": "AWAvenue",
@@ -15,7 +15,7 @@
       "id": "217heidai-DNS-Lite",
       "url": "https://raw.githubusercontent.com/217heidai/adblockfilters/dist/adblockdnslite.txt",
       "kind": "supplemental",
-      "changed": true,
+      "changed": false,
       "baseline": false,
       "sha256": "5ca74b4129754d03d3712376b9e632919c566c1a4c0b943153b2cc1f6d2e377f"
     },
@@ -104,7 +104,7 @@
       "url": "https://raw.githubusercontent.com/Shu-Ji/shadowrocket-anti-ad/master/rules/sr-anti-ad.conf",
       "kind": "module",
       "tier": "reference",
-      "baseline": true,
+      "baseline": false,
       "sha256": "5079fee82f96eb060bdf2349adf41ca118400a71a222246b99a6104bf893323e",
       "changed": false,
       "metadata_only": false
@@ -114,7 +114,7 @@
       "url": "https://raw.githubusercontent.com/SherryBX/XiaoQi-sgmodule/main/xiaoqi.sgmodule",
       "kind": "module",
       "tier": "reference",
-      "baseline": true,
+      "baseline": false,
       "sha256": "3cc925746964bd9e40b494cf85b77b7d3cecb3464bea931a16feee8bb4a6717f",
       "changed": false,
       "metadata_only": false
@@ -124,7 +124,7 @@
       "url": "https://raw.githubusercontent.com/Kuroba-Sayuki/FuLing-AdRules/main/FuLingRules/FuLingBlockList.txt",
       "kind": "module",
       "tier": "reference",
-      "baseline": true,
+      "baseline": false,
       "sha256": "675306f8bae1408e4547a8fe90e76d1a2873f4de415d796fe23850747b0c5d37",
       "changed": false,
       "metadata_only": false
@@ -134,7 +134,7 @@
       "url": "https://raw.githubusercontent.com/hwind2021/QuantumultX-AdBlock-CN/main/quantumultx/rewrite/AdBlock-Feed.conf",
       "kind": "module",
       "tier": "reference",
-      "baseline": true,
+      "baseline": false,
       "sha256": "ce85cccb1d5be92b9e7bf02093cb2add0766934f43b0474b134a8363069b7cea",
       "changed": false,
       "metadata_only": false
@@ -144,7 +144,7 @@
       "url": "https://raw.githubusercontent.com/hwind2021/QuantumultX-AdBlock-CN/main/quantumultx/rewrite/AdBlock-Splash.conf",
       "kind": "module",
       "tier": "reference",
-      "baseline": true,
+      "baseline": false,
       "sha256": "d6e249c225def84dd644311524ea1e99189bbac15c55c0f5958446d7168f6b33",
       "changed": false,
       "metadata_only": false
@@ -154,17 +154,19 @@
       "url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JDPure.sgmodule",
       "kind": "module",
       "tier": "focus",
-      "baseline": true,
+      "baseline": false,
       "sha256": "5f5ee988dd90f74ff08654f9411753947a5b6e6d737864a8a0afba92c7f2e60a",
       "changed": false,
-      "metadata_only": false
+      "metadata_only": false,
+      "added": 0,
+      "removed": 0
     },
     {
       "id": "Hey-sayiwanna-JDPure.v31.js",
       "url": "https://raw.githubusercontent.com/Hey-sayiwanna/Surge-Modules/main/JD/JDPure.v31.js",
       "kind": "script",
       "tier": "focus",
-      "baseline": true,
+      "baseline": false,
       "sha256": "92a7cf57540299cee15db563a5550db1a3f1e4b4ea25145252c687da6e109cae",
       "changed": false,
       "metadata_only": false
@@ -174,7 +176,7 @@
       "url": "https://raw.githubusercontent.com/GrandpaNiuu/GrandpaNiu/main/Ronghemokuai.sgmodule",
       "kind": "module",
       "tier": "reference",
-      "baseline": true,
+      "baseline": false,
       "sha256": "6b05010bafa1cd45d6e889fdd0961270df2102ad9eee847c281e3e3b648a8dbc",
       "changed": false,
       "metadata_only": false
@@ -184,27 +186,31 @@
       "url": "https://raw.githubusercontent.com/misakayyds/shadowrocket-modules/main/modules/BaiduNetdisk-AdBlock.sgmodule",
       "kind": "module",
       "tier": "focus",
-      "baseline": true,
+      "baseline": false,
       "sha256": "cb4671f1a566c35eb26ffdb85c2ed412428e28aad34e492a25bd36b77fd3ce26",
       "changed": false,
-      "metadata_only": false
+      "metadata_only": false,
+      "added": 0,
+      "removed": 0
     },
     {
       "id": "misakayyds-Bilibili-Sparkle-Shadowrocket-Fix.sgmodule",
       "url": "https://raw.githubusercontent.com/misakayyds/shadowrocket-modules/main/modules/Bilibili-Sparkle-Shadowrocket-Fix.sgmodule",
       "kind": "module",
       "tier": "focus",
-      "baseline": true,
+      "baseline": false,
       "sha256": "a60d4650748ed15587a0d15b4b17449725493c6512dd32125f5176cd9af99e52",
       "changed": false,
-      "metadata_only": false
+      "metadata_only": false,
+      "added": 0,
+      "removed": 0
     },
     {
       "id": "misakayyds-bilibili-splash-sr.js",
       "url": "https://raw.githubusercontent.com/misakayyds/shadowrocket-modules/main/scripts/bilibili-splash-sr.js",
       "kind": "script",
       "tier": "focus",
-      "baseline": true,
+      "baseline": false,
       "sha256": "fd92c6af2c09805b4aad83b8e5afa652896cb8ba69bfc2029a9f6f5a010c2b71",
       "changed": false,
       "metadata_only": false
@@ -214,7 +220,7 @@
       "url": "https://raw.githubusercontent.com/misakayyds/shadowrocket-modules/main/scripts/baidunetdisk-feed.js",
       "kind": "script",
       "tier": "focus",
-      "baseline": true,
+      "baseline": false,
       "sha256": "071c23608e645de694f4d178ee7405e2e78345736b9fbf4fed2921752cee9387",
       "changed": false,
       "metadata_only": false
@@ -224,17 +230,19 @@
       "url": "https://raw.githubusercontent.com/osuphi/shadowrocket-startup-ads/main/StartupAds.module",
       "kind": "module",
       "tier": "focus",
-      "baseline": true,
+      "baseline": false,
       "sha256": "e9c36065d8b505f1f516815764100cb927f150ffd42f8e7e07fd8324e24dec96",
       "changed": false,
-      "metadata_only": false
+      "metadata_only": false,
+      "added": 0,
+      "removed": 0
     },
     {
       "id": "memoryttt-merged.sgmodule",
       "url": "https://raw.githubusercontent.com/memoryttt/shadowrocket-adblock/main/dist/merged.sgmodule",
       "kind": "module",
       "tier": "reference",
-      "baseline": true,
+      "baseline": false,
       "sha256": "e09e286b70a0cf63c80e45b22bf1f9a70d07834414cae9e90ad5c10902384916",
       "changed": false,
       "metadata_only": false
@@ -244,7 +252,7 @@
       "url": "https://raw.githubusercontent.com/Cats-Team/AdRules/main/dns.txt",
       "kind": "module",
       "tier": "reference",
-      "baseline": true,
+      "baseline": false,
       "sha256": "fd4e2acf855a2274e76de03abe32e6328936da1503ed850c4fc68f626795aa14",
       "changed": false,
       "metadata_only": false
@@ -254,7 +262,7 @@
       "url": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/master/anti-ad-easylist.txt",
       "kind": "module",
       "tier": "reference",
-      "baseline": true,
+      "baseline": false,
       "sha256": "ccd2be38100ece5eb601ea4c0468827487fc826db08e47f649a7f3eaef987655",
       "changed": false,
       "metadata_only": false
@@ -264,7 +272,7 @@
       "url": "https://raw.githubusercontent.com/AdguardTeam/AdguardFilters/master/ChineseFilter/sections/adservers.txt",
       "kind": "module",
       "tier": "reference",
-      "baseline": true,
+      "baseline": false,
       "sha256": "694bff69df9f7ad9efeea4fd12f3da7d443586111603b8e6f6333016c4313eb8",
       "changed": false,
       "metadata_only": false
@@ -274,37 +282,43 @@
       "url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/goofish.snippet",
       "kind": "module",
       "tier": "focus",
-      "baseline": true,
+      "baseline": false,
       "sha256": "0f57de6cfac6201aac0d2aae24ca77f70a03f71d9a57bb3925298dd3d88c1a83",
       "changed": false,
-      "metadata_only": false
+      "metadata_only": false,
+      "added": 0,
+      "removed": 0
     },
     {
       "id": "ishowshu-jd.snippet",
       "url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/jd.snippet",
       "kind": "module",
       "tier": "focus",
-      "baseline": true,
+      "baseline": false,
       "sha256": "bb32b69bd11ad82055efab4ad1780d5666780960f42ba5558d5f779f4a632f87",
       "changed": false,
-      "metadata_only": false
+      "metadata_only": false,
+      "added": 0,
+      "removed": 0
     },
     {
       "id": "ishowshu-amap-new.snippet",
       "url": "https://raw.githubusercontent.com/ishowshu/qx/main/rewrite/amap-new.snippet",
       "kind": "module",
       "tier": "focus",
-      "baseline": true,
+      "baseline": false,
       "sha256": "eaf829bcc1cc31337a051c26b4ebb657b8f866261ecc4ea59536d4354b29a53d",
       "changed": false,
-      "metadata_only": false
+      "metadata_only": false,
+      "added": 0,
+      "removed": 0
     },
     {
       "id": "ishowshu-goofish.js",
       "url": "https://raw.githubusercontent.com/ishowshu/qx/main/script/goofish.js",
       "kind": "script",
       "tier": "focus",
-      "baseline": true,
+      "baseline": false,
       "sha256": "d76d0a65d975a523ad4bb62c5d90dc9898a5a93ad79cf03dea01150705792b20",
       "changed": false,
       "metadata_only": false
@@ -314,7 +328,7 @@
       "url": "https://raw.githubusercontent.com/m4a1dada/Loon-Plugin-Collection/main/JD_remove_ads.plugin",
       "kind": "module",
       "tier": "reference",
-      "baseline": true,
+      "baseline": false,
       "sha256": "d035bdad2c940781a343eb32ee09021f929b84e298983ada22619a7c0d78db6e",
       "changed": false,
       "metadata_only": false
@@ -324,7 +338,7 @@
       "url": "https://raw.githubusercontent.com/m4a1dada/Loon-Plugin-Collection/main/WeChat_remove_ads.plugin",
       "kind": "module",
       "tier": "reference",
-      "baseline": true,
+      "baseline": false,
       "sha256": "1bcff07cc419d329eeef48af95578e26efaee65bf0843f553cdfe14320cf1510",
       "changed": false,
       "metadata_only": false
@@ -334,7 +348,7 @@
       "url": "https://raw.githubusercontent.com/z744dx79jq-ux/x-adblock-loon-plugin/main/X-AdBlock.plugin",
       "kind": "module",
       "tier": "reference",
-      "baseline": true,
+      "baseline": false,
       "sha256": "9b6a7960da993fa3ecefc465f7045ff47dd2a9c5c98387e9aaa7b893c0401cbc",
       "changed": false,
       "metadata_only": false
@@ -344,7 +358,7 @@
       "url": "https://raw.githubusercontent.com/z744dx79jq-ux/x-adblock-loon-plugin/main/x-strip-ads.js",
       "kind": "script",
       "tier": "reference",
-      "baseline": true,
+      "baseline": false,
       "sha256": "c483447ec609158c4a719b0e8552759844ee3a214b44b8f8f2761041ae8445a9",
       "changed": false,
       "metadata_only": false
@@ -354,17 +368,19 @@
       "url": "https://raw.githubusercontent.com/fxboomflash/shadowrocket-adblock/main/shadowrocket-adblock.srmodule",
       "kind": "module",
       "tier": "focus",
-      "baseline": true,
+      "baseline": false,
       "sha256": "9fde3eccfa41368d7b139dd899e5f74306cacd60d248be819a733dd086b6c242",
       "changed": false,
-      "metadata_only": false
+      "metadata_only": false,
+      "added": 0,
+      "removed": 0
     },
     {
       "id": "fxboomflash-adblock-runtime.b4c5e68250ab.js",
       "url": "https://raw.githubusercontent.com/fxboomflash/shadowrocket-adblock/main/assets/adblock-runtime.b4c5e68250ab.js",
       "kind": "script",
       "tier": "focus",
-      "baseline": true,
+      "baseline": false,
       "sha256": "b4c5e68250abd8be0cd066c5760359e243afa6fcf61506d857ce36d9417ecac3",
       "changed": false,
       "metadata_only": false
@@ -374,7 +390,7 @@
       "url": "https://raw.githubusercontent.com/qq2292228620-svg/loon-unicom/main/unicom.lpx",
       "kind": "module",
       "tier": "reference",
-      "baseline": true,
+      "baseline": false,
       "sha256": "0ae98439ffa03030610be13f266f8080a6b3a4a7f6ef6f4b1fa9d21fc2ecf052",
       "changed": false,
       "metadata_only": false
@@ -384,17 +400,19 @@
       "url": "https://raw.githubusercontent.com/Tag36/Surge/main/unicom.sgmodule",
       "kind": "module",
       "tier": "focus",
-      "baseline": true,
+      "baseline": false,
       "sha256": "7550c1f2e7ff7f48a215c25217ba06015188d69465b5de24098d62346ea110d2",
       "changed": false,
-      "metadata_only": false
+      "metadata_only": false,
+      "added": 0,
+      "removed": 0
     },
     {
       "id": "Tag36-unicom-ad-clean.js",
       "url": "https://raw.githubusercontent.com/Tag36/Surge/main/unicom-ad-clean.js",
       "kind": "script",
       "tier": "focus",
-      "baseline": true,
+      "baseline": false,
       "sha256": "6d4cb870d66cbd83a72c5a994b80b4e5c903725c64b8274bcdf4a7008c5086dc",
       "changed": false,
       "metadata_only": false
@@ -403,9 +421,7 @@
   "applied": [],
   "pending": [],
   "deferred": [],
-  "errors": [
-    "Publication validation failed; generated module and timestamps were restored."
-  ],
+  "errors": [],
   "covered_endpoints": [
     {
       "source": "fmz200-exact-ad-domains",
@@ -648,9 +664,81 @@
       "inventory_count": 0,
       "added": [],
       "removed": []
+    },
+    {
+      "source": "Hey-sayiwanna-JDPure.sgmodule",
+      "baseline": false,
+      "sha256": "31e6af7d71ab89c59ed309d5b023ee45d00d868558f4eed1be88bd2f9a3d069a",
+      "previous_sha256": "31e6af7d71ab89c59ed309d5b023ee45d00d868558f4eed1be88bd2f9a3d069a",
+      "added": [],
+      "removed": []
+    },
+    {
+      "source": "misakayyds-BaiduNetdisk-AdBlock.sgmodule",
+      "baseline": false,
+      "sha256": "cf96c414e200e9a0b5f96dea6aa654c082d137c5caa418b0c0d02550a24ac63f",
+      "previous_sha256": "cf96c414e200e9a0b5f96dea6aa654c082d137c5caa418b0c0d02550a24ac63f",
+      "added": [],
+      "removed": []
+    },
+    {
+      "source": "misakayyds-Bilibili-Sparkle-Shadowrocket-Fix.sgmodule",
+      "baseline": false,
+      "sha256": "5aaf5c0d13c118ec86bac7f0f92c709fe18ad339d01d12772ade13c6b25a3d6d",
+      "previous_sha256": "5aaf5c0d13c118ec86bac7f0f92c709fe18ad339d01d12772ade13c6b25a3d6d",
+      "added": [],
+      "removed": []
+    },
+    {
+      "source": "osuphi-StartupAds.module",
+      "baseline": false,
+      "sha256": "2d6af3b70374207e56a694edf848b808344374077ce91565df34c9e43c14f615",
+      "previous_sha256": "2d6af3b70374207e56a694edf848b808344374077ce91565df34c9e43c14f615",
+      "added": [],
+      "removed": []
+    },
+    {
+      "source": "ishowshu-goofish.snippet",
+      "baseline": false,
+      "sha256": "d2a548ef3d3aeca3e3be4e00ba9d796384a49779db086726c5f2527be2876f99",
+      "previous_sha256": "d2a548ef3d3aeca3e3be4e00ba9d796384a49779db086726c5f2527be2876f99",
+      "added": [],
+      "removed": []
+    },
+    {
+      "source": "ishowshu-jd.snippet",
+      "baseline": false,
+      "sha256": "f3305aaf2300293f8a254f9a8b8be96684bdf6a41c4f684b0f3be2fd31c0f29a",
+      "previous_sha256": "f3305aaf2300293f8a254f9a8b8be96684bdf6a41c4f684b0f3be2fd31c0f29a",
+      "added": [],
+      "removed": []
+    },
+    {
+      "source": "ishowshu-amap-new.snippet",
+      "baseline": false,
+      "sha256": "f4fbfc32269d2b51236b75d411480457dccd0afd9f72f43742535a7d70fcf9be",
+      "previous_sha256": "f4fbfc32269d2b51236b75d411480457dccd0afd9f72f43742535a7d70fcf9be",
+      "added": [],
+      "removed": []
+    },
+    {
+      "source": "fxboomflash-shadowrocket-adblock.srmodule",
+      "baseline": false,
+      "sha256": "5d7d15a0a72086dd127ce612265aedb4bcedd7ec032a104d66afa2e47d408c35",
+      "previous_sha256": "5d7d15a0a72086dd127ce612265aedb4bcedd7ec032a104d66afa2e47d408c35",
+      "added": [],
+      "removed": []
+    },
+    {
+      "source": "Tag36-unicom.sgmodule",
+      "baseline": false,
+      "sha256": "ce3daf6a1b2bc4a72cfd78f3311441ddb36726336ed2e190dda48db883943e53",
+      "previous_sha256": "ce3daf6a1b2bc4a72cfd78f3311441ddb36726336ed2e190dda48db883943e53",
+      "added": [],
+      "removed": []
     }
   ],
-  "run_key": "53230810177",
+  "run_key": "53231000119",
   "review_archive": [
     {
       "source": "fmz200-exact-ad-domains",
